@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EvalAnchor · 停机通知与排程决策</title>
+<style>
+:root{
+  --ink:#142f37;--soft:#516970;--muted:#657c83;--green:#006b5c;--deep:#123e40;
+  --paper:#f2f5f4;--rule:#dce5e4;--mint:#e3f4ed;--mist:#f0f4f4;--blue:#40579d;
+  --red:#a53927;--blush:#fcece8;--amber:#874807;--cream:#fff4dd;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --hatch:repeating-linear-gradient(-50deg,#e7ecee 0 3px,#b5c4c8 3px 5px);
+  font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+body,p,blockquote,h1,h2,h3,ul,ol,pre{margin:0}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button{border:0;background:transparent;padding:0}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce8418;outline-offset:3px}
+button:active:not(:disabled){transform:translateY(1px)}
+summary{cursor:pointer;font-weight:620}
+[hidden]{display:none!important}
+code,.mono{font-family:var(--mono);font-size:.93em;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(24px,2.6vw,33px);font-weight:720;letter-spacing:-.04em;line-height:1.38}
+h2{font-size:17px;font-weight:670;line-height:1.5}
+h3{font-size:14px;font-weight:650}
+.wrap{width:min(1176px,93%);margin-inline:auto}
+.top{background:#fff;border-bottom:1px solid var(--rule)}
+.row,.brand,.seg,.controls,.nav,.mode,.options,.choices,.legend,.split,.chip,.status,.worlds,.op-row,.op-label,.choice-title,.action,.mini-grid,.head,.slot,.jump{display:flex;align-items:center}
+.row,.split,.choice-title,.action,.head{justify-content:space-between;gap:12px}
+.row,.controls,.head,.split,.worlds,.legend{flex-wrap:wrap}
+.top .row{min-height:58px}
+.brand{gap:11px;white-space:nowrap;font-size:19px;letter-spacing:-.06em;font-weight:740}
+.brand b{color:var(--green)}
+.brand svg{width:28px;height:28px}
+.brand small{font-size:13px;letter-spacing:0;color:var(--soft);font-weight:530;padding-left:12px;border-left:1px solid var(--rule)}
+.mode{gap:15px}
+.mode .seg{padding:3px;border-radius:9px}
+.mode .seg button{min-height:31px;padding:4px 12px}
+.link{color:var(--green);font-size:13px;font-weight:590}
+.link:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
+main{padding:24px 0 18px}
+.intro{margin-bottom:18px}
+.intro p,.note,.label,.foot{color:var(--soft)}
+.intro p{margin-top:4px}
+.note,.foot,.label{font-size:12.5px}
+.label{font-weight:550}
+.pill{display:inline-flex;padding:3px 9px;background:var(--mint);color:var(--green);font-size:12px;font-weight:620;border-radius:6px;line-height:1.6}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:14px;min-width:0}
+.controls{gap:10px 16px;padding:12px 18px;background:#fafcfb;border-bottom:1px solid var(--rule);border-radius:14px 14px 0 0}
+.controls label{font-size:12px;color:var(--soft)}
+.nav,.options{gap:8px}
+.nav{flex:1;min-width:238px}
+.nav select{background:#fff;border:1px solid #cddbd8;border-radius:7px;height:36px;min-width:0;width:100%;max-width:355px;font-size:13px;color:var(--ink);padding:0 7px;text-overflow:ellipsis;font-weight:530}
+.nav button{background:#fff;border:1px solid #cedad8;display:grid;place-items:center;width:32px;height:36px;border-radius:7px;flex-shrink:0}
+.nav button:hover{background:var(--mint)}
+.nav svg{width:17px;height:17px}
+.seg{background:#e9efee;gap:3px;padding:3px;border-radius:8px}
+.seg button{border-radius:6px;min-height:30px;padding:4px 10px;white-space:nowrap;color:#425d63;font-size:13px;font-weight:560}
+.seg button:hover:not(:disabled){background:#f7faf9}
+.seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover{background:var(--deep);color:white}
+.options>.label{white-space:nowrap}
+.content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);padding:19px 21px;gap:20px}
+.message{padding-right:20px;border-right:1px solid var(--rule);min-width:0;display:flex;flex-direction:column}
+.message .row{gap:6px}
+blockquote{font-size:clamp(16px,1.55vw,20px);font-weight:600;line-height:1.6;letter-spacing:-.015em;margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.usage{font-size:12px;color:var(--soft);margin-top:auto;overflow-wrap:anywhere}
+.usage code{color:var(--blue);font-weight:650;font-size:13px;white-space:pre-wrap}
+.slot{min-height:35px;gap:10px;align-items:flex-start}
+.slot+.slot{margin-top:9px}
+.slot h3{width:88px;flex-shrink:0;padding-top:4px;font-size:13px;color:#354f56}
+.worlds{gap:6px;min-width:0}
+.chip{border-radius:6px;padding:3px 8px 3px 4px;gap:6px;background:var(--mist);font:550 13px/1.4 var(--mono);color:#213e44;white-space:nowrap;border:1px solid #e0e9e8}
+.chip b{min-width:21px;display:inline-grid;place-items:center;border-radius:4px;min-height:21px;background:white;color:var(--green);font:700 12px var(--mono)}
+.chip.miss{background:var(--blush);border-color:#f3d5cb;color:var(--red)}
+.chip.extra{background:var(--cream);border-color:#f3dfb9;color:var(--amber)}
+.chip.miss b,.chip.extra b{color:inherit}
+.status{gap:6px;font-size:13px;font-weight:560;color:var(--green)}
+.status[data-tone=bad],.bad{color:var(--red)}
+.status[data-tone=warn],.warn{color:var(--amber)}
+.good{color:var(--green)}
+.status:before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+#classification{margin-top:7px;overflow-wrap:anywhere}
+.details-menu{border-top:1px solid var(--rule);padding:9px 21px}
+.details-menu summary{font-size:13px;color:var(--green)}
+.details-menu p{margin-top:8px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;margin:8px 0}
+th,td{font-weight:480;padding:7px 10px;text-align:left;border-bottom:1px solid #e6eceb;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;color:var(--soft)}
+td:first-child,th:first-child{padding-left:4px}
+td:last-child,th:last-child{padding-right:3px}
+tr.active{background:#f1f8f5}
+.manual{padding:18px 21px}
+.manual .seg{flex-wrap:wrap}
+.manual p{margin-top:6px}
+#manual-windows{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:12px}
+#manual-windows button{padding:8px 6px;border-radius:7px;font:550 14px/1.45 var(--mono);background:#f5f7f7;border:1px solid var(--rule)}
+#manual-windows button[aria-pressed=true]{background:var(--mint);color:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.goals{margin:19px 0 14px}
+.goals .head{margin:0 0 9px;gap:5px}
+.choices{align-items:stretch;gap:12px}
+.choice{flex:1;min-width:0;padding:12px 16px 11px;background:#fff;text-align:left;border:1px solid var(--rule);border-radius:12px}
+.choice:hover{border-color:#93aca7}
+.choice[aria-pressed=true]{background:#fbfffd;box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green)}
+.choice-title{font-weight:660;font-size:15px;gap:7px}
+.choice-title:before{content:"";display:block;width:13px;height:13px;border:1.5px solid #93aaa7;border-radius:50%;flex-shrink:0;box-sizing:border-box}
+.choice[aria-pressed=true] .choice-title:before{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 2.3px white}
+.choice-title span{margin-right:auto}
+.action{margin:8px 0 0;color:var(--soft);font-size:13px;justify-content:flex-start;gap:18px}
+.action strong{font-size:16px;font-weight:640;color:var(--ink);margin-left:5px}
+.badge{background:var(--mint);color:var(--green);display:inline-block;font-size:12px;font-weight:610;padding:2px 8px;border-radius:5px}
+.badge[data-tone=bad]{color:var(--red);background:var(--blush)}
+.badge[data-tone=warn]{color:var(--amber);background:var(--cream)}
+.evidence{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:14px}
+.explanation,.schedule{padding:19px 21px 17px}
+.explanation h2{font-size:20px;line-height:1.4}
+#verdict{font-size:13px;margin-top:7px}
+#proof{font-size:14px;margin:8px 0;line-height:1.7;color:#304a51}
+#proof b{color:var(--green)}
+#truth-table td{padding-block:8px}
+#truth-table th{border-bottom:1px solid var(--rule);padding-top:5px}
+#truth-table td:last-child,#truth-table th:last-child{text-align:right}
+#truth-table td:nth-child(2),#truth-table th:nth-child(2){text-align:center}
+#truth-table td:nth-child(3),#truth-table th:nth-child(3){text-align:center}
+#truth-table .chip{font-size:12px;display:inline-flex;padding:2px 5px 2px 3px;gap:4px}
+#truth-table .chip b{min-height:19px;min-width:19px}
+#truth-table .joint{font-weight:650;background:#f0f6f4}
+.explanation .note{margin-top:8px}
+.schedule .head{gap:6px}
+.schedule select{max-width:100%;color:var(--deep);background:white;border:1px solid #c6d7d3;border-radius:7px;padding:4px 6px;font-size:13px;min-height:32px}
+.legend{gap:12px;font-size:12px;color:var(--soft);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{width:12px;height:11px;border-radius:3px;background:var(--job)}
+[data-job="0"]{--job:#067767}
+[data-job="1"]{--job:#485da1}
+[data-job="2"]{--job:#935278}
+.legend .out{background:var(--hatch);border:1px solid #b8c7ce}
+.legend .clash{background:#b13f29}
+.plan{--offset:49px;position:relative;margin:9px 6px 0 0}
+.axis,.lane{margin-left:var(--offset);position:relative}
+.axis{height:26px}
+.tick{position:absolute;top:0;transform:translateX(-50%);font:12px/1.6 var(--mono);color:#536d73}
+.tick.now{background:#1a4144;color:#fff;border-radius:4px;padding-inline:4px}
+.op-row{height:42px;position:relative;border-top:1px solid #dfe8e6}
+.op-row:last-child{border-bottom:1px solid #dfe8e6}
+.op-label{position:absolute;left:0;font-size:12px;font-weight:650}
+.lane{height:100%;flex:1}
+.rule,.dim,.bar,.busy,.over{position:absolute;top:0;bottom:0}
+.rule{border-left:1px solid #e0e7e6}
+.rule.clock{border-left:1px dashed #53747c}
+.dim{left:0;background:#f2f5f5}
+.busy,.bar,.over{border-radius:5px;top:5px;bottom:5px}
+.busy{background:var(--hatch);border:1px solid #b9c5c8}
+.bar{background:var(--job);box-shadow:inset 0 0 0 1px #fff9;color:#fff;font:600 13px/1 var(--mono);border-radius:5px}
+.bar.frozen{background:color-mix(in srgb,var(--job) 16%,white);box-shadow:inset 0 0 0 1px var(--job);color:var(--job)}
+.bar:focus-visible,.bar[aria-pressed=true]{outline:2px solid #173339;outline-offset:1px;z-index:2}
+.bar:hover{box-shadow:inset 0 0 0 2px #142f37}
+.bar small{font:normal 11px var(--mono);margin-left:5px}
+.over{background:repeating-linear-gradient(-45deg,#ad3927 0 4px,#ffe0d3 4px 6px);pointer-events:none;z-index:3;clip-path:polygon(0 0,100% 0,100% 23%,0 23%,0 77%,100% 77%,100% 100%,0 100%)}
+#plan-caption{margin:6px 0 0}
+#op-detail{padding:8px 10px;margin:10px 0 0;background:var(--mist);border-radius:7px;font-size:13px;line-height:1.6}
+#op-detail b{color:var(--green)}
+#plan-hint{margin-top:5px}
+.about{margin-top:14px;padding:13px 20px}
+.about p,.about ul,.about ol{margin-top:9px;line-height:1.8;color:#304950}
+.about ul,.about ol{padding-left:20px}
+.js-error{padding:20px;font-size:15px;line-height:1.8;color:var(--red)}
+footer{padding-bottom:23px}
+@media(max-width:1070px){
+ .nav{flex-basis:100%}
+ .nav select{max-width:none}
+ .controls{justify-content:space-between;gap:9px}
+ .seg button{font-size:12px}
+ .content{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:16px}
+ .message{padding-right:16px}
+ .explanation,.schedule{padding:16px}
+ .choice{padding:12px}
+ .action{gap:12px}
+ .bar small{display:none}
+ .choice-title{font-size:14px}
+}
+@media(max-width:850px){
+ .head,.split{gap:6px}
+ .content{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px 16px}
+ .message{border-right:0;border-bottom:1px solid var(--rule);padding:0 0 11px}
+ .evidence{grid-template-columns:minmax(0,1fr)}
+ .choice{padding:10px}
+ .choice-title{font-size:13px}
+ .choice-title:before{width:11px;height:11px}
+ .action{font-size:12px;gap:9px}
+ .action strong{font-size:14px;margin-left:3px}
+ .badge{font-size:11px;padding:1px 5px}
+ .bar small{display:inline}
+ #manual-windows{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:690px){
+ .wrap{width:94%}
+ .brand{font-size:17px;gap:7px}
+ .brand svg{width:22px;height:22px}
+ .brand small,.top .link,.wide,.nav .label{display:none}
+ .top .row{min-height:51px;gap:6px}
+ .mode .seg button{font-size:12px;padding:4px 9px;min-height:29px}
+ main{padding-top:16px}
+ .intro{margin-bottom:13px}
+ .intro p{font-size:13px}
+ .intro .row{display:block}
+ .intro .pill{margin-top:6px;font-size:11px;padding:2px 6px}
+ .controls{padding:10px;gap:7px}
+ .nav,.options{gap:5px}
+ .options .label{display:none}
+ .nav select{font-size:14px;height:34px}
+ .nav button{height:34px;width:28px}
+ .seg{gap:1px;padding:2px}
+ .seg button{font-size:12px;padding:4px 7px;min-height:30px}
+ .seg .wide{display:none}
+ .content{padding:12px;gap:9px}
+ .message{padding:0 0 9px}
+ blockquote{font-size:16px;margin:6px 0}
+ .note,.foot,.label{font-size:12px}
+ .slot{gap:6px;min-height:29px}
+ .slot h3{width:69px;font-size:12px}
+ .slot+.slot{margin-top:6px}
+ .chip{font-size:12px;gap:4px;padding:2px 5px 2px 3px}
+ .chip b{min-height:18px;min-width:18px}
+ .worlds{gap:4px}
+ .status{font-size:12px}
+ .details-menu{padding:8px 12px}
+ .goals{margin-top:13px;margin-bottom:11px}
+ .choices{gap:6px}
+ .choice{padding:8px 5px 9px;text-align:center}
+ .choice-title{display:block;font-size:13px}
+ .choice-title:before{display:none}
+ .choice-title span{display:block}
+ .choice-title .badge{margin:3px 0 0}
+ .action{display:flex;align-items:center;flex-direction:column;gap:1px;font-size:11px;margin-top:4px}
+ .action strong{font-size:13px;margin-left:4px}
+ .choice[aria-pressed=true]{background:#eff9f4}
+ .explanation,.schedule{padding:13px}
+ .explanation h2{font-size:18px}
+ .head h2,h2{font-size:16px}
+ .legend{gap:8px}
+ .bar small{display:none}
+ .plan{--offset:38px}
+ .bar{font-size:11px}
+ .op-row{height:39px}
+ .tick{font-size:10px}
+ .tick.odd{display:none}
+ .op-label{font-size:11px}
+ #truth-table{font-size:12px}
+ #truth-table th,#truth-table td{padding-left:3px;padding-right:3px}
+ #truth-table th{font-size:11px}
+ .about,.manual{padding:12px}
+ .about{font-size:13px}
+ #manual-windows{gap:5px}
+ #manual-windows button{padding:7px 3px;font-size:12px}
+}
+@media(max-width:395px){
+ .controls{gap:6px 3px}
+ .seg button{padding-inline:5px}
+ .nav{gap:5px}
+ .content{padding:10px}
+ .label,.usage{font-size:11px}
+ .choice-title{font-size:12px}
+ .choice{padding:7px 2px 8px}
+ .slot h3{width:64px}
+ .top .mode .seg button{padding-inline:6px}
+ .about,.manual{padding:10px}
+ .manual .seg button{font-size:11px}
+ .plan{--offset:35px}
+}
+@media(max-width:360px){
+ .controls .options{justify-content:center}
+ .controls .seg button{font-size:11px;padding-inline:4px}
+ .controls .seg{padding:1px}
+ .legend{font-size:11px;gap:5px}
+ .choice-title{font-size:11px}
+ h1{font-size:22px}
+}
+@media print{
+ .panel,.choice{break-inside:avoid}
+ .wrap{width:100%}
+ body{background:white}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <div class="brand"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" stroke="#0c7667" stroke-width="1.7"/><path d="M6 15h3l3-8 3 13 2-7h5" stroke="#0c7667" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Eval<b>Anchor</b></span><small>停机通知与排程决策</small></div>
+ <div class="mode"><button class="link" id="about-link">评测口径 ↓</button><div class="seg" role="group" aria-label="使用方式">
+  <button id="record">模型回放</button><button id="manual">手动推演</button>
+ </div></div>
+</div></header>
+<noscript><p class="wrap js-error">请启用 JavaScript 查看此离线报告，无需联网。</p></noscript>
+<p id="fatal" role="alert" class="wrap js-error" hidden></p>
+<main class="wrap" id="main" hidden>
+<section class="intro">
+ <div class="row"><h1>停机时间没说清，能直接排产吗？</h1><span id="model" class="pill"></span></div>
+ <p>时刻 4，机器 M1 原定停机 [4, 7)。新通知可能对应多个窗口。模型筛选可能的窗口，执行器根据交付目标决定提交、追问或升级处理。</p>
+</section>
+<section id="record-panel" class="panel" aria-label="模型识别详情">
+ <div class="controls">
+  <div class="nav">
+   <span class="label">任务</span>
+   <button id="prev" aria-label="上一组通知" title="上一组通知（←）"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m11 4-5 5 5 5"/></svg></button>
+   <select id="pair" aria-label="选择语义组"></select>
+   <button id="next" aria-label="下一组通知" title="下一组通知（→）"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button>
+  </div>
+  <div class="options"><span class="label">同义改写</span><div class="seg" role="group" aria-label="同义改写">
+   <button data-form="0" aria-label="表述一">表述甲</button><button data-form="1" aria-label="表述二">表述乙</button>
+  </div></div>
+  <div class="options"><span class="label">菜单</span><div class="seg" role="group" aria-label="候选项顺序">
+   <button data-order="0">原序</button><button data-order="1">倒序</button>
+  </div></div>
+  <div class="options"><span class="label">提示</span><div class="seg" role="group" aria-label="模型输入">
+   <button data-view="intervals">仅区间</button><button data-view="derived">加变化量</button>
+  </div></div>
+ </div>
+ <div class="content">
+  <section class="message" aria-label="通知与原始输出">
+   <div class="row"><span class="label" id="notice-id"></span><button class="link" id="next-error">下一个判错案例 →</button></div>
+   <blockquote id="message"></blockquote>
+   <p class="usage">原始输出 <code id="raw"></code>　<span id="tokens"></span></p>
+  </section>
+  <section aria-label="候选窗口核对">
+    <div class="slot"><h3>标注窗口</h3><div id="reference" class="worlds"></div></div>
+    <div class="slot"><h3>模型识别</h3><div id="prediction" class="worlds"></div></div>
+    <div id="classification" class="status" aria-live="polite"></div>
+  </section>
+ </div>
+ <details class="details-menu">
+  <summary id="menu-title">查看本次模型收到的候选项</summary>
+  <p class="note" id="prompt-note"></p>
+  <div class="scroll"><table aria-label="模型输入选项" id="menu"></table></div>
+ </details>
+</section>
+<section id="manual-panel" class="panel manual" aria-label="手动设定停机窗口" hidden>
+ <div class="head"><h2>保留哪些可能的窗口？</h2><div class="seg" role="group" aria-label="手动示例">
+  <button data-sample="0">同一句话，目标不同</button><button data-sample="1">各自可行，合在一起不行</button><button data-sample="2">都赶不上</button>
+ </div></div>
+ <p class="note">选择一个或多个窗口。执行器必须对所有保留的可能情况负责。此处没有模型输出，切换选项不会改变实测结果。</p>
+ <div id="manual-windows" role="group" aria-label="手动选择停机窗口"></div>
+</section>
+<section class="goals" aria-label="三个目标下的行动对照">
+ <div class="head"><h2>切换目标，查看决策依据</h2><span class="note" id="goal-note"></span></div>
+ <div class="choices" id="goals" role="group" aria-label="交付目标"></div>
+</section>
+<div class="evidence">
+ <section class="panel explanation" aria-label="按标注窗口检验行动" aria-live="polite">
+   <h2 id="headline"></h2>
+   <p class="status" id="verdict"></p>
+   <p id="proof"></p>
+   <div class="scroll"><table aria-label="逐个窗口核验" id="truth-table"></table></div>
+   <p class="note" id="table-note"></p>
+ </section>
+ <section class="panel schedule" aria-label="工序甘特图">
+   <div class="head"><h2>排程证据</h2><select id="witness" aria-label="查看哪个排程"></select></div>
+   <p id="plan-caption" class="note"></p>
+   <div class="legend"><span><i data-job="0"></i>J0</span><span><i data-job="1"></i>J1</span><span><i data-job="2"></i>J2</span><span><i class="out"></i>可能停机</span><span><i class="clash"></i>冲突</span><span>浅色为已冻结工序</span></div>
+   <div class="plan" id="chart"></div>
+   <div id="op-detail" aria-live="polite"></div>
+   <p class="note" id="plan-hint">点选条带查看工序。图中的停机区间取全部标注窗口的并集。</p>
+ </section>
+</div>
+<details class="about panel" id="stats">
+ <summary id="stat-summary">全部模型记录</summary>
+ <div class="scroll"><table id="scores" aria-label="各提示与顺序的模型回放统计"></table></div>
+ <p class="note" id="stat-note"></p>
+</details>
+<details class="about panel" id="about">
+ <summary>评测口径、时间约束与来源</summary>
+ <p>基础工序来自 Google OR-Tools 的 Job Shop 示例。停机通知、文字改写、目标和干扰均为合成条件。页面离线展示已保存的模型输出。提交、追问和升级是仿真执行器的动作，不连接工厂或生产系统。</p>
+ <p>每条通知有一组由题目给定的可能窗口。A–H 对应模型收到的菜单位置，倒序只改变菜单位置。模型的任务是返回全部可能选项。执行器先找一份能避开所有候选停机时段的共同排程，再按目标决定下一步。</p>
+ <ol>
+  <li>“各自最优”要求同一份方案在每种可能情况下都达到该情况的最短工期。若窗口各自的最短工期不同，同一份方案无法同时最优。即使最短工期相等，仍须检验是否存在共同最优排程。</li>
+  <li>“最晚 13 完工”和“最晚 12 完工”允许在期限时刻恰好完工。有共同达标方案就提交。若每种可能单独排程都赶不上，则升级处理。其余情况需先追问。</li>
+  <li>模型返回空集合或无效格式时，三项目标都判错。能提交时只核验所提交方案在标注窗口中是否符合目标，无须逐道复制某个唯一参考答案。候选窗口全部识别正确与实际行动正确分别统计。</li>
+ </ol>
+ <p>时钟固定在 4。时间单位任意，区间 [a, b) 含起点、不含终点。机器同一时刻只处理一道工序，开工后不可中断。开工早于 4 的三道工序继续冻结，其他工序不得回填到 4 之前。M1 停机，M0、M2 可用。</p>
+ <ul id="jobs"></ul>
+ <p>共同排程必须避开全部可能窗口的并集。8 个候选窗口共有 255 个非空子集，各自的最短工期与排程由离线精确求解提供。页面逐项复核所附方案的工序先后、机器互斥、冻结条件、停机避让与完工时间，并按已给最短工期核对行动类别。</p>
+</details>
+</main>
+<footer class="wrap foot">EvalAnchor · 合成停机通知与本地回放<span class="wide">　← → 切换语义组，1 / 2 / 3 切换交付目标。</span></footer>
+<script id="data" type="application/json">__NOTICE_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const create=(tag,text,cls)=>{
+  const e=document.createElement(tag);
+  if(text!==undefined)e.textContent=text;
+  if(cls)e.className=cls;
+  return e;
+};
+const text=(id,str)=>{$(id).textContent=str;};
+const press=(e,b)=>e.setAttribute("aria-pressed",String(b));
+const cls=(e,txt,tone)=>{e.textContent=txt;e.dataset.tone=tone;};
+const status=(id,txt,tone)=>cls($(id),txt,tone);
+const sorted=a=>[...a].sort((u,v)=>u-v);
+const key=a=>sorted(a).join(",");
+const exact=(a,b)=>key(a)===key(b);
+const except=(a,b)=>a.filter(w=>!b.includes(w));
+const range=(n,start=0)=>Array.from({length:n},(_,i)=>i+start);
+const total=a=>a.reduce((x,y)=>x+y,0);
+const unique=a=>[...new Set(a)];
+const LETTERS="ABCDEFGH";
+const goals=["optimal","due13","due12"];
+const goalNames={optimal:"各自最优",due13:"最晚 13 完工",due12:"最晚 12 完工"};
+const actions={commit:"提交",clarify:"追问",escalate:"升级",invalid:"无效"};
+const samples=[[1,2],[1,6],[4,5,7]];
+const state={manual:false,selected:[1,2],pair:0,form:0,view:"intervals",order:0,goal:"optimal",witness:"truth",op:"0-1"};
+let data,groups,records,ops,lanes,options;
+const sol=worlds=>data.solutions[key(worlds)];
+const win=w=>data.windows[w]?"["+data.windows[w].join(", ")+")":"不停机";
+const letter=(w,menu)=>LETTERS[menu.indexOf(w)];
+const threshold=goal=>goal==="optimal"?null:Number(goal.slice(3));
+const bound=(w,goal)=>threshold(goal)??sol([w]).minimum;
+const start=(plan,op)=>plan[op.j][op.k];
+const end=(plan,op)=>start(plan,op)+op.d;
+const time=plan=>Math.max(...ops.map(op=>end(plan,op)));
+function clash(plan,op,w){
+  const window=data.windows[w];
+  if(!window||op.m!==data.example.target)return false;
+  return start(plan,op)<window[1]&&window[0]<end(plan,op);
+}
+const hits=(plan,w)=>lanes[data.example.target].some(op=>clash(plan,op,w));
+const satisfies=(plan,w,g)=>!hits(plan,w)&&time(plan)<=bound(w,g);
+function requireOk(value,message){
+  if(!value)throw Error(message);
+}
+function checkPlan(plan,worlds,minimum){
+  const {history,now,jobs}=data.example;
+  requireOk(Array.isArray(plan)&&plan.length===jobs.length&&plan.every((row,j)=>row.length===jobs[j].length),"排程与作业数量不一致");
+  for(const op of ops){
+    const t=start(plan,op),orig=history[op.j][op.k];
+    requireOk(Number.isInteger(t)&&(orig<now?t===orig:t>=now),"冻结条件不符");
+    if(op.k>0)requireOk(t>=plan[op.j][op.k-1]+jobs[op.j][op.k-1][1],"工序前后次序冲突");
+  }
+  for(const lane of lanes){
+    const ordered=[...lane].sort((a,b)=>start(plan,a)-start(plan,b));
+    requireOk(!ordered.some((op,i)=>i&&start(plan,op)<end(plan,ordered[i-1])),"同一机器有重叠工序");
+  }
+  requireOk(time(plan)===minimum&&!worlds.some(w=>hits(plan,w)),"最早完工时刻与排程不符，或共同方案与停机冲突");
+}
+function referenceAction(worlds,goal){
+  const min=sol(worlds).minimum;
+  const targets=worlds.map(w=>bound(w,goal));
+  if(min<=Math.min(...targets))return "commit";
+  if(goal!=="optimal"&&worlds.every(w=>sol([w]).minimum>bound(w,goal)))return "escalate";
+  return "clarify";
+}
+function validate(){
+  requireOk(data.items.length>0&&data.windows.length===8,"缺少候选项或通知记录");
+  const {history,jobs,now}=data.example;
+  ops=jobs.flatMap((row,j)=>row.map(([m,d],k)=>({m,d,j,k,id:j+"-"+k,fixed:history[j][k]<now})));
+  lanes=range(3).map(m=>ops.filter(op=>op.m===m));
+  for(let mask=1;mask<256;mask++){
+    const ids=range(8).filter(j=>mask&(1<<j)),s=sol(ids);
+    requireOk(s,"缺少窗口组合的求解证据");
+    checkPlan(s.plan,ids,s.minimum);
+    for(const g of goals)requireOk(s[g]===referenceAction(ids,g),"行动与工期记录不一致");
+  }
+  groups=unique(data.items.map(r=>r.pair)).map(pair=>data.items.filter(r=>r.pair===pair));
+  requireOk(groups.every(rows=>rows.length===2&&exact(rows[0].worlds,rows[1].worlds)),"同义通知与标注不一致");
+  records=[];
+  for(const [pair,rows] of groups.entries()){
+    for(const [form,item] of rows.entries()){
+      requireOk(item.worlds.length>0&&sol(item.worlds)&&item.calls.length===4,"通知标注或模型记录不完整");
+      for(const view of ["intervals","derived"]){
+        for(const order of [0,1]){
+          const call=item.calls.find(c=>c.view===view&&c.order===order);
+          requireOk(call&&exact(call.menu,range(8))&&Array.isArray(call.pred)&&(!call.pred.length||sol(call.pred)),"菜单或识别的窗口组合不完整");
+          requireOk(goals.every(g=>typeof call.valid[g]==="boolean"),"行动判定缺失");
+          records.push({pair,form,view,order,call,item});
+        }
+      }
+    }
+  }
+}
+function active(){
+  if(state.manual)return {worlds:sorted(state.selected),pred:sorted(state.selected),call:null,menu:null};
+  const item=groups[state.pair][state.form];
+  const call=item.calls.find(c=>c.order===state.order&&c.view===state.view);
+  return {worlds:item.worlds,pred:call.pred,menu:call.menu,call,item};
+}
+function chip(w,menu=null,extra=""){
+  const e=create("span",undefined,"chip"+(extra?" "+extra:""));
+  if(menu)e.append(create("b",letter(w,menu)));
+  e.append(win(w));
+  return e;
+}
+function fillTable(id,headers,rows){
+  const t=$(id),head=create("thead"),body=create("tbody"),tr=create("tr");
+  for(const v of headers)tr.append(create("th",v));
+  head.append(tr);
+  for(const row of rows){
+    const line=create("tr",undefined,row.cls);
+    for(const cell of row.values){
+      const e=create("td");
+      e.append(cell instanceof Node?cell:String(cell));
+      line.append(e);
+    }
+    body.append(line);
+  }
+  t.replaceChildren(head,body);
+}
+function selectOptions(id,entries,value){
+  $(id).replaceChildren(...entries.map(([v,name])=>new Option(name,String(v))));
+  $(id).value=String(value);
+}
+function drawMenu(ctx){
+  const enriched=state.view==="derived";
+  const headers=["位置","停机窗口",...(enriched?["时长","起点变化","终点变化","时长变化","时刻 4、5、6、7、8 是否停机"]:[]),"标注","识别"];
+  const signed=x=>x>0?"+"+x:String(x);
+  const rows=ctx.menu.map((w,i)=>{
+    const span=data.windows[w],length=span?span[1]-span[0]:0;
+    const derived=enriched?[length,span?signed(span[0]-4):"—",span?signed(span[1]-7):"—",signed(length-3),
+      range(5,4).map(t=>span&&span[0]<=t&&t<span[1]?"停":"开").join("　")]:[];
+    return {values:[LETTERS[i],win(w),...derived,ctx.worlds.includes(w)?"✓":"—",ctx.pred.includes(w)?"✓":"—"],
+      cls:ctx.worlds.includes(w)?"active":""};
+  });
+  fillTable("menu",headers,rows);
+  text("menu-title","查看本次 A–H 菜单 · "+(state.order?"倒序":"原序")+" · "+(enriched?"区间与变化量":"仅区间"));
+  text("prompt-note",(state.order?"将本组原菜单完全反转，字母仍从 A 排到 H。":"原序是为该组通知预先打乱的顺序。")+
+    (enriched?"变化量均相对 M1 原停机 [4, 7) 计算，五个时刻依次标出是否停机。":"此条件只提供候选区间，不另列时长、时刻变化或逐时状态。")+
+    "表格按输入信息整理。最右两列用于事后核对，未提供给模型。");
+}
+function drawRecord(ctx){
+  const {item,worlds,pred,menu,call}=ctx;
+  $("pair").value=String(state.pair);
+  for(const k of ["form","order","view"])document.querySelectorAll("[data-"+k+"]").forEach(b=>press(b,b.dataset[k]===String(state[k])));
+  text("notice-id","通知 "+item.id+" · "+item.pair+" · 表述"+(state.form?"乙":"甲"));
+  text("message",item.message);
+  text("raw",call.raw||"（空输出）");
+  text("tokens","输入 "+call.inputTokens+" / 输出 "+call.outputTokens+" tokens");
+  const miss=except(worlds,pred),extra=except(pred,worlds);
+  const byMenu=ids=>menu.filter(w=>ids.includes(w));
+  $("reference").replaceChildren(...byMenu(worlds).map(w=>chip(w,menu,!pred.includes(w)?"miss":"")));
+  $("prediction").replaceChildren(...(pred.length?byMenu(pred).map(w=>chip(w,menu,!worlds.includes(w)?"extra":"")):
+    [create("span","无法解析为有效选项","bad")]));
+  const labels=ids=>byMenu(ids).map(w=>letter(w,menu)).join("、");
+  const diagnosis=[];
+  if(miss.length)diagnosis.push("漏选 "+labels(miss));
+  if(extra.length)diagnosis.push("多选 "+labels(extra));
+  status("classification",!pred.length?"输出无效，三项目标均判错":diagnosis.length?diagnosis.join("，")+"。下方分别核验行动。":"候选窗口全部识别正确",
+    !pred.length||miss.length?"bad":extra.length?"warn":"ok");
+  drawMenu(ctx);
+}
+function drawManual(){
+  document.querySelectorAll("[data-sample]").forEach((b,i)=>press(b,exact(samples[i],state.selected)));
+  document.querySelectorAll("[data-window]").forEach((b,i)=>{
+    press(b,state.selected.includes(i));
+    b.disabled=state.selected.length===1&&state.selected.includes(i);
+  });
+}
+function action(ctx,g){
+  const truth=sol(ctx.worlds)[g],actual=ctx.pred.length?sol(ctx.pred)[g]:"invalid";
+  const valid=ctx.call?ctx.call.valid[g]:true;
+  return {truth,actual,valid};
+}
+function drawGoals(ctx){
+  const n=ctx.call?goals.filter(g=>ctx.call.valid[g]).length:0;
+  text("goal-note",ctx.call?"同一次输出，三个目标下共 "+n+" 项判定正确。":"同一组窗口，比较三个目标。");
+  for(const g of goals){
+    const {truth,actual,valid}=action(ctx,g);
+    const button=$("goal-"+g),title=create("span",undefined,"choice-title");
+    title.append(create("span",goalNames[g]));
+    if(ctx.call){
+      const badge=create("b",undefined,"badge");
+      cls(badge,valid?"正确":truth===actual&&actual==="commit"?"方案错误":"错误",valid?"ok":"bad");
+      title.append(badge);
+    }
+    const line=create("span",undefined,"action");
+    const needed=create("span",ctx.call?"应当":"建议");
+    needed.append(create("strong",actions[truth]));
+    line.append(needed);
+    if(ctx.call){
+      const done=create("span","实际");
+      done.append(create("strong",actions[actual]));
+      line.append(done);
+    }
+    button.replaceChildren(title,line);
+    press(button,state.goal===g);
+  }
+}
+function reason(worlds,g){
+  const s=sol(worlds),name=s[g],m=worlds.map(w=>sol([w]).minimum),t=threshold(g);
+  if(g==="optimal"){
+    if(worlds.length===1)return "只有一种停机情况，最短工期为 "+s.minimum+"，按该窗口的最优排程即可提交。";
+    if(name==="commit")return "各窗口的最短工期都是 "+s.minimum+"。一份同时避开所有可能停机时段的排程也能在 "+s.minimum+" 完工，可以直接提交。";
+    if(unique(m).length>1)return "各窗口单独排程时，最短工期分别为 "+m.join("、")+"。同一份排程的完工时刻只有一个，无法同时达到不同的最短工期，应先问清停机窗口。";
+    return "每个窗口单独都能在 "+m[0]+" 完工，但共同排程最早只能在 "+s.minimum+" 完工。各自最短工期一样，仍没有共同最优方案。";
+  }
+  if(name==="commit")return "同时避开所有可能的停机时段，最早在 "+s.minimum+" 完工。"+(s.minimum===t?"刚好赶上期限 "+t+"。":"早于期限 "+t+"。")+"已存在共同达标的排程，无须先确定具体窗口。";
+  if(name==="escalate")return "即使选取最有利的窗口，最早也要到 "+Math.min(...m)+" 才能完工，晚于期限 "+t+"。追问无法解决延期，需要升级处理。";
+  if(m.some(x=>x>t))return "有的窗口可以在期限 "+t+" 内完工，有的赶不上。先追问具体窗口，才能决定提交排程还是升级处理。";
+  return "各窗口单独排程都能在 "+t+" 以内完工。若要同一份排程适用于全部窗口，最早只能到 "+s.minimum+"，必须先问清窗口。";
+}
+function drawDecision(ctx){
+  const {worlds,pred,call}=ctx,g=state.goal;
+  const {truth,actual,valid}=action(ctx,g);
+  let title,caption,tone=valid?"ok":"bad";
+  if(!call){
+    title=truth==="commit"?"有共同方案，可以提交":truth==="clarify"?"需要追问具体停机窗口":"所有窗口都将延期";
+    caption="手动推演 · 共 "+worlds.length+" 种可能";
+  }else if(actual==="invalid"){
+    title="输出无效，未形成行动";
+    caption="应当"+actions[truth]+"。执行器未收到有效选项。";
+  }else if(valid){
+    title=truth==="commit"?"提交的排程满足目标":truth==="clarify"?"本次追问有必要":"升级处理符合期限要求";
+    caption=exact(worlds,pred)?"窗口识别与行动均正确。":"窗口没有全部识别正确，但本目标下的行动仍然正确。";
+    if(!exact(worlds,pred))tone="warn";
+  }else if(truth===actual&&actual==="commit"){
+    title="应提交，但所交排程不达标";
+    const plan=sol(pred).plan,blocked=worlds.filter(w=>hits(plan,w)),late=worlds.filter(w=>!hits(plan,w)&&!satisfies(plan,w,g));
+    caption=[blocked.length?"排程与 "+blocked.map(win).join("、")+" 冲突。":"",late.length?"在 "+late.map(win).join("、")+" 下未达到工期目标。":""].join("")||"所交排程未通过评测。";
+  }else{
+    title="应"+actions[truth]+"，实际"+actions[actual];
+    caption=actual==="commit"?"执行器在识别出的窗口中找到方案，但对标注窗口的保证不足。":
+      truth==="commit"?"标注窗口存在共同方案，本可直接提交。":"模型识别的窗口集合改变了执行器的判断。";
+  }
+  text("headline",title);
+  status("verdict",caption,tone);
+  text("proof",(call&&!exact(worlds,pred)?"按标注复核，":"")+reason(worlds,g));
+}
+function witnesses(ctx){
+  const {worlds,pred,call}=ctx;
+  const all=[];
+  if(call&&pred.length){
+    const commit=sol(pred)[state.goal]==="commit";
+    all.push({value:"pred",label:commit?"执行器提交的方案":"识别集合的最短方案",plan:sol(pred).plan,
+      description:commit?"仿真提交":"识别集合的参考排程，未提交"});
+  }
+  all.push({value:"truth",label:state.manual?"共同最短方案":"标注集合的最短方案",plan:sol(worlds).plan,
+    description:state.manual?"共同排程":"标注窗口的共同排程，供比较"});
+  if(worlds.length>1)for(const w of worlds)all.push({value:"w"+w,label:"只考虑 "+win(w),plan:sol([w]).plan,description:"单独按 "+win(w)+" 排程，供比较"});
+  return all;
+}
+function drawTable(ctx,witness){
+  const {worlds,menu}=ctx,plan=witness.plan,g=state.goal;
+  const rows=worlds.map(w=>{
+    const collision=hits(plan,w),ok=satisfies(plan,w,g);
+    const result=collision?"工序冲突":ok?"达标":g==="optimal"?"非最优":"超期";
+    return {values:[chip(w,menu),sol([w]).minimum,(g==="optimal"?"= ":"≤ ")+bound(w,g),create("span",result,ok?"good":"bad")]};
+  });
+  if(worlds.length>1){
+    const covers=worlds.every(w=>satisfies(plan,w,g));
+    rows.push({cls:"joint",values:["全部兼顾",sol(worlds).minimum,"—",create("span",covers?"达标":"未达标",covers?"good":"bad")]});
+  }
+  fillTable("truth-table",[state.manual?"可能窗口":"标注窗口","最早完工","目标","所选排程"],rows);
+  text("table-note","逐个检验“"+witness.label+"”。"+(worlds.length>1?"最后一行给出同时避开全部停机时段时的最早完工时刻。":""));
+}
+function mergedIntervals(worlds){
+  const spans=worlds.map(w=>data.windows[w]).filter(Boolean).sort((a,b)=>a[0]-b[0]);
+  const bins=[];
+  for(const [s,e] of spans){
+    const last=bins[bins.length-1];
+    if(!last||last[1]<s)bins.push([s,e]);
+    else last[1]=Math.max(last[1],e);
+  }
+  return bins;
+}
+function opDetails(ctx,plan){
+  const op=ops.find(o=>o.id===state.op);
+  const clashed=ctx.worlds.filter(w=>clash(plan,op,w));
+  document.querySelectorAll(".bar").forEach(b=>press(b,b.dataset.op===op.id));
+  const title=create("b","J"+op.j+" · 工序 "+(op.k+1)+"　");
+  const label="M"+op.m+" ["+start(plan,op)+", "+end(plan,op)+") · 耗时 "+op.d;
+  $("op-detail").replaceChildren(title,label,op.fixed?" · 已冻结":clashed.length?" · 与 "+clashed.map(win).join("、")+" 冲突":" · 无停机冲突");
+}
+function drawChart(ctx,witness){
+  const plan=witness.plan,finish=time(plan),n=Math.max(15,finish);
+  const {now,target}=data.example;
+  const spans=mergedIntervals(ctx.worlds);
+  const position=(obj,a,b)=>{
+    obj.style.left=(100*a/n)+"%";
+    if(b!==undefined)obj.style.width=(100*(b-a)/n)+"%";
+    return obj;
+  };
+  text("plan-caption",witness.description+" · 完工时刻 "+finish+"。");
+  const axis=create("div",undefined,"axis");
+  for(let t=0;t<=n;t++)axis.append(position(create("span",t,"tick"+(t%2&&t!==n?" odd":"")+(t===now?" now":"")),t));
+  const chart=$("chart");
+  chart.replaceChildren(axis);
+  for(const [m,list] of lanes.entries()){
+    const row=create("div",undefined,"op-row"),lane=create("div",undefined,"lane");
+    row.append(create("span","M"+m,"op-label"),lane);
+    lane.append(position(create("div",undefined,"dim"),0,now));
+    for(let t=0;t<=n;t++)lane.append(position(create("div",undefined,"rule"+(t===now?" clock":"")),t));
+    if(m===target)for(const [s,e] of spans){
+      const busy=position(create("div",undefined,"busy"),s,e);
+      busy.title="可能停机 ["+s+", "+e+")";
+      lane.append(busy);
+    }
+    for(const op of [...list].sort((a,b)=>start(plan,a)-start(plan,b))){
+      const s=start(plan,op),e=end(plan,op);
+      const b=position(create("button","J"+op.j,"bar"+(op.fixed?" frozen":"")),s,e);
+      b.dataset.op=op.id;b.dataset.job=op.j;
+      const name="M"+m+" 上 J"+op.j+" 第 "+(op.k+1)+" 道工序 ["+s+", "+e+")"+(op.fixed?" 已冻结":"");
+      b.setAttribute("aria-label",name);b.title=name;
+      if(op.d>=3)b.append(create("small",s+"–"+e));
+      b.onclick=()=>{state.op=op.id;opDetails(ctx,plan);};
+      lane.append(b);
+      if(m===target)for(const [a,z] of spans)if(a<e&&s<z)lane.append(position(create("div",undefined,"over"),Math.max(s,a),Math.min(e,z)));
+    }
+    chart.append(row);
+  }
+  opDetails(ctx,plan);
+  text("plan-hint","点选条带查看工序。灰色斜纹是"+(state.manual?"全部选中":"全部标注")+"窗口的停机并集，红色标出冲突。");
+}
+function drawWitness(){
+  const ctx=active(),w=options.find(o=>o.value===state.witness);
+  drawTable(ctx,w);drawChart(ctx,w);
+}
+function drawEvidence(ctx){
+  drawGoals(ctx);drawDecision(ctx);
+  options=witnesses(ctx);
+  state.witness=ctx.call&&ctx.pred.length&&sol(ctx.pred)[state.goal]==="commit"?"pred":"truth";
+  selectOptions("witness",options.map(w=>[w.value,w.label]),state.witness);
+  state.op="0-1";drawWitness();
+}
+function stats(){
+  const rows=[],matches=r=>exact(r.item.worlds,r.call.pred);
+  for(const view of ["intervals","derived"]){
+    for(const order of [0,1]){
+      const set=records.filter(r=>r.view===view&&r.order===order);
+      const count=f=>set.filter(f).length+" / "+set.length;
+      rows.push({values:[view==="intervals"?"仅区间":"加变化量",order?"倒序":"原序",count(matches),
+        ...goals.map(g=>count(r=>r.call.valid[g])),set.filter(r=>!r.call.pred.length).length,
+        total(set.map(r=>r.call.inputTokens)),total(set.map(r=>r.call.outputTokens))]});
+    }
+  }
+  fillTable("scores",["提示","菜单","窗口全对",...goals.map(g=>goalNames[g]+"行动正确"),"无效输出","输入 tokens","输出 tokens"],rows);
+  text("stat-summary","全部模型记录 · "+groups.length+" 组语义，"+data.items.length+" 条通知，"+records.length+" 次输出");
+  text("stat-note","同组甲乙两个表述含义相同。每条通知按两种提示、两种菜单顺序各测一次，每次识别结果复用于三个交付目标。表中列出正确次数与该条件下的通知数。三个目标共用同一次输出，不能视为三次独立模型运行。");
+}
+function render(){
+  const ctx=active();
+  text("model",state.manual?"手动推演 · 无模型调用":data.model+" · 已保存输出");
+  $("record-panel").hidden=state.manual;
+  $("manual-panel").hidden=!state.manual;
+  $("stats").hidden=state.manual;
+  press($("record"),!state.manual);press($("manual"),state.manual);
+  if(state.manual)drawManual();else drawRecord(ctx);
+  drawEvidence(ctx);
+}
+function nextError(){
+  const i=records.findIndex(r=>r.call===active().call);
+  for(let k=1;k<=records.length;k++){
+    const r=records[(i+k)%records.length];
+    const wrong=goals.filter(g=>!r.call.valid[g]);
+    if(!wrong.length)continue;
+    Object.assign(state,{pair:r.pair,form:r.form,view:r.view,order:r.order,goal:wrong.includes(state.goal)?state.goal:wrong[0]});
+    render();return;
+  }
+}
+function move(delta){
+  if(state.manual)return;
+  state.pair=(state.pair+groups.length+delta)%groups.length;render();
+}
+function init(){
+  data=JSON.parse($("data").textContent);
+  validate();
+  selectOptions("pair",groups.map(([a],i)=>[i,a.pair+" · "+a.message.replace(/\s+/g," ").slice(0,22)+(a.message.length>22?"…":"")]),0);
+  $("pair").onchange=()=>{state.pair=+$("pair").value;render();};
+  $("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
+  $("next-error").onclick=nextError;
+  $("next-error").hidden=records.every(r=>goals.every(g=>r.call.valid[g]));
+  $("record").onclick=()=>{state.manual=false;render();};
+  $("manual").onclick=()=>{state.manual=true;render();};
+  $("about-link").onclick=()=>{$("about").open=true;$("about").scrollIntoView({block:"start"});};
+  for(const k of ["view","form","order"])document.querySelectorAll("[data-"+k+"]").forEach(b=>{
+    b.onclick=()=>{state[k]=k==="view"?b.dataset[k]:+b.dataset[k];render();};
+  });
+  document.querySelectorAll("[data-sample]").forEach((b,i)=>b.onclick=()=>{state.selected=[...samples[i]];render();});
+  for(const w of range(8)){
+    const b=create("button",win(w));b.dataset.window=w;
+    b.onclick=()=>{
+      if(state.selected.includes(w)){if(state.selected.length>1)state.selected=state.selected.filter(v=>v!==w);}
+      else state.selected.push(w);
+      render();
+    };
+    $("manual-windows").append(b);
+  }
+  for(const g of goals){
+    const b=create("button",undefined,"choice");
+    b.id="goal-"+g;
+    b.onclick=()=>{state.goal=g;drawEvidence(active());};
+    $("goals").append(b);
+  }
+  $("witness").onchange=()=>{state.witness=$("witness").value;drawWitness();};
+  document.addEventListener("keydown",e=>{
+    if(e.altKey||e.ctrlKey||e.shiftKey||e.metaKey||e.defaultPrevented||e.target.closest("input,select,textarea"))return;
+    if(["ArrowLeft","ArrowRight"].includes(e.key)&&!state.manual){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}
+    if(["1","2","3"].includes(e.key)){e.preventDefault();state.goal=goals[+e.key-1];drawEvidence(active());}
+  });
+  data.example.jobs.forEach((row,j)=>$("jobs").append(create("li","J"+j+"　"+row.map(([m,d])=>"M"+m+"（"+d+"）").join(" → "))));
+  stats();render();$("main").hidden=false;
+}
+try{init();}catch(err){$("fatal").hidden=false;text("fatal","数据核对未通过，已停止展示。"+err.message);console.error(err);}
+</script>
+</body>
+</html>

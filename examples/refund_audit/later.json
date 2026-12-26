@@ -1,0 +1,16 @@
+[
+  {
+    "file": "airline_llm_agent_qwen3-max-2026-01-23_user_simulator_gpt-4.1-2025-04-14.json",
+    "name": "qwenMaxJan",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/70e700cb117905f36ac058a9da10d29420e679b3/web/leaderboard/public/submissions/qwen3-max_qwen_2026-01-23/trajectories/airline_llm_agent_qwen3-max-2026-01-23_user_simulator_gpt-4.1-2025-04-14.json",
+    "bytes": 14240802,
+    "sha256": "f37372a28581fcc8913c9eaba392388b403ff313ddda47aa2c2704e00acbd2ca"
+  },
+  {
+    "file": "airline_results.json",
+    "name": "aana",
+    "url": "https://huggingface.co/datasets/mindbomber/aana-tau2-bench-gpt41mini-1trial/resolve/90b6a6574253cac3b7173a7299642004df056223/trajectories/airline_results.json",
+    "bytes": 5790002,
+    "sha256": "d493614b7cea017a3c4709e00b0b8f4d7ee327db534f9115c9b444833ef072d2"
+  }
+]

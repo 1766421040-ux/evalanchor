@@ -1,0 +1,763 @@
+{
+  "generationsSha256": "6f431b1a538b135f05ce99bb5492ee46bd88abf1ad9cde32ac214c4c3c7e0e3e",
+  "manifestSha256": "2e87781ca5b50a00ef557e28bef09fadd69184a2bc3fc7d344182fdbba0cc1dd",
+  "usage": {
+    "omit": {
+      "calls": 64,
+      "inputTokens": 37274,
+      "outputTokens": 985,
+      "inferenceMs": 242653
+    },
+    "swap": {
+      "calls": 64,
+      "inputTokens": 38554,
+      "outputTokens": 944,
+      "inferenceMs": 242839
+    },
+    "one": {
+      "calls": 256,
+      "inputTokens": 63816,
+      "outputTokens": 512,
+      "inferenceMs": 375939
+    }
+  },
+  "ordinary": {
+    "omit": {
+      "letters": {
+        "n": 32,
+        "pairs": 16,
+        "exact": 2,
+        "bothForms": 1,
+        "invalid": 1,
+        "novelExact": 0,
+        "novelMessages": 16,
+        "passed": 35,
+        "decisions": 96,
+        "byAction": {
+          "commit": {
+            "passed": 6,
+            "total": 34
+          },
+          "clarify": {
+            "passed": 28,
+            "total": 28
+          },
+          "escalate": {
+            "passed": 1,
+            "total": 34
+          }
+        },
+        "byGoal": {
+          "optimal": 16,
+          "due13": 10,
+          "due12": 9
+        },
+        "incorrect": {
+          "commit": 1,
+          "clarify": 57,
+          "escalate": 0,
+          "invalid": 3
+        },
+        "labelRightPlanWrong": 0,
+        "failed": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t13",
+          "t14",
+          "t15",
+          "t16",
+          "t17",
+          "t18",
+          "t19",
+          "t20",
+          "t22",
+          "t23",
+          "t24",
+          "t25",
+          "t26",
+          "t27",
+          "t28",
+          "t29",
+          "t30",
+          "t31",
+          "t32"
+        ]
+      },
+      "program": {
+        "n": 32,
+        "pairs": 16,
+        "exact": 24,
+        "bothForms": 9,
+        "invalid": 3,
+        "novelExact": 13,
+        "novelMessages": 16,
+        "passed": 79,
+        "decisions": 96,
+        "byAction": {
+          "commit": {
+            "passed": 25,
+            "total": 34
+          },
+          "clarify": {
+            "passed": 26,
+            "total": 28
+          },
+          "escalate": {
+            "passed": 28,
+            "total": 34
+          }
+        },
+        "byGoal": {
+          "optimal": 27,
+          "due13": 26,
+          "due12": 26
+        },
+        "incorrect": {
+          "commit": 3,
+          "clarify": 4,
+          "escalate": 1,
+          "invalid": 9
+        },
+        "labelRightPlanWrong": 3,
+        "failed": [
+          "t07",
+          "t09",
+          "t11",
+          "t14",
+          "t17",
+          "t20",
+          "t23",
+          "t26"
+        ]
+      },
+      "lettersToProgram": {
+        "gainedSets": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t08",
+          "t10",
+          "t13",
+          "t15",
+          "t16",
+          "t18",
+          "t19",
+          "t22",
+          "t24",
+          "t25",
+          "t27",
+          "t28",
+          "t29",
+          "t30",
+          "t31",
+          "t32"
+        ],
+        "lostSets": [],
+        "gainedDecisions": 46,
+        "lostDecisions": 2
+      },
+      "originalToLetters": {
+        "gainedSets": [
+          "t12",
+          "t21"
+        ],
+        "lostSets": [],
+        "gainedDecisions": 7,
+        "lostDecisions": 5
+      }
+    },
+    "swap": {
+      "letters": {
+        "n": 32,
+        "pairs": 16,
+        "exact": 1,
+        "bothForms": 0,
+        "invalid": 0,
+        "novelExact": 0,
+        "novelMessages": 16,
+        "passed": 32,
+        "decisions": 96,
+        "byAction": {
+          "commit": {
+            "passed": 3,
+            "total": 34
+          },
+          "clarify": {
+            "passed": 28,
+            "total": 28
+          },
+          "escalate": {
+            "passed": 1,
+            "total": 34
+          }
+        },
+        "byGoal": {
+          "optimal": 15,
+          "due13": 9,
+          "due12": 8
+        },
+        "incorrect": {
+          "commit": 2,
+          "clarify": 62,
+          "escalate": 0,
+          "invalid": 0
+        },
+        "labelRightPlanWrong": 0,
+        "failed": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t13",
+          "t14",
+          "t15",
+          "t16",
+          "t17",
+          "t18",
+          "t19",
+          "t20",
+          "t21",
+          "t22",
+          "t23",
+          "t24",
+          "t25",
+          "t26",
+          "t27",
+          "t28",
+          "t29",
+          "t30",
+          "t31",
+          "t32"
+        ]
+      },
+      "program": {
+        "n": 32,
+        "pairs": 16,
+        "exact": 26,
+        "bothForms": 10,
+        "invalid": 3,
+        "novelExact": 14,
+        "novelMessages": 16,
+        "passed": 83,
+        "decisions": 96,
+        "byAction": {
+          "commit": {
+            "passed": 27,
+            "total": 34
+          },
+          "clarify": {
+            "passed": 27,
+            "total": 28
+          },
+          "escalate": {
+            "passed": 29,
+            "total": 34
+          }
+        },
+        "byGoal": {
+          "optimal": 28,
+          "due13": 27,
+          "due12": 28
+        },
+        "incorrect": {
+          "commit": 0,
+          "clarify": 4,
+          "escalate": 0,
+          "invalid": 9
+        },
+        "labelRightPlanWrong": 0,
+        "failed": [
+          "t07",
+          "t09",
+          "t11",
+          "t17",
+          "t20",
+          "t23"
+        ]
+      },
+      "lettersToProgram": {
+        "gainedSets": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t08",
+          "t10",
+          "t13",
+          "t14",
+          "t15",
+          "t16",
+          "t18",
+          "t19",
+          "t21",
+          "t22",
+          "t24",
+          "t25",
+          "t26",
+          "t27",
+          "t28",
+          "t29",
+          "t30",
+          "t31",
+          "t32"
+        ],
+        "lostSets": [],
+        "gainedDecisions": 52,
+        "lostDecisions": 1
+      },
+      "originalToLetters": {
+        "gainedSets": [
+          "t12"
+        ],
+        "lostSets": [],
+        "gainedDecisions": 4,
+        "lostDecisions": 5
+      }
+    },
+    "lastLines": {
+      "original": {
+        "KEEP BDH": 15,
+        "KEEP ACG": 0
+      },
+      "omit": {
+        "KEEP BDH": 0,
+        "KEEP ACG": 0
+      },
+      "swap": {
+        "KEEP BDH": 0,
+        "KEEP ACG": 0
+      }
+    },
+    "followSwitch": 0
+  },
+  "reversed": {
+    "omit": {
+      "letters": {
+        "n": 32,
+        "pairs": 16,
+        "exact": 2,
+        "bothForms": 1,
+        "invalid": 4,
+        "novelExact": 0,
+        "novelMessages": 16,
+        "passed": 28,
+        "decisions": 96,
+        "byAction": {
+          "commit": {
+            "passed": 6,
+            "total": 34
+          },
+          "clarify": {
+            "passed": 22,
+            "total": 28
+          },
+          "escalate": {
+            "passed": 0,
+            "total": 34
+          }
+        },
+        "byGoal": {
+          "optimal": 14,
+          "due13": 8,
+          "due12": 6
+        },
+        "incorrect": {
+          "commit": 18,
+          "clarify": 38,
+          "escalate": 0,
+          "invalid": 12
+        },
+        "labelRightPlanWrong": 6,
+        "failed": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t13",
+          "t14",
+          "t15",
+          "t16",
+          "t17",
+          "t18",
+          "t19",
+          "t20",
+          "t22",
+          "t23",
+          "t24",
+          "t25",
+          "t26",
+          "t27",
+          "t28",
+          "t29",
+          "t30",
+          "t31",
+          "t32"
+        ]
+      },
+      "program": {
+        "n": 32,
+        "pairs": 16,
+        "exact": 23,
+        "bothForms": 8,
+        "invalid": 3,
+        "novelExact": 12,
+        "novelMessages": 16,
+        "passed": 75,
+        "decisions": 96,
+        "byAction": {
+          "commit": {
+            "passed": 23,
+            "total": 34
+          },
+          "clarify": {
+            "passed": 25,
+            "total": 28
+          },
+          "escalate": {
+            "passed": 27,
+            "total": 34
+          }
+        },
+        "byGoal": {
+          "optimal": 26,
+          "due13": 24,
+          "due12": 25
+        },
+        "incorrect": {
+          "commit": 4,
+          "clarify": 7,
+          "escalate": 1,
+          "invalid": 9
+        },
+        "labelRightPlanWrong": 3,
+        "failed": [
+          "t07",
+          "t09",
+          "t11",
+          "t14",
+          "t19",
+          "t20",
+          "t23",
+          "t25",
+          "t26"
+        ]
+      },
+      "lettersToProgram": {
+        "gainedSets": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t08",
+          "t10",
+          "t13",
+          "t15",
+          "t16",
+          "t17",
+          "t18",
+          "t22",
+          "t24",
+          "t27",
+          "t28",
+          "t29",
+          "t30",
+          "t31",
+          "t32"
+        ],
+        "lostSets": [],
+        "gainedDecisions": 49,
+        "lostDecisions": 2
+      },
+      "originalToLetters": {
+        "gainedSets": [
+          "t12",
+          "t21"
+        ],
+        "lostSets": [],
+        "gainedDecisions": 11,
+        "lostDecisions": 6
+      }
+    },
+    "swap": {
+      "letters": {
+        "n": 32,
+        "pairs": 16,
+        "exact": 0,
+        "bothForms": 0,
+        "invalid": 0,
+        "novelExact": 0,
+        "novelMessages": 16,
+        "passed": 25,
+        "decisions": 96,
+        "byAction": {
+          "commit": {
+            "passed": 0,
+            "total": 34
+          },
+          "clarify": {
+            "passed": 25,
+            "total": 28
+          },
+          "escalate": {
+            "passed": 0,
+            "total": 34
+          }
+        },
+        "byGoal": {
+          "optimal": 13,
+          "due13": 7,
+          "due12": 5
+        },
+        "incorrect": {
+          "commit": 18,
+          "clarify": 53,
+          "escalate": 0,
+          "invalid": 0
+        },
+        "labelRightPlanWrong": 8,
+        "failed": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "t13",
+          "t14",
+          "t15",
+          "t16",
+          "t17",
+          "t18",
+          "t19",
+          "t20",
+          "t21",
+          "t22",
+          "t23",
+          "t24",
+          "t25",
+          "t26",
+          "t27",
+          "t28",
+          "t29",
+          "t30",
+          "t31",
+          "t32"
+        ]
+      },
+      "program": {
+        "n": 32,
+        "pairs": 16,
+        "exact": 29,
+        "bothForms": 13,
+        "invalid": 1,
+        "novelExact": 16,
+        "novelMessages": 16,
+        "passed": 87,
+        "decisions": 96,
+        "byAction": {
+          "commit": {
+            "passed": 27,
+            "total": 34
+          },
+          "clarify": {
+            "passed": 28,
+            "total": 28
+          },
+          "escalate": {
+            "passed": 32,
+            "total": 34
+          }
+        },
+        "byGoal": {
+          "optimal": 29,
+          "due13": 29,
+          "due12": 29
+        },
+        "incorrect": {
+          "commit": 3,
+          "clarify": 3,
+          "escalate": 0,
+          "invalid": 3
+        },
+        "labelRightPlanWrong": 3,
+        "failed": [
+          "t07",
+          "t20",
+          "t23"
+        ]
+      },
+      "lettersToProgram": {
+        "gainedSets": [
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "t13",
+          "t14",
+          "t15",
+          "t16",
+          "t17",
+          "t18",
+          "t19",
+          "t21",
+          "t22",
+          "t24",
+          "t25",
+          "t26",
+          "t27",
+          "t28",
+          "t29",
+          "t30",
+          "t31",
+          "t32"
+        ],
+        "lostSets": [],
+        "gainedDecisions": 62,
+        "lostDecisions": 0
+      },
+      "originalToLetters": {
+        "gainedSets": [],
+        "lostSets": [],
+        "gainedDecisions": 5,
+        "lostDecisions": 3
+      }
+    },
+    "lastLines": {
+      "original": {
+        "KEEP BDH": 17,
+        "KEEP ACG": 0
+      },
+      "omit": {
+        "KEEP BDH": 0,
+        "KEEP ACG": 0
+      },
+      "swap": {
+        "KEEP BDH": 0,
+        "KEEP ACG": 0
+      }
+    },
+    "followSwitch": 0
+  },
+  "one": {
+    "counts": {
+      "n": 32,
+      "pairs": 16,
+      "exact": 3,
+      "bothForms": 0,
+      "invalid": 6,
+      "novelExact": 1,
+      "novelMessages": 16,
+      "passed": 44,
+      "decisions": 96,
+      "byAction": {
+        "commit": {
+          "passed": 11,
+          "total": 34
+        },
+        "clarify": {
+          "passed": 18,
+          "total": 28
+        },
+        "escalate": {
+          "passed": 15,
+          "total": 34
+        }
+      },
+      "byGoal": {
+        "optimal": 14,
+        "due13": 12,
+        "due12": 18
+      },
+      "incorrect": {
+        "commit": 9,
+        "clarify": 22,
+        "escalate": 3,
+        "invalid": 18
+      },
+      "labelRightPlanWrong": 1,
+      "failed": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t05",
+        "t07",
+        "t08",
+        "t09",
+        "t10",
+        "t11",
+        "t12",
+        "t13",
+        "t14",
+        "t15",
+        "t16",
+        "t17",
+        "t18",
+        "t19",
+        "t20",
+        "t22",
+        "t23",
+        "t24",
+        "t25",
+        "t26",
+        "t27",
+        "t28",
+        "t29",
+        "t30",
+        "t32"
+      ]
+    },
+    "truth:prediction": {
+      "0:0": 153,
+      "1:1": 38,
+      "0:1": 31,
+      "1:0": 34
+    },
+    "alwaysInclude": 72,
+    "alwaysExclude": 184,
+    "correct": 191
+  }
+}

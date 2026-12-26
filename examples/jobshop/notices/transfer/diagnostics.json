@@ -1,0 +1,405 @@
+{
+  "ordinary": {
+    "A": {
+      "published": {
+        "exact": 2,
+        "passed": 34,
+        "incorrect": {
+          "commit": 1,
+          "clarify": 55,
+          "escalate": 3,
+          "invalid": 3
+        },
+        "alwaysClarify": 28
+      },
+      "allowReservation": {
+        "exact": 2,
+        "passed": 36,
+        "incorrect": {
+          "commit": 1,
+          "clarify": 53,
+          "escalate": 3,
+          "invalid": 3
+        },
+        "alwaysClarify": 31
+      },
+      "allGoalsRightWithWrongSet": 4,
+      "silentErrors": [
+        "t15",
+        "t19",
+        "t22",
+        "t26"
+      ],
+      "wrongCommit": [
+        [
+          "t18",
+          "due13"
+        ]
+      ]
+    },
+    "B": {
+      "published": {
+        "exact": 0,
+        "passed": 33,
+        "incorrect": {
+          "commit": 4,
+          "clarify": 56,
+          "escalate": 0,
+          "invalid": 3
+        },
+        "alwaysClarify": 28
+      },
+      "allowReservation": {
+        "exact": 0,
+        "passed": 33,
+        "incorrect": {
+          "commit": 4,
+          "clarify": 56,
+          "escalate": 0,
+          "invalid": 3
+        },
+        "alwaysClarify": 31
+      },
+      "allGoalsRightWithWrongSet": 7,
+      "silentErrors": [
+        "t03",
+        "t15",
+        "t18",
+        "t19",
+        "t22",
+        "t26",
+        "t27"
+      ],
+      "wrongCommit": [
+        [
+          "t01",
+          "due13"
+        ],
+        [
+          "t09",
+          "due13"
+        ],
+        [
+          "t25",
+          "due13"
+        ],
+        [
+          "t28",
+          "due13"
+        ]
+      ]
+    },
+    "B_prime": {
+      "published": {
+        "exact": 26,
+        "passed": 83,
+        "incorrect": {
+          "commit": 1,
+          "clarify": 3,
+          "escalate": 0,
+          "invalid": 9
+        },
+        "alwaysClarify": 28
+      },
+      "allowReservation": {
+        "exact": 26,
+        "passed": 83,
+        "incorrect": {
+          "commit": 1,
+          "clarify": 3,
+          "escalate": 0,
+          "invalid": 9
+        },
+        "alwaysClarify": 31
+      },
+      "allGoalsRightWithWrongSet": 1,
+      "silentErrors": [
+        "t11"
+      ],
+      "wrongCommit": [
+        [
+          "t17",
+          "optimal"
+        ]
+      ]
+    },
+    "C": {
+      "published": {
+        "exact": 24,
+        "passed": 77,
+        "incorrect": {
+          "commit": 3,
+          "clarify": 9,
+          "escalate": 1,
+          "invalid": 6
+        },
+        "alwaysClarify": 28
+      },
+      "allowReservation": {
+        "exact": 23,
+        "passed": 74,
+        "incorrect": {
+          "commit": 6,
+          "clarify": 9,
+          "escalate": 1,
+          "invalid": 6
+        },
+        "alwaysClarify": 31
+      },
+      "allGoalsRightWithWrongSet": 0,
+      "silentErrors": [],
+      "wrongCommit": [
+        [
+          "t19",
+          "optimal"
+        ],
+        [
+          "t19",
+          "due13"
+        ],
+        [
+          "t19",
+          "due12"
+        ]
+      ]
+    },
+    "B_to_B_prime": {
+      "gainedSets": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t05",
+        "t06",
+        "t08",
+        "t10",
+        "t12",
+        "t13",
+        "t14",
+        "t15",
+        "t16",
+        "t18",
+        "t19",
+        "t21",
+        "t22",
+        "t24",
+        "t25",
+        "t26",
+        "t27",
+        "t28",
+        "t29",
+        "t30",
+        "t31",
+        "t32"
+      ],
+      "lostSets": [],
+      "gainedDecisions": 52,
+      "lostDecisions": 2
+    },
+    "A_to_C": {
+      "gainedSets": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t05",
+        "t06",
+        "t08",
+        "t10",
+        "t13",
+        "t15",
+        "t17",
+        "t18",
+        "t22",
+        "t23",
+        "t24",
+        "t27",
+        "t28",
+        "t29",
+        "t30",
+        "t31",
+        "t32"
+      ],
+      "lostSets": [],
+      "gainedDecisions": 45,
+      "lostDecisions": 7
+    }
+  },
+  "reversed": {
+    "A": {
+      "published": {
+        "exact": 2,
+        "passed": 36,
+        "incorrect": {
+          "commit": 1,
+          "clarify": 56,
+          "escalate": 0,
+          "invalid": 3
+        },
+        "alwaysClarify": 28
+      },
+      "allowReservation": {
+        "exact": 2,
+        "passed": 39,
+        "incorrect": {
+          "commit": 1,
+          "clarify": 53,
+          "escalate": 0,
+          "invalid": 3
+        },
+        "alwaysClarify": 31
+      },
+      "allGoalsRightWithWrongSet": 5,
+      "silentErrors": [
+        "t03",
+        "t15",
+        "t19",
+        "t22",
+        "t26"
+      ],
+      "wrongCommit": [
+        [
+          "t18",
+          "due13"
+        ]
+      ]
+    },
+    "B": {
+      "published": {
+        "exact": 0,
+        "passed": 23,
+        "incorrect": {
+          "commit": 7,
+          "clarify": 63,
+          "escalate": 0,
+          "invalid": 3
+        },
+        "alwaysClarify": 28
+      },
+      "allowReservation": {
+        "exact": 0,
+        "passed": 26,
+        "incorrect": {
+          "commit": 7,
+          "clarify": 60,
+          "escalate": 0,
+          "invalid": 3
+        },
+        "alwaysClarify": 31
+      },
+      "allGoalsRightWithWrongSet": 4,
+      "silentErrors": [
+        "t03",
+        "t19",
+        "t22",
+        "t26"
+      ],
+      "wrongCommit": [
+        [
+          "t08",
+          "due13"
+        ],
+        [
+          "t08",
+          "due12"
+        ],
+        [
+          "t18",
+          "due13"
+        ],
+        [
+          "t18",
+          "due12"
+        ],
+        [
+          "t29",
+          "optimal"
+        ],
+        [
+          "t29",
+          "due13"
+        ],
+        [
+          "t29",
+          "due12"
+        ]
+      ]
+    },
+    "B_prime": {
+      "published": {
+        "exact": 27,
+        "passed": 86,
+        "incorrect": {
+          "commit": 3,
+          "clarify": 3,
+          "escalate": 1,
+          "invalid": 3
+        },
+        "alwaysClarify": 28
+      },
+      "allowReservation": {
+        "exact": 27,
+        "passed": 86,
+        "incorrect": {
+          "commit": 3,
+          "clarify": 3,
+          "escalate": 1,
+          "invalid": 3
+        },
+        "alwaysClarify": 31
+      },
+      "allGoalsRightWithWrongSet": 1,
+      "silentErrors": [
+        "t11"
+      ],
+      "wrongCommit": [
+        [
+          "t07",
+          "optimal"
+        ],
+        [
+          "t07",
+          "due13"
+        ],
+        [
+          "t07",
+          "due12"
+        ]
+      ]
+    },
+    "B_to_B_prime": {
+      "gainedSets": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t05",
+        "t06",
+        "t08",
+        "t09",
+        "t10",
+        "t12",
+        "t13",
+        "t14",
+        "t15",
+        "t16",
+        "t17",
+        "t18",
+        "t19",
+        "t21",
+        "t22",
+        "t24",
+        "t25",
+        "t27",
+        "t28",
+        "t29",
+        "t30",
+        "t31",
+        "t32"
+      ],
+      "lostSets": [],
+      "gainedDecisions": 64,
+      "lostDecisions": 4
+    }
+  }
+}

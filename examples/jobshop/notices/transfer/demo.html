@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EvalAnchor · 模型与执行器如何分工</title>
+<style>
+:root{
+ --ink:#142f37;--soft:#516970;--green:#006b5c;--deep:#123e40;--paper:#f2f5f4;--rule:#dae4e1;--mint:#e3f4ed;
+ --mist:#f0f4f4;--blue:#40579d;--red:#a53927;--blush:#fcece8;--amber:#874807;--cream:#fff4dd;
+ --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,blockquote,pre,ul,ol{margin:0}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button{border:0;background:transparent;padding:0}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d18b20;outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}
+summary{cursor:pointer;font-size:14px;font-weight:620}
+[hidden]{display:none!important}
+code,pre,.mono{font-family:var(--mono);font-size:.94em}
+h1{font-size:clamp(23px,2.4vw,32px);font-weight:730;letter-spacing:-.04em;line-height:1.38}
+h2{font-size:17px;font-weight:670;line-height:1.45}
+h3{font-size:15px;font-weight:650;line-height:1.4}
+.wrap{width:min(1176px,93%);margin-inline:auto}
+.top{background:#fff;border-bottom:1px solid var(--rule)}
+.row,.brand,.seg,.nav,.fields,.head,.inline,.controls,.metric-line,.tabs,.legend,.status,.menu-row,.proc,.flags,.b-note,.words,.shortcuts,.results,.pick{display:flex;align-items:center}
+.row,.head,.metric-line,.b-note{justify-content:space-between;gap:12px}
+.row,.controls,.head,.words,.flags,.shortcuts,.results,.b-note{flex-wrap:wrap}
+.top .row{min-height:57px}
+.brand{gap:11px;white-space:nowrap;font-size:19px;letter-spacing:-.06em;font-weight:740}
+.brand b{color:var(--green)}
+.brand svg{width:28px;height:28px}
+.brand small{font-size:13px;letter-spacing:0;color:var(--soft);font-weight:530;padding-left:12px;border-left:1px solid var(--rule)}
+.link{color:var(--green);font-size:13px;font-weight:590}
+.link:hover:not(:disabled){text-decoration:underline;text-underline-offset:4px}
+.shortcuts{gap:18px}
+main{padding:23px 0 19px}
+.intro p{margin-top:5px;color:var(--soft);font-size:14px}
+.hint,.foot,.label{font-size:12.5px;color:var(--soft)}
+.label{font-weight:560}
+.foot{padding-bottom:20px}
+.pill,.mark,.key{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.pill{background:var(--mint);color:var(--green);font-size:12px;line-height:1.4;font-weight:610;padding:5px 9px;border-radius:6px}
+.panel{border-radius:14px;background:white;border:1px solid var(--rule);min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.metric{padding:14px 17px 13px;min-width:0}
+.proc{gap:8px;font-weight:640;font-size:14px}
+[data-arm=A]{--arm:#485e78;--bg:#edf1f7}
+[data-arm=B]{--arm:#454d93;--bg:#eeeeff}
+[data-arm=B_prime]{--arm:#096b5b;--bg:#e4f4ef}
+[data-arm=C]{--arm:#80533b;--bg:#f9eee3}
+.mark{background:var(--bg);color:var(--arm);height:24px;min-width:29px;border-radius:6px;font:700 14px/1 var(--mono);padding:0 4px}
+.metric-line{margin:8px 0 7px;align-items:baseline;justify-content:flex-start;gap:7px}
+.score{font-weight:740;font-size:31px;line-height:1.22;letter-spacing:-.05em}
+.den{font-weight:500;font-size:15px;color:var(--soft);margin-left:3px;letter-spacing:0}
+.percent{color:var(--arm);font-size:13px;margin-left:auto;font-weight:650}
+.results{padding-top:8px;border-top:1px solid #e5eceb;gap:4px;justify-content:space-between;color:var(--soft);font-size:13px}
+.results b{color:var(--ink);font-size:14px;font-weight:650;margin-left:4px}
+.results b.bad{color:var(--red)}
+#countline{margin:8px 2px 15px}
+.controls{gap:9px 18px;padding:12px 17px;background:#fafcfb;border-bottom:1px solid var(--rule);border-radius:14px 14px 0 0}
+.nav,.fields{gap:7px;white-space:nowrap}
+.nav{flex:1;min-width:225px}
+select{background:white;border:1px solid #cad9d6;border-radius:7px;min-width:0;height:35px;color:var(--ink);padding:0 7px;font-size:13px;font-weight:540;max-width:100%}
+.nav select{width:100%;text-overflow:ellipsis}
+.nav button{display:grid;place-items:center;background:white;border:1px solid #cfdbd9;border-radius:7px;width:32px;height:35px;flex-shrink:0}
+.nav button:hover{background:var(--mint)}
+.nav svg{width:17px;height:17px}
+.seg{background:#e9efee;border-radius:8px;padding:3px;gap:2px}
+.seg button{border-radius:6px;min-height:29px;padding:4px 11px;color:#425d63;white-space:nowrap;font-size:13px;font-weight:570}
+.seg button:hover:not(:disabled){background:#f7faf9}
+.seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover{background:var(--deep);color:white}
+.notice{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);gap:19px;padding:16px 20px}
+.message{border-right:1px solid var(--rule);padding-right:18px}
+blockquote{font-size:clamp(16px,1.45vw,19px);font-weight:610;line-height:1.54;letter-spacing:-.01em;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.words{gap:5px;margin-top:6px}
+.win{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:2px 6px;background:var(--mist);border:1px solid #e1eae7;border-radius:5px;color:#1a4145;font:560 12px/1.5 var(--mono)}
+.win b{border-radius:3px;background:white;color:var(--green);padding:1px 4px;line-height:1.3;font-size:11px}
+.win.extra{background:var(--cream);border-color:#f0dfba;color:var(--amber)}
+.win.extra b{color:var(--amber)}
+#target-summary{font-size:13px;color:var(--soft);margin-top:7px}
+.b-note{flex-wrap:nowrap;padding:10px 19px 11px;background:#e9f4f1;border-top:1px solid #d5e8e2;border-radius:0 0 14px 14px;color:#164d48;font-size:13px}
+.b-note[data-tone=warn]{background:#fff5df;color:#734209;border-top-color:#efdfba}
+.b-note .link{white-space:nowrap}
+#b-note{overflow-wrap:anywhere}
+#b-note b{font-weight:700}
+.compare{margin-top:17px}
+.compare .head{margin-bottom:9px;gap:8px}
+table{text-align:left;border-collapse:collapse;width:100%}
+th,td{font-weight:470;padding:8px 12px;font-size:13px;border-bottom:1px solid #e4ebe9;text-align:left;line-height:1.5;vertical-align:middle}
+th{font-weight:560;color:var(--soft);font-size:12px}
+tr:last-child td{border-bottom:0}
+thead th{background:#f8fbfa}
+.scroll{overflow-x:auto}
+.inside{overflow:hidden}
+.matrix{table-layout:fixed}
+.matrix tr>*:first-child{width:147px;padding-left:18px}
+.matrix tr>*:not(:first-child){border-left:1px solid #e6edeb}
+.matrix tr>th,.matrix tr>td{word-wrap:break-word;overflow-wrap:anywhere}
+.matrix td{font-weight:510}
+.matrix .left{color:var(--soft);font-weight:560}
+.matrix .raw td{vertical-align:top}
+.matrix .raw td:first-child{vertical-align:middle}
+.matrix td pre,.mobile-cards pre{font:500 13px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;color:#203f4c}
+.matrix .note,.mobile-cards .note{font:430 12px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--soft);margin-top:4px}
+.matrix .words{margin:0 0 4px}
+.matrix .win{padding:2px 4px;gap:3px}
+.matrix .goal.active td{background:#f0f7f4}
+.matrix .goal.active td:first-child{box-shadow:inset 3px 0 var(--green)}
+.goal button{font-weight:630;color:var(--ink);text-align:left}
+.goal button:hover{color:var(--green)}
+.goal button small{font-weight:500;color:var(--soft);font-size:12px;margin-left:7px}
+.goal.active button,.goal.active button small{color:var(--green)}
+.status{gap:6px;flex-wrap:wrap;font-size:13px}
+.status b{font-weight:620}
+.pass,.bad,.warn,.neutral{font-size:12px;font-weight:590}
+.pass{color:var(--green)}
+.bad{color:var(--red)}
+.warn{color:var(--amber)}
+.neutral{color:var(--soft)}
+.badge{display:inline-flex;align-items:center;white-space:nowrap;padding:2px 6px;border-radius:4px}
+.badge.pass{background:var(--mint)}
+.badge.bad{background:var(--blush)}
+.matrix .extracell{padding-block:6px}
+#case-note{padding:9px 17px 10px;background:#fafcfb;border-top:1px solid var(--rule);font-size:13px}
+#case-note b{margin-right:8px}
+.mobile-cards{display:none}
+#calendar,.details{margin-top:14px;padding:16px 19px}
+#calendar .head{margin-bottom:5px}
+#calendar .hint{margin-top:4px}
+#calendar table{margin-top:11px}
+#calendar th,#calendar td{padding:7px 11px;white-space:nowrap}
+#calendar tr.current td{background:#f2f7f5}
+#calendar tr.different td{background:#fff6e4}
+#calendar tr.current.different td{background:#ffefc7}
+.pick{gap:6px;white-space:nowrap}
+.pick b{font:600 12px/1.4 var(--mono);color:#597177}
+.pick .yes{color:var(--green);font-weight:620}
+.pick .no{color:#698185}
+.pick .bad,.pick .warn{font-size:13px}
+.cal-window{font:580 13px var(--mono);color:var(--ink);text-decoration:underline;text-decoration-color:#b0c1c1;text-underline-offset:3px}
+.cal-window:hover,.cal-window[aria-pressed=true]{color:var(--green);text-decoration-color:var(--green)}
+#detail{padding:12px 14px;border-radius:9px;background:var(--mist);margin-top:8px;overflow-wrap:anywhere}
+#detail .head{margin:0 0 6px}
+#detail h3{font-size:14px}
+#detail p{font-size:13px}
+#detail p+p{margin-top:6px}
+#detail code{font-size:13px}
+.details{padding-block:13px}
+.details p,.details ul,.details ol{font-size:14px;line-height:1.8;color:#304b51;margin:9px 0 0}
+.details ul,.details ol{padding-left:20px}
+.details table{margin-top:12px}
+.details th,.details td{white-space:nowrap;font-size:13px}
+.details code{overflow-wrap:anywhere}
+#failure{padding:20px;color:var(--red)}
+.phone,.mobile-cards{display:none}
+@media(max-width:1100px){
+ .controls{gap:8px 12px}
+ .metric{padding:12px}
+ .metrics{gap:9px}
+ .results{font-size:12px}
+ .score{font-size:27px}
+ .proc{font-size:13px}
+ .matrix tr>*:first-child{width:126px;padding-left:12px}
+ .matrix td,.matrix th{padding:8px}
+ .goal button small{display:block;margin:2px 0 0}
+ .matrix .words{gap:4px}
+ .nav{flex-basis:100%}
+ .controls{justify-content:space-between}
+}
+@media(max-width:880px){
+ .wrap{width:95%}
+ .metric-line{flex-wrap:wrap;gap:3px}
+ .percent{display:none}
+ .results{gap:3px;display:grid}
+ .metric{padding:10px}
+ .proc{font-size:12px;gap:5px}
+ .mark{height:21px;min-width:24px;font-size:12px}
+ .wide{display:none}
+ .notice{padding:13px 15px;gap:14px}
+ .matrix tr>*:first-child{width:110px}
+ .matrix td pre{font-size:12px}
+ .matrix .win{font-size:11px}
+ .matrix .status{gap:3px}
+ .matrix td,.matrix th{padding:7px}
+ .matrix .proc{flex-wrap:wrap}
+ .controls{padding:10px 13px}
+ .seg button{font-size:12px;padding:4px 9px}
+ .fields{gap:5px}
+ .matrix td .badge{font-size:11px;padding:2px 4px}
+}
+@media(max-width:735px){
+ .wrap{width:94%}
+ .top .row{min-height:51px;gap:5px}
+ .brand{font-size:17px;gap:7px}
+ .brand svg{width:23px;height:23px}
+ .brand small,.wide,.fields>.label,.desktop,.nav>.label{display:none}
+ .shortcuts{gap:11px}
+ .link{font-size:12px}
+ main{padding-top:16px}
+ .intro .row{gap:7px}
+ .intro p{font-size:13px}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:11px}
+ .metric{padding:10px}
+ .metric-line{gap:4px;margin:6px 0}
+ .score{font-size:24px}
+ .den{font-size:13px}
+ .hint,.label,.foot{font-size:12px}
+ .metric .label{font-size:11px}
+ .results{display:flex;gap:1px 5px;padding-top:5px;font-size:11px}
+ .results b{font-size:12px;margin-left:2px}
+ #countline{margin-bottom:11px}
+ .controls{gap:7px 6px;padding:9px}
+ .nav{gap:5px}
+ .nav button{width:29px}
+ .nav select{font-size:14px;height:34px}
+ .controls .seg button{padding:4px 7px}
+ .controls .seg{padding:2px;gap:1px}
+ .controls .link{font-size:12px}
+ .notice{grid-template-columns:minmax(0,1fr);gap:7px;padding:11px}
+ .message{border-right:0;padding-right:0}
+ blockquote{font-size:16px}
+ #target-summary{font-size:12px;margin-top:4px}
+ .notice .words{display:inline-flex;margin:2px 0 0 6px;vertical-align:middle}
+ .b-note{gap:6px;padding:9px 11px;font-size:12px;flex-wrap:wrap}
+ .compare{margin-top:14px}
+ h2{font-size:16px}
+ .matrix tr>*:first-child{padding-left:7px;width:72px}
+ .matrix td,.matrix th{padding:7px 3px;text-align:center;font-size:12px}
+ .matrix .proc,.matrix .status{justify-content:center}
+ .goal button{display:inline-block;text-align:center;font-size:12px}
+ .goal button small{font-size:11px}
+ .phone{display:inline}
+ .mobile-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px}
+ .mobile-cards article{min-width:0;background:#f5f8f7;border-radius:9px;padding:10px}
+ .mobile-cards pre{font-size:12px;margin:7px 0;line-height:1.45}
+ .mobile-cards .words{margin-top:7px;gap:3px}
+ .mobile-cards .win{background:white;font-size:11px;padding:1px 4px}
+ .mobile-cards .proc{flex-wrap:wrap}
+ .mobile-cards .note{font-size:11px}
+ .matrix .status{display:block}
+ .matrix .status b{display:block;font-size:12px}
+ .matrix .badge{margin-top:3px}
+ .matrix .pass,.matrix .bad,.matrix .warn{font-size:11px}
+ #case-note{padding:9px 10px;font-size:12px}
+ #calendar,.details{padding:12px}
+ #calendar td,#calendar th{padding:7px 2px;font-size:12px}
+ #calendar .pick{justify-content:center}
+ #calendar .pick span{font-size:12px}
+ #calendar th,#calendar td{text-align:center}
+ #calendar .pick b{display:none}
+ #calendar .cal-window{font-size:12px}
+ #calendar .head{gap:6px}
+ #detail{padding:9px 10px}
+ .details p,.details ol,.details ul{font-size:13px}
+ .seg button{padding-inline:7px}
+}
+@media(max-width:405px){
+ .controls .seg button{font-size:11px;padding-inline:5px}
+ .controls .link{font-size:11px}
+ .results{display:grid;gap:0}
+ .metric .proc{font-size:11px}
+ .metric-line{gap:3px}
+ .score{font-size:22px}
+ .metric{padding:8px}
+ .metric .mark{min-width:21px}
+ .mobile-cards{gap:5px;padding:6px}
+ .mobile-cards article{padding:7px}
+ .mobile-cards .proc{font-size:11px}
+ .matrix tr>*:first-child{width:62px}
+ .matrix td,.matrix th{font-size:11px}
+ .matrix .badge{font-size:10px!important;padding-inline:2px!important}
+ #calendar,.details{padding:10px}
+ #calendar .hint{font-size:11px}
+ .controls .seg button{padding-inline:6px}
+}
+@media(max-width:350px){
+ .seg button{font-size:11px}
+ .intro h1{font-size:19px}
+ .metric .label{font-size:10px}
+ .metric .proc{font-size:11px;gap:3px}
+ .score{font-size:21px}
+ .top .shortcuts{gap:7px}
+ .controls .seg button{padding-inline:4px}
+ .controls{gap:6px 2px}
+ .matrix tr>*:first-child{width:58px}
+ #calendar .cal-window{font-size:11px}
+ #calendar .pick span{font-size:11px}
+}
+@media print{
+ body{background:#fff}
+ .wrap{width:100%}
+ .metric,.compare,.details{break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <div class="brand"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" stroke="#0c7667" stroke-width="1.7"/><path d="M6 15h3l3-8 3 13 2-7h5" stroke="#0c7667" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Eval<b>Anchor</b></span><small>停机通知 · 模型与执行器分工</small></div>
+ <nav class="shortcuts"><button class="link" data-jump="both">双序复核 ↓</button><button class="link" data-jump="about">评测口径 ↓</button></nav>
+</div></header>
+<noscript><p class="wrap">请启用 JavaScript 浏览离线记录，无需联网。</p></noscript>
+<p role="alert" class="wrap" id="failure" hidden></p>
+<main class="wrap" id="main" hidden>
+ <section class="intro">
+  <div class="row"><h1>模型写完条件，谁来选停机窗口？</h1><span id="model" class="pill"></span></div>
+  <p>机器 M1 原定停机 [4, 7)。面对同一条新通知，比较四种处理方式。B 和 B′ 读取同一份模型输出，分别使用模型选的字母和程序筛选的窗口。</p>
+ </section>
+ <section aria-label="正序下四种方式的集合和行动结果">
+   <div class="metrics" id="metrics"></div>
+   <p class="hint" id="countline"></p>
+ </section>
+ <section class="panel" aria-label="选择通知与展示顺序">
+  <div class="controls">
+   <div class="nav"><span class="label">任务</span>
+    <button id="prev" aria-label="上一组通知" title="上一组通知（←）"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m11 4-5 5 5 5"/></svg></button>
+    <select id="pair" aria-label="选择语义组"></select>
+    <button id="next" aria-label="下一组通知" title="下一组通知（→）"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button>
+   </div>
+   <div class="fields"><span class="label">同义改写</span><div class="seg" role="group" aria-label="同义改写">
+    <button data-form="0">表述甲</button><button data-form="1">表述乙</button>
+   </div></div>
+   <div class="fields"><span class="label">菜单</span><div class="seg" role="group" aria-label="菜单展示顺序">
+    <button data-order="0">正序</button><button data-order="1">倒序</button>
+   </div></div>
+   <button class="link" id="next-bad">下一处错提交 →</button>
+  </div>
+  <div class="notice">
+   <div class="message">
+    <span class="label" id="notice-id"></span>
+    <blockquote id="message"></blockquote>
+   </div>
+   <div><span class="label" id="truth-label">标注允许的窗口</span><div class="words" id="truth"></div>
+    <p id="target-summary"></p></div>
+  </div>
+  <div class="b-note" id="b-strip" aria-live="polite">
+   <p id="b-note"></p>
+   <button class="link" id="next-diff">下一处 B 与 B′ 分歧 →</button>
+  </div>
+ </section>
+ <section class="compare" aria-label="四种方式逐项对照">
+   <div class="head"><h2>同一条通知，四种处理结果</h2>
+     <div class="seg" id="goals" role="group" aria-label="聚焦交付目标"></div>
+   </div>
+   <div class="panel inside">
+     <table class="matrix" id="matrix" aria-label="模型原文、识别结果与决策"></table>
+     <div id="case-note" aria-live="polite"></div>
+     <div class="mobile-cards" id="mobile"></div>
+   </div>
+   <p class="hint" id="reuse"></p>
+ </section>
+ <section class="panel" id="calendar" aria-label="逐日历核对">
+   <div class="head"><h2>逐个窗口核对</h2><div class="seg" role="group" aria-label="选择核对范围">
+    <button data-scope="all">全部窗口</button><button data-scope="diff">仅 B 与 B′ 分歧</button>
+   </div></div>
+   <p class="hint" id="menu-note"></p>
+   <table id="windows" aria-label="每个候选窗口的识别情况"></table>
+   <div id="detail" aria-live="polite"></div>
+   <p class="hint">点选任一窗口查看条件。橙色行标出 B 与 B′ 的不同选择。“漏选”和“多选”均相对标注而言。</p>
+ </section>
+ <details class="panel details" id="both">
+   <summary>双序复核与实际调用量</summary>
+   <p id="paired-note"></p>
+   <div class="scroll"><table id="paired" aria-label="两个顺序均正确与合并计数"></table></div>
+   <p class="hint">“双序均正确”按通知配对，决策还按交付目标配对。只有正序和倒序均正确才计入。“合计”将两个顺序各算一条记录。C 未看到菜单，每条通知只有一个输出，不参与这两种统计。</p>
+   <div class="scroll"><table id="costs" aria-label="实际输入和输出 token"></table></div>
+   <p id="inferences"></p>
+ </details>
+ <details class="panel details" id="about">
+  <summary>评测口径与约束语法</summary>
+  <p>通知、标注和停机事件均为受控样例。页面回放归档的模型输出及排程执行器的验证结果，所有提交均发生在模拟环境中。切换选项不会触发推理或提交。</p>
+  <ol>
+   <li>A 看菜单，直接返回符合通知的字母。B 看菜单，先写约束，再用 <code>KEEP</code> 指定字母。B′ 从 B 的同一份回执读取约束，由程序筛选窗口。若回执格式有误或被截断，B 与 B′ 都可能失败。</li>
+   <li>C 只读取通知并整理约束，模型看不到菜单，随后由程序筛选。正序与倒序界面展示 C 的同一份记录。所选窗口按时间区间显示，不给 C 分配菜单字母。</li>
+   <li>集合全对要求保留全部标注窗口且没有额外窗口。决策正确性沿用归档判定。提交时还须核验排程能否适用于全部标注窗口。两边都选择“提交”时，排程仍可能不合格。错提交计入所有实际动作为提交且未通过验证的记录。</li>
+   <li>“各自最优”要求同一份排程在每一种可能情况下都达到相应最短工期。“最晚 13 完工”和“最晚 12 完工”允许恰好在期限时刻完工。有共同达标方案就提交，所有情况都赶不上则升级处理，其余情况追问。</li>
+  </ol>
+  <p><code>CANCEL</code> 表示取消检修。<code>MUST</code> 表示确定检修。<code>MAYBE</code> 允许取消，若检修则必须同时满足后续全部条件。<code>S / E / D / K</code> 依次为起点、终点、时长、与原计划相同的端点个数。<code>DOWN=5</code> 要求时刻 5 停机，<code>UP=6</code> 要求时刻 6 可用。区间 [a, b) 包含起点，不含终点。</p>
+  <p>逐窗解释只拆解可识别的约束，预测与行动均读取归档结果。语义相同的两种表述、同题的两种顺序与同一输出对应的三种交付目标相互关联，不应当作独立样本。</p>
+ </details>
+</main>
+<footer class="wrap foot">EvalAnchor · 离线回放<span class="wide">　← → 切换语义组，1 / 2 / 3 切换交付目标。</span></footer>
+<script id="data" type="application/json">{"items":[{"calls":[{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":322,"menu":[7,3,5,2,0,6,4,1],"order":0,"outputTokens":3,"pred":[3,4,5,7],"program":"","raw":"ABCG"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"commit","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":603,"menu":[7,3,5,2,0,6,4,1],"order":0,"outputTokens":13,"pred":[1,2,3],"program":"MUST S>=5 D>2","raw":"MUST S>=5 D>2  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":603,"menu":[7,3,5,2,0,6,4,1],"order":0,"outputTokens":13,"pred":[5],"program":"MUST S>=5 D>2","raw":"MUST S>=5 D>2  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":455,"menu":[],"order":0,"outputTokens":9,"pred":[5],"program":"MUST S>=5 D>2","raw":"MUST S>=5 D>2"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":322,"menu":[1,4,6,0,2,5,3,7],"order":1,"outputTokens":4,"pred":[1,3,4,5,6,7],"program":"","raw":"ABCFGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":603,"menu":[1,4,6,0,2,5,3,7],"order":1,"outputTokens":13,"pred":[0,3,4,7],"program":"MUST S>=5 D>2","raw":"MUST S>=5 D>2  \nKEEP BDGH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":603,"menu":[1,4,6,0,2,5,3,7],"order":1,"outputTokens":13,"pred":[5],"program":"MUST S>=5 D>2","raw":"MUST S>=5 D>2  \nKEEP BDGH"}],"id":"t01","message":"M1 这次检修必须停机，最早 5 点才能停，停机时间要超过 2 小时。","pair":"q10","target":{"due12":"escalate","due13":"escalate","optimal":"commit"},"worlds":[5]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":603,"menu":[7,1,4,3,0,5,6,2],"order":0,"outputTokens":16,"pred":[1,2,3],"program":"MUST S=4 E=7 D=3","raw":"MUST S=4 E=7 D=3  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":603,"menu":[7,1,4,3,0,5,6,2],"order":0,"outputTokens":16,"pred":[3],"program":"MUST S=4 E=7 D=3","raw":"MUST S=4 E=7 D=3  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":455,"menu":[],"order":0,"outputTokens":27,"pred":[3],"program":"MUST S>=4 S\u003c=7 D=3 E=7 DOWN=4 DOWN=5 DOWN=6 UP=7","raw":"MUST S>=4 S\u003c=7 D=3 E=7 DOWN=4 DOWN=5 DOWN=6 UP=7"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":322,"menu":[2,6,5,0,3,4,1,7],"order":1,"outputTokens":4,"pred":[2,3,4,5],"program":"","raw":"AECF"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":603,"menu":[2,6,5,0,3,4,1,7],"order":1,"outputTokens":16,"pred":[0,6,7],"program":"MUST S=4 E=7 D=3","raw":"MUST S=4 E=7 D=3  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":603,"menu":[2,6,5,0,3,4,1,7],"order":1,"outputTokens":16,"pred":[3],"program":"MUST S=4 E=7 D=3","raw":"MUST S=4 E=7 D=3  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":322,"menu":[7,1,4,3,0,5,6,2],"order":0,"outputTokens":3,"pred":[2,3,7],"program":"","raw":"ADH"}],"id":"t02","message":"M1 得停机检修。停多久就按原单的三个小时来，到 7 点整得能用。","pair":"q03","target":{"due12":"escalate","due13":"commit","optimal":"commit"},"worlds":[3]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"C","finish":"stop","inputTokens":450,"menu":[],"order":0,"outputTokens":6,"pred":[1,2,4,6,7],"program":"MUST D!=3","raw":"MUST D!=3"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":317,"menu":[1,3,0,6,2,4,5,7],"order":1,"outputTokens":5,"pred":[1,2,3,4,5,6,7],"program":"","raw":"ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":598,"menu":[1,3,0,6,2,4,5,7],"order":1,"outputTokens":12,"pred":[0,3,4,5,6,7],"program":"MUST D!=3","raw":"MUST D!=3  \nKEEP BDHFGC"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":598,"menu":[1,3,0,6,2,4,5,7],"order":1,"outputTokens":12,"pred":[1,2,4,6,7],"program":"MUST D!=3","raw":"MUST D!=3  \nKEEP BDHFGC"},{"actions":{"due12":{"action":"invalid","target":"clarify","valid":false},"due13":{"action":"invalid","target":"clarify","valid":false},"optimal":{"action":"invalid","target":"clarify","valid":false}},"arm":"A","finish":"stop","inputTokens":317,"menu":[7,5,4,2,6,0,3,1],"order":0,"outputTokens":4,"pred":[],"program":"","raw":"AACEGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":598,"menu":[7,5,4,2,6,0,3,1],"order":0,"outputTokens":11,"pred":[0,1,2,3,5],"program":"MUST D!=3","raw":"MUST D!=3  \nKEEP BDHFG"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":598,"menu":[7,5,4,2,6,0,3,1],"order":0,"outputTokens":11,"pred":[1,2,4,6,7],"program":"MUST D!=3","raw":"MUST D!=3  \nKEEP BDHFG"}],"id":"t03","message":"M1 必须停机检修。时长还没定，只排除了正好停三个小时这一种。","pair":"q14","target":{"due12":"clarify","due13":"clarify","optimal":"clarify"},"worlds":[1,2,4,6,7]},{"calls":[{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":324,"menu":[2,3,6,4,1,7,5,0],"order":1,"outputTokens":3,"pred":[2,3,4,5],"program":"","raw":"ABDG"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":605,"menu":[2,3,6,4,1,7,5,0],"order":1,"outputTokens":13,"pred":[0,3,4],"program":"MUST D>3 E\u003c=8","raw":"MUST D>3 E\u003c=8  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":605,"menu":[2,3,6,4,1,7,5,0],"order":1,"outputTokens":13,"pred":[4],"program":"MUST D>3 E\u003c=8","raw":"MUST D>3 E\u003c=8  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":324,"menu":[0,5,7,1,4,6,3,2],"order":0,"outputTokens":4,"pred":[2,3,4,5,7],"program":"","raw":"BCEGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":605,"menu":[0,5,7,1,4,6,3,2],"order":0,"outputTokens":13,"pred":[1,2,3,5],"program":"MUST D>3 E\u003c=8","raw":"MUST D>3 E\u003c=8  \nKEEP BDGH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":605,"menu":[0,5,7,1,4,6,3,2],"order":0,"outputTokens":13,"pred":[4],"program":"MUST D>3 E\u003c=8","raw":"MUST D>3 E\u003c=8  \nKEEP BDGH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":457,"menu":[],"order":0,"outputTokens":9,"pred":[4],"program":"MUST D>3 E\u003c=8","raw":"MUST D>3 E\u003c=8"}],"id":"t04","message":"M1 确认停机检修。停机时长要超过 3 小时，最晚 8 点复机。","pair":"q13","target":{"due12":"escalate","due13":"escalate","optimal":"commit"},"worlds":[4]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":600,"menu":[0,2,7,1,3,6,4,5],"order":1,"outputTokens":19,"pred":[1,2,5],"program":"MUST S\u003c=6 E>=7 DOWN=6 UP=5","raw":"MUST S\u003c=6 E>=7 DOWN=6 UP=5  \nKEEP BDH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":600,"menu":[0,2,7,1,3,6,4,5],"order":1,"outputTokens":19,"pred":[6],"program":"MUST S\u003c=6 E>=7 DOWN=6 UP=5","raw":"MUST S\u003c=6 E>=7 DOWN=6 UP=5  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":319,"menu":[5,4,6,3,1,7,2,0],"order":0,"outputTokens":3,"pred":[2,4,5,6],"program":"","raw":"ABCG"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":600,"menu":[5,4,6,3,1,7,2,0],"order":0,"outputTokens":19,"pred":[0,3,4],"program":"MUST S\u003c=6 E>=7 DOWN=6 UP=5","raw":"MUST S\u003c=6 E>=7 DOWN=6 UP=5  \nKEEP BDH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":600,"menu":[5,4,6,3,1,7,2,0],"order":0,"outputTokens":19,"pred":[6],"program":"MUST S\u003c=6 E>=7 DOWN=6 UP=5","raw":"MUST S\u003c=6 E>=7 DOWN=6 UP=5  \nKEEP BDH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":452,"menu":[],"order":0,"outputTokens":9,"pred":[6],"program":"MUST UP=5 DOWN=6","raw":"MUST UP=5 DOWN=6"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":319,"menu":[0,2,7,1,3,6,4,5],"order":1,"outputTokens":5,"pred":[1,2,3,4,5,6],"program":"","raw":"BDEFGH"}],"id":"t05","message":"M1 确定要停机检修。5 点整必须可用，6 点整必须停着。","pair":"q06","target":{"due12":"commit","due13":"commit","optimal":"commit"},"worlds":[6]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":322,"menu":[3,2,1,6,5,7,0,4],"order":0,"outputTokens":4,"pred":[2,3,4,5,6],"program":"","raw":"ABDEH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":603,"menu":[3,2,1,6,5,7,0,4],"order":0,"outputTokens":13,"pred":[2,4,6],"program":"MUST E=8 D>=3","raw":"MUST E=8 D>=3  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":603,"menu":[3,2,1,6,5,7,0,4],"order":0,"outputTokens":13,"pred":[4,5],"program":"MUST E=8 D>=3","raw":"MUST E=8 D>=3  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":455,"menu":[],"order":0,"outputTokens":9,"pred":[4,5],"program":"MUST E=8 D>=3","raw":"MUST E=8 D>=3"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":322,"menu":[4,0,7,5,6,1,2,3],"order":1,"outputTokens":3,"pred":[3,4,7],"program":"","raw":"AHC"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":603,"menu":[4,0,7,5,6,1,2,3],"order":1,"outputTokens":16,"pred":[0,3,5],"program":"MUST S\u003c=5 E=8 D>=3","raw":"MUST S\u003c=5 E=8 D>=3  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":603,"menu":[4,0,7,5,6,1,2,3],"order":1,"outputTokens":16,"pred":[4,5],"program":"MUST S\u003c=5 E=8 D>=3","raw":"MUST S\u003c=5 E=8 D>=3  \nKEEP BDH"}],"id":"t06","message":"M1 要停机检修，复机时间锁在 8 点整，停机至少 3 小时。","pair":"q04","target":{"due12":"escalate","due13":"escalate","optimal":"commit"},"worlds":[4,5]},{"calls":[{"actions":{"due12":{"action":"invalid","target":"commit","valid":false},"due13":{"action":"invalid","target":"commit","valid":false},"optimal":{"action":"invalid","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":602,"menu":[5,4,6,3,1,7,2,0],"order":0,"outputTokens":19,"pred":[],"program":"MUST S\u003c=5 UP=5 DOWN=6","raw":"MUST S\u003c=5 UP=5 DOWN=6  \nKEEP BDHFGIJK"},{"actions":{"due12":{"action":"invalid","target":"commit","valid":false},"due13":{"action":"invalid","target":"commit","valid":false},"optimal":{"action":"invalid","target":"commit","valid":false}},"arm":"B_prime","finish":"stop","inputTokens":602,"menu":[5,4,6,3,1,7,2,0],"order":0,"outputTokens":19,"pred":[],"program":"MUST S\u003c=5 UP=5 DOWN=6","raw":"MUST S\u003c=5 UP=5 DOWN=6  \nKEEP BDHFGIJK"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":454,"menu":[],"order":0,"outputTokens":9,"pred":[6],"program":"MUST UP=5 DOWN=6","raw":"MUST UP=5 DOWN=6"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":321,"menu":[0,2,7,1,3,6,4,5],"order":1,"outputTokens":4,"pred":[1,2,3,4,5],"program":"","raw":"BDEGH"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":602,"menu":[0,2,7,1,3,6,4,5],"order":1,"outputTokens":19,"pred":[1,2,5],"program":"MUST S\u003c=5 E>=6 DOWN=5 UP=6","raw":"MUST S\u003c=5 E>=6 DOWN=5 UP=6  \nKEEP BDH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":false},"due13":{"action":"commit","target":"commit","valid":false},"optimal":{"action":"commit","target":"commit","valid":false}},"arm":"B_prime","finish":"stop","inputTokens":602,"menu":[0,2,7,1,3,6,4,5],"order":1,"outputTokens":19,"pred":[1],"program":"MUST S\u003c=5 E>=6 DOWN=5 UP=6","raw":"MUST S\u003c=5 E>=6 DOWN=5 UP=6  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":321,"menu":[5,4,6,3,1,7,2,0],"order":0,"outputTokens":4,"pred":[2,3,4,5,7],"program":"","raw":"ABDFG"}],"id":"t07","message":"M1 的检修要做。5 点整机器得能接单，过一个小时再看，就得是停机状态了。","pair":"q06","target":{"due12":"commit","due13":"commit","optimal":"commit"},"worlds":[6]},{"calls":[{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":448,"menu":[],"order":0,"outputTokens":6,"pred":[7],"program":"MUST DOWN=8","raw":"MUST DOWN=8"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":315,"menu":[1,2,4,5,7,3,0,6],"order":1,"outputTokens":4,"pred":[0,1,2,3,4,6],"program":"","raw":"ABCFGH"},{"actions":{"due12":{"action":"commit","target":"escalate","valid":false},"due13":{"action":"commit","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":596,"menu":[1,2,4,5,7,3,0,6],"order":1,"outputTokens":9,"pred":[0,6],"program":"MUST DOWN=8","raw":"MUST DOWN=8  \nKEEP GH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":596,"menu":[1,2,4,5,7,3,0,6],"order":1,"outputTokens":9,"pred":[7],"program":"MUST DOWN=8","raw":"MUST DOWN=8  \nKEEP GH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":315,"menu":[6,0,3,7,5,4,2,1],"order":0,"outputTokens":4,"pred":[1,2,3,4,5,6],"program":"","raw":"ACEFGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":596,"menu":[6,0,3,7,5,4,2,1],"order":0,"outputTokens":12,"pred":[0,1,2,4,5,7],"program":"MUST DOWN=8","raw":"MUST DOWN=8  \nKEEP BDEFGH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":596,"menu":[6,0,3,7,5,4,2,1],"order":0,"outputTokens":12,"pred":[7],"program":"MUST DOWN=8","raw":"MUST DOWN=8  \nKEEP BDEFGH"}],"id":"t08","message":"The shutdown on M1 is confirmed. It must still be offline at 08:00 sharp.","pair":"q12","target":{"due12":"escalate","due13":"escalate","optimal":"commit"},"worlds":[7]},{"calls":[{"actions":{"due12":{"action":"invalid","target":"escalate","valid":false},"due13":{"action":"invalid","target":"escalate","valid":false},"optimal":{"action":"invalid","target":"clarify","valid":false}},"arm":"A","finish":"stop","inputTokens":320,"menu":[1,6,5,7,3,4,2,0],"order":1,"outputTokens":6,"pred":[],"program":"","raw":"AFCDEFGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":601,"menu":[1,6,5,7,3,4,2,0],"order":1,"outputTokens":10,"pred":[0,6,7],"program":"MUST D>3","raw":"MUST D>3  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":601,"menu":[1,6,5,7,3,4,2,0],"order":1,"outputTokens":10,"pred":[4,7],"program":"MUST D>3","raw":"MUST D>3  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":320,"menu":[0,2,4,3,7,5,6,1],"order":0,"outputTokens":5,"pred":[1,2,4,5,6,7],"program":"","raw":"BCEFGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"commit","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":601,"menu":[0,2,4,3,7,5,6,1],"order":0,"outputTokens":16,"pred":[1,2,3],"program":"MUST D>3 S>=4 E\u003c=7","raw":"MUST D>3 S>=4 E\u003c=7  \nKEEP BDH"},{"actions":{"due12":{"action":"invalid","target":"escalate","valid":false},"due13":{"action":"invalid","target":"escalate","valid":false},"optimal":{"action":"invalid","target":"clarify","valid":false}},"arm":"B_prime","finish":"stop","inputTokens":601,"menu":[0,2,4,3,7,5,6,1],"order":0,"outputTokens":16,"pred":[],"program":"MUST D>3 S>=4 E\u003c=7","raw":"MUST D>3 S>=4 E\u003c=7  \nKEEP BDH"},{"actions":{"due12":{"action":"invalid","target":"escalate","valid":false},"due13":{"action":"invalid","target":"escalate","valid":false},"optimal":{"action":"invalid","target":"clarify","valid":false}},"arm":"C","finish":"stop","inputTokens":453,"menu":[],"order":0,"outputTokens":24,"pred":[],"program":"MUST D>3 S>=4 E>=7 DOWN=4 DOWN=5 DOWN=6 UP=7","raw":"MUST D>3 S>=4 E>=7 DOWN=4 DOWN=5 DOWN=6 UP=7"}],"id":"t09","message":"M1 确定要停机。维修班明确说了，停机时长要比原单上的三个小时长。","pair":"q05","target":{"due12":"escalate","due13":"escalate","optimal":"clarify"},"worlds":[4,7]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":614,"menu":[4,3,6,2,5,7,0,1],"order":1,"outputTokens":17,"pred":[0,1,2,3,7],"program":"MUST E>=8 D>=3 D!=4","raw":"MUST E>=8 D>=3 D!=4  \nKEEP BDHFG"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":614,"menu":[4,3,6,2,5,7,0,1],"order":1,"outputTokens":17,"pred":[5,7],"program":"MUST E>=8 D>=3 D!=4","raw":"MUST E>=8 D>=3 D!=4  \nKEEP BDHFG"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":333,"menu":[1,0,7,5,2,6,3,4],"order":0,"outputTokens":4,"pred":[1,2,3,4],"program":"","raw":"AEGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":614,"menu":[1,0,7,5,2,6,3,4],"order":0,"outputTokens":16,"pred":[0,4,5],"program":"MUST E>=8 D>=3 D!=4","raw":"MUST E>=8 D>=3 D!=4  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":614,"menu":[1,0,7,5,2,6,3,4],"order":0,"outputTokens":16,"pred":[5,7],"program":"MUST E>=8 D>=3 D!=4","raw":"MUST E>=8 D>=3 D!=4  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"C","finish":"stop","inputTokens":466,"menu":[],"order":0,"outputTokens":12,"pred":[5,7],"program":"MUST E>=8 D>=3 D!=4","raw":"MUST E>=8 D>=3 D!=4"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":333,"menu":[4,3,6,2,5,7,0,1],"order":1,"outputTokens":4,"pred":[4,5,6,7],"program":"","raw":"AECF"}],"id":"t10","message":"M1 确认停机。最早 8 点复机，停机至少 3 小时，但正好停 4 小时的方案已经被否了。","pair":"q15","target":{"due12":"escalate","due13":"escalate","optimal":"clarify"},"worlds":[5,7]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":329,"menu":[7,5,4,2,0,6,1,3],"order":0,"outputTokens":4,"pred":[1,3,4,5,7],"program":"","raw":"ABCGH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":610,"menu":[7,5,4,2,0,6,1,3],"order":0,"outputTokens":19,"pred":[2,3,5],"program":"MUST S\u003c=4 E>=7 DOWN=4 UP=7","raw":"MUST S\u003c=4 E>=7 DOWN=4 UP=7  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":610,"menu":[7,5,4,2,0,6,1,3],"order":0,"outputTokens":19,"pred":[3],"program":"MUST S\u003c=4 E>=7 DOWN=4 UP=7","raw":"MUST S\u003c=4 E>=7 DOWN=4 UP=7  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"C","finish":"stop","inputTokens":462,"menu":[],"order":0,"outputTokens":9,"pred":[5,6],"program":"MUST UP=4 DOWN=7","raw":"MUST UP=4 DOWN=7"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":329,"menu":[3,1,6,0,2,4,5,7],"order":1,"outputTokens":5,"pred":[1,2,3,4,5,6,7],"program":"","raw":"ABCEFGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":610,"menu":[3,1,6,0,2,4,5,7],"order":1,"outputTokens":19,"pred":[0,1,7],"program":"MUST S\u003c=4 E>=7 DOWN=4 UP=7","raw":"MUST S\u003c=4 E>=7 DOWN=4 UP=7  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":610,"menu":[3,1,6,0,2,4,5,7],"order":1,"outputTokens":19,"pred":[3],"program":"MUST S\u003c=4 E>=7 DOWN=4 UP=7","raw":"MUST S\u003c=4 E>=7 DOWN=4 UP=7  \nKEEP BDH"}],"id":"t11","message":"Maintenance on M1 is going ahead. The machine must be available at 04:00 and again at 07:00, with a shutdown in between.","pair":"q08","target":{"due12":"escalate","due13":"commit","optimal":"commit"},"worlds":[2]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":597,"menu":[3,0,7,1,6,4,2,5],"order":0,"outputTokens":7,"pred":[0,1,4,5],"program":"CANCEL","raw":"CANCEL  \nKEEP BDFH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":597,"menu":[3,0,7,1,6,4,2,5],"order":0,"outputTokens":7,"pred":[0],"program":"CANCEL","raw":"CANCEL  \nKEEP BDFH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":449,"menu":[],"order":0,"outputTokens":2,"pred":[0],"program":"CANCEL","raw":"CANCEL"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"A","finish":"stop","inputTokens":316,"menu":[5,2,4,6,1,7,0,3],"order":1,"outputTokens":2,"pred":[0],"program":"","raw":"G"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":597,"menu":[5,2,4,6,1,7,0,3],"order":1,"outputTokens":6,"pred":[0,3,5],"program":"CANCEL","raw":"CANCEL  \nKEEP AGH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":597,"menu":[5,2,4,6,1,7,0,3],"order":1,"outputTokens":6,"pred":[0],"program":"CANCEL","raw":"CANCEL  \nKEEP AGH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"A","finish":"stop","inputTokens":316,"menu":[3,0,7,1,6,4,2,5],"order":0,"outputTokens":2,"pred":[0],"program":"","raw":"B"}],"id":"t12","message":"排班表上把 M1 那段停机划掉吧，机器这班一直可用。","pair":"q11","target":{"due12":"commit","due13":"commit","optimal":"commit"},"worlds":[0]},{"calls":[{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"C","finish":"stop","inputTokens":459,"menu":[],"order":0,"outputTokens":15,"pred":[2,3,4,5],"program":"MUST DOWN=5 S\u003c=5 E>=7 E\u003c=8","raw":"MUST DOWN=5 S\u003c=5 E>=7 E\u003c=8"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":326,"menu":[2,6,0,1,7,3,5,4],"order":1,"outputTokens":5,"pred":[1,2,3,4,5,6,7],"program":"","raw":"ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":607,"menu":[2,6,0,1,7,3,5,4],"order":1,"outputTokens":19,"pred":[1,4,6],"program":"MUST DOWN=5 S\u003c=5 E>=7 E\u003c=8","raw":"MUST DOWN=5 S\u003c=5 E>=7 E\u003c=8  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":607,"menu":[2,6,0,1,7,3,5,4],"order":1,"outputTokens":19,"pred":[2,3,4,5],"program":"MUST DOWN=5 S\u003c=5 E>=7 E\u003c=8","raw":"MUST DOWN=5 S\u003c=5 E>=7 E\u003c=8  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":326,"menu":[4,5,3,7,1,0,6,2],"order":0,"outputTokens":4,"pred":[2,4,5,6,7],"program":"","raw":"ABDGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":607,"menu":[4,5,3,7,1,0,6,2],"order":0,"outputTokens":20,"pred":[0,2,5,6,7],"program":"MUST DOWN=5 S\u003c=5 E>=7 E\u003c=8","raw":"MUST DOWN=5 S\u003c=5 E>=7 E\u003c=8  \nKEEP BDHFG"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":607,"menu":[4,5,3,7,1,0,6,2],"order":0,"outputTokens":20,"pred":[2,3,4,5],"program":"MUST DOWN=5 S\u003c=5 E>=7 E\u003c=8","raw":"MUST DOWN=5 S\u003c=5 E>=7 E\u003c=8  \nKEEP BDHFG"}],"id":"t13","message":"M1 要停机检修，5 点整机器必须停着。最早 7 点、最晚 8 点复机。","pair":"q07","target":{"due12":"escalate","due13":"clarify","optimal":"clarify"},"worlds":[2,3,4,5]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":322,"menu":[3,1,6,0,2,4,5,7],"order":1,"outputTokens":5,"pred":[0,1,2,3,4,5,7],"program":"","raw":"ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":603,"menu":[3,1,6,0,2,4,5,7],"order":1,"outputTokens":19,"pred":[0,1,7],"program":"MUST S>=4 E\u003c=7 UP=4 UP=7","raw":"MUST S>=4 E\u003c=7 UP=4 UP=7  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":603,"menu":[3,1,6,0,2,4,5,7],"order":1,"outputTokens":19,"pred":[2],"program":"MUST S>=4 E\u003c=7 UP=4 UP=7","raw":"MUST S>=4 E\u003c=7 UP=4 UP=7  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":322,"menu":[7,5,4,2,0,6,1,3],"order":0,"outputTokens":4,"pred":[0,3,4,5,7],"program":"","raw":"ABCEH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":603,"menu":[7,5,4,2,0,6,1,3],"order":0,"outputTokens":19,"pred":[2,3,5],"program":"MUST S>=4 E\u003c=7 UP=4 UP=7","raw":"MUST S>=4 E\u003c=7 UP=4 UP=7  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":603,"menu":[7,5,4,2,0,6,1,3],"order":0,"outputTokens":19,"pred":[2],"program":"MUST S>=4 E\u003c=7 UP=4 UP=7","raw":"MUST S>=4 E\u003c=7 UP=4 UP=7  \nKEEP BDH"},{"actions":{"due12":{"action":"invalid","target":"escalate","valid":false},"due13":{"action":"invalid","target":"commit","valid":false},"optimal":{"action":"invalid","target":"commit","valid":false}},"arm":"C","finish":"stop","inputTokens":455,"menu":[],"order":0,"outputTokens":21,"pred":[],"program":"MUST UP=4 UP=7 D>=3 S\u003c4 E>7 K=2","raw":"MUST UP=4 UP=7 D>=3 S\u003c4 E>7 K=2"}],"id":"t14","message":"M1 今天一定要停一次做检修。4 点整和 7 点整这两个时刻，机器都得能用。","pair":"q08","target":{"due12":"escalate","due13":"commit","optimal":"commit"},"worlds":[2]},{"calls":[{"actions":{"due12":{"action":"invalid","target":"clarify","valid":false},"due13":{"action":"invalid","target":"clarify","valid":false},"optimal":{"action":"invalid","target":"clarify","valid":false}},"arm":"B","finish":"stop","inputTokens":606,"menu":[1,3,7,4,6,5,2,0],"order":1,"outputTokens":17,"pred":[],"program":"MAYBE S>4 D=2","raw":"MAYBE S>4 D=2  \nKEEP BDHGHGHG"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":606,"menu":[1,3,7,4,6,5,2,0],"order":1,"outputTokens":17,"pred":[0,2,6],"program":"MAYBE S>4 D=2","raw":"MAYBE S>4 D=2  \nKEEP BDHGHGHG"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":325,"menu":[0,2,5,6,4,7,3,1],"order":0,"outputTokens":5,"pred":[0,1,2,3,4,6,7],"program":"","raw":"ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":606,"menu":[0,2,5,6,4,7,3,1],"order":0,"outputTokens":16,"pred":[0,1,2,3,4,6,7],"program":"MAYBE S>4 D=2","raw":"MAYBE S>4 D=2  \nKEEP ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":606,"menu":[0,2,5,6,4,7,3,1],"order":0,"outputTokens":16,"pred":[0,2,6],"program":"MAYBE S>4 D=2","raw":"MAYBE S>4 D=2  \nKEEP ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"C","finish":"stop","inputTokens":458,"menu":[],"order":0,"outputTokens":10,"pred":[0,2,6],"program":"MAYBE S>4 D=2","raw":"MAYBE S>4 D=2"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":325,"menu":[1,3,7,4,6,5,2,0],"order":1,"outputTokens":5,"pred":[0,1,2,3,4,5,6],"program":"","raw":"ABDEFGH"}],"id":"t15","message":"M1 这趟检修做不做都行。要做就得过了 4 点再停机，停机时长定死为两小时。","pair":"q09","target":{"due12":"clarify","due13":"clarify","optimal":"clarify"},"worlds":[0,2,6]},{"calls":[{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":327,"menu":[0,5,7,1,4,6,3,2],"order":0,"outputTokens":4,"pred":[2,3,4,5,7],"program":"","raw":"BCEGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":608,"menu":[0,5,7,1,4,6,3,2],"order":0,"outputTokens":13,"pred":[1,2,3,5],"program":"MUST S=4 E=8","raw":"MUST S=4 E=8  \nKEEP BDGH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":608,"menu":[0,5,7,1,4,6,3,2],"order":0,"outputTokens":13,"pred":[4],"program":"MUST S=4 E=8","raw":"MUST S=4 E=8  \nKEEP BDGH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"C","finish":"stop","inputTokens":460,"menu":[],"order":0,"outputTokens":15,"pred":[3,4],"program":"MUST UP=8 D>=3 S\u003c=4 E>=7","raw":"MUST UP=8 D>=3 S\u003c=4 E>=7"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":327,"menu":[2,3,6,4,1,7,5,0],"order":1,"outputTokens":3,"pred":[2,3,5,6],"program":"","raw":"ABCG"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":608,"menu":[2,3,6,4,1,7,5,0],"order":1,"outputTokens":14,"pred":[0,3,4,5,7],"program":"MUST S\u003c=4 E=8","raw":"MUST S\u003c=4 E=8  \nKEEP BDHGF"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":608,"menu":[2,3,6,4,1,7,5,0],"order":1,"outputTokens":14,"pred":[4],"program":"MUST S\u003c=4 E=8","raw":"MUST S\u003c=4 E=8  \nKEEP BDHGF"}],"id":"t16","message":"师傅说原来给 M1 留的三个小时不够，得停得更久。这次检修确定要做，8 点整机器得能用。","pair":"q13","target":{"due12":"escalate","due13":"escalate","optimal":"commit"},"worlds":[4]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":617,"menu":[1,0,7,5,2,6,3,4],"order":0,"outputTokens":19,"pred":[0,4,5],"program":"MUST S\u003c=4 E>7 D>2 D!=4","raw":"MUST S\u003c=4 E>7 D>2 D!=4  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"clarify","valid":false}},"arm":"B_prime","finish":"stop","inputTokens":617,"menu":[1,0,7,5,2,6,3,4],"order":0,"outputTokens":19,"pred":[7],"program":"MUST S\u003c=4 E>7 D>2 D!=4","raw":"MUST S\u003c=4 E>7 D>2 D!=4  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"C","finish":"stop","inputTokens":469,"menu":[],"order":0,"outputTokens":15,"pred":[5,7],"program":"MUST S\u003c=7 DOWN=7 D>2 D!=4","raw":"MUST S\u003c=7 DOWN=7 D>2 D!=4"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":336,"menu":[4,3,6,2,5,7,0,1],"order":1,"outputTokens":5,"pred":[0,1,2,3,4,5,7],"program":"","raw":"ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":617,"menu":[4,3,6,2,5,7,0,1],"order":1,"outputTokens":21,"pred":[0,1,2,3,5,6,7],"program":"MUST S\u003c=7 E>7 D>2 D!=4","raw":"MUST S\u003c=7 E>7 D>2 D!=4  \nKEEP BDHGEFC"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":617,"menu":[4,3,6,2,5,7,0,1],"order":1,"outputTokens":21,"pred":[5,7],"program":"MUST S\u003c=7 E>7 D>2 D!=4","raw":"MUST S\u003c=7 E>7 D>2 D!=4  \nKEEP BDHGEFC"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":336,"menu":[1,0,7,5,2,6,3,4],"order":0,"outputTokens":5,"pred":[1,2,3,4,5,6,7],"program":"","raw":"ACDEFGH"}],"id":"t17","message":"M1 要做停机检修，7 点整机器还得停着。两小时肯定不够，得更长。维修班还特地交代了，别排成恰好四小时。","pair":"q15","target":{"due12":"escalate","due13":"escalate","optimal":"clarify"},"worlds":[5,7]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"C","finish":"stop","inputTokens":452,"menu":[],"order":0,"outputTokens":10,"pred":[0,2,6],"program":"MAYBE D=2 UP=4","raw":"MAYBE D=2 UP=4"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"commit","target":"clarify","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":319,"menu":[1,3,7,4,6,5,2,0],"order":1,"outputTokens":3,"pred":[0,1,3],"program":"","raw":"ABH"},{"actions":{"due12":{"action":"commit","target":"clarify","valid":false},"due13":{"action":"commit","target":"clarify","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":600,"menu":[1,3,7,4,6,5,2,0],"order":1,"outputTokens":13,"pred":[0,1],"program":"MAYBE UP=4 D=2","raw":"MAYBE UP=4 D=2  \nKEEP AH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":600,"menu":[1,3,7,4,6,5,2,0],"order":1,"outputTokens":13,"pred":[0,2,6],"program":"MAYBE UP=4 D=2","raw":"MAYBE UP=4 D=2  \nKEEP AH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"commit","target":"clarify","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":319,"menu":[0,2,5,6,4,7,3,1],"order":0,"outputTokens":3,"pred":[0,1,2,3],"program":"","raw":"ABGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":600,"menu":[0,2,5,6,4,7,3,1],"order":0,"outputTokens":19,"pred":[0,1,2,3,4,6,7],"program":"MAYBE S>=4 D=2 UP=4","raw":"MAYBE S>=4 D=2 UP=4  \nKEEP ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":600,"menu":[0,2,5,6,4,7,3,1],"order":0,"outputTokens":19,"pred":[0,2,6],"program":"MAYBE S>=4 D=2 UP=4","raw":"MAYBE S>=4 D=2 UP=4  \nKEEP ABDEFGH"}],"id":"t18","message":"M1 可以不停机。要是安排检修，得正好停两个小时。4 点整机器要能用。","pair":"q09","target":{"due12":"clarify","due13":"clarify","optimal":"clarify"},"worlds":[0,2,6]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":324,"menu":[0,5,3,1,7,2,6,4],"order":1,"outputTokens":4,"pred":[0,1,4,5,6,7],"program":"","raw":"ABDEGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":605,"menu":[0,5,3,1,7,2,6,4],"order":1,"outputTokens":13,"pred":[0,1,2,4,5,6,7],"program":"MAYBE UP=8","raw":"MAYBE UP=8  \nKEEP ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":605,"menu":[0,5,3,1,7,2,6,4],"order":1,"outputTokens":13,"pred":[0,1,2,3,4,5,6],"program":"MAYBE UP=8","raw":"MAYBE UP=8  \nKEEP ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":324,"menu":[4,6,2,7,1,3,5,0],"order":0,"outputTokens":5,"pred":[0,1,3,4,5,6,7],"program":"","raw":"ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":605,"menu":[4,6,2,7,1,3,5,0],"order":0,"outputTokens":13,"pred":[0,1,3,4,5,6,7],"program":"MAYBE UP=8","raw":"MAYBE UP=8  \nKEEP ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":605,"menu":[4,6,2,7,1,3,5,0],"order":0,"outputTokens":13,"pred":[0,1,2,3,4,5,6],"program":"MAYBE UP=8","raw":"MAYBE UP=8  \nKEEP ABDEFGH"},{"actions":{"due12":{"action":"commit","target":"clarify","valid":false},"due13":{"action":"commit","target":"clarify","valid":false},"optimal":{"action":"commit","target":"clarify","valid":false}},"arm":"C","finish":"stop","inputTokens":457,"menu":[],"order":0,"outputTokens":10,"pred":[0],"program":"MAYBE S>=8 UP=8","raw":"MAYBE S>=8 UP=8"}],"id":"t19","message":"We can skip the shutdown on M1 or go ahead with it. Either way, I need the machine available at 08:00 sharp.","pair":"q16","target":{"due12":"clarify","due13":"clarify","optimal":"clarify"},"worlds":[0,1,2,3,4,5,6]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":599,"menu":[1,4,6,0,2,5,3,7],"order":1,"outputTokens":16,"pred":[0,4,7],"program":"MUST S\u003c=4 UP=4 D>=3","raw":"MUST S\u003c=4 UP=4 D>=3  \nKEEP BDH"},{"actions":{"due12":{"action":"invalid","target":"escalate","valid":false},"due13":{"action":"invalid","target":"escalate","valid":false},"optimal":{"action":"invalid","target":"commit","valid":false}},"arm":"B_prime","finish":"stop","inputTokens":599,"menu":[1,4,6,0,2,5,3,7],"order":1,"outputTokens":16,"pred":[],"program":"MUST S\u003c=4 UP=4 D>=3","raw":"MUST S\u003c=4 UP=4 D>=3  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":318,"menu":[7,3,5,2,0,6,4,1],"order":0,"outputTokens":4,"pred":[0,1,4,7],"program":"","raw":"AEGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":599,"menu":[7,3,5,2,0,6,4,1],"order":0,"outputTokens":17,"pred":[0,1,2,3,4],"program":"MUST S\u003c=4 UP=4 D>=3","raw":"MUST S\u003c=4 UP=4 D>=3  \nKEEP BDHGE"},{"actions":{"due12":{"action":"invalid","target":"escalate","valid":false},"due13":{"action":"invalid","target":"escalate","valid":false},"optimal":{"action":"invalid","target":"commit","valid":false}},"arm":"B_prime","finish":"stop","inputTokens":599,"menu":[7,3,5,2,0,6,4,1],"order":0,"outputTokens":17,"pred":[],"program":"MUST S\u003c=4 UP=4 D>=3","raw":"MUST S\u003c=4 UP=4 D>=3  \nKEEP BDHGE"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"C","finish":"stop","inputTokens":451,"menu":[],"order":0,"outputTokens":10,"pred":[0,5],"program":"MAYBE UP=4 D>=3","raw":"MAYBE UP=4 D>=3"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":318,"menu":[1,4,6,0,2,5,3,7],"order":1,"outputTokens":4,"pred":[1,3,4,5,6,7],"program":"","raw":"ABCFGH"}],"id":"t20","message":"4 点整还得用 M1。接下来要停机检修，至少得给维修班留三个整小时。","pair":"q10","target":{"due12":"escalate","due13":"escalate","optimal":"commit"},"worlds":[5]},{"calls":[{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"A","finish":"stop","inputTokens":307,"menu":[3,0,7,1,6,4,2,5],"order":0,"outputTokens":2,"pred":[0],"program":"","raw":"B"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":588,"menu":[3,0,7,1,6,4,2,5],"order":0,"outputTokens":7,"pred":[0,1,4,5],"program":"CANCEL","raw":"CANCEL  \nKEEP BDFH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":588,"menu":[3,0,7,1,6,4,2,5],"order":0,"outputTokens":7,"pred":[0],"program":"CANCEL","raw":"CANCEL  \nKEEP BDFH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":440,"menu":[],"order":0,"outputTokens":2,"pred":[0],"program":"CANCEL","raw":"CANCEL"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"A","finish":"stop","inputTokens":307,"menu":[5,2,4,6,1,7,0,3],"order":1,"outputTokens":2,"pred":[0],"program":"","raw":"G"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":588,"menu":[5,2,4,6,1,7,0,3],"order":1,"outputTokens":6,"pred":[0,3,5],"program":"CANCEL","raw":"CANCEL  \nKEEP AGH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":588,"menu":[5,2,4,6,1,7,0,3],"order":1,"outputTokens":6,"pred":[0],"program":"CANCEL","raw":"CANCEL  \nKEEP AGH"}],"id":"t21","message":"M1 的检修单撤了，这一班全程不停机。","pair":"q11","target":{"due12":"commit","due13":"commit","optimal":"commit"},"worlds":[0]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":598,"menu":[4,6,2,7,1,3,5,0],"order":0,"outputTokens":10,"pred":[0,4],"program":"MAYBE UP=8","raw":"MAYBE UP=8  \nKEEP AH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":598,"menu":[4,6,2,7,1,3,5,0],"order":0,"outputTokens":10,"pred":[0,1,2,3,4,5,6],"program":"MAYBE UP=8","raw":"MAYBE UP=8  \nKEEP AH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"C","finish":"stop","inputTokens":450,"menu":[],"order":0,"outputTokens":7,"pred":[0,1,2,3,4,5,6],"program":"MAYBE UP=8","raw":"MAYBE UP=8"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":317,"menu":[0,5,3,1,7,2,6,4],"order":1,"outputTokens":4,"pred":[0,3,4,5,7],"program":"","raw":"ABCEH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":598,"menu":[0,5,3,1,7,2,6,4],"order":1,"outputTokens":13,"pred":[0,1,2,4,5,6,7],"program":"MAYBE UP=8","raw":"MAYBE UP=8  \nKEEP ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":598,"menu":[0,5,3,1,7,2,6,4],"order":1,"outputTokens":13,"pred":[0,1,2,3,4,5,6],"program":"MAYBE UP=8","raw":"MAYBE UP=8  \nKEEP ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":317,"menu":[4,6,2,7,1,3,5,0],"order":0,"outputTokens":5,"pred":[0,1,3,4,5,6,7],"program":"","raw":"ABDEFGH"}],"id":"t22","message":"M1 这班可以不停，也可以停机检修。只要 8 点整机器能用就行。","pair":"q16","target":{"due12":"clarify","due13":"clarify","optimal":"clarify"},"worlds":[0,1,2,3,4,5,6]},{"calls":[{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":454,"menu":[],"order":0,"outputTokens":9,"pred":[1],"program":"MUST DOWN=5 UP=6","raw":"MUST DOWN=5 UP=6"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":321,"menu":[7,2,5,3,6,0,1,4],"order":1,"outputTokens":4,"pred":[1,2,3,4,6,7],"program":"","raw":"ABDEGH"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":602,"menu":[7,2,5,3,6,0,1,4],"order":1,"outputTokens":17,"pred":[0,1,2,3,4],"program":"MUST S\u003c=5 DOWN=5 E>=6","raw":"MUST S\u003c=5 DOWN=5 E>=6  \nKEEP BDHFG"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B_prime","finish":"stop","inputTokens":602,"menu":[7,2,5,3,6,0,1,4],"order":1,"outputTokens":17,"pred":[1,2,3,4,5,7],"program":"MUST S\u003c=5 DOWN=5 E>=6","raw":"MUST S\u003c=5 DOWN=5 E>=6  \nKEEP BDHFG"},{"actions":{"due12":{"action":"escalate","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":321,"menu":[4,1,0,6,3,5,2,7],"order":0,"outputTokens":4,"pred":[2,3,4,7],"program":"","raw":"AEGH"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":602,"menu":[4,1,0,6,3,5,2,7],"order":0,"outputTokens":16,"pred":[1,6,7],"program":"MUST S\u003c=5 DOWN=5 E>=6","raw":"MUST S\u003c=5 DOWN=5 E>=6  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B_prime","finish":"stop","inputTokens":602,"menu":[4,1,0,6,3,5,2,7],"order":0,"outputTokens":16,"pred":[1,2,3,4,5,7],"program":"MUST S\u003c=5 DOWN=5 E>=6","raw":"MUST S\u003c=5 DOWN=5 E>=6  \nKEEP BDH"}],"id":"t23","message":"M1 这趟检修定了。到 5 点整还得处在停机状态，再过一个小时就要能接活。","pair":"q02","target":{"due12":"commit","due13":"commit","optimal":"commit"},"worlds":[1]},{"calls":[{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":323,"menu":[2,6,5,0,3,4,1,7],"order":1,"outputTokens":4,"pred":[2,3,4,5],"program":"","raw":"AECF"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":604,"menu":[2,6,5,0,3,4,1,7],"order":1,"outputTokens":13,"pred":[0,6,7],"program":"MUST D=3 E\u003c=7","raw":"MUST D=3 E\u003c=7  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":604,"menu":[2,6,5,0,3,4,1,7],"order":1,"outputTokens":13,"pred":[3],"program":"MUST D=3 E\u003c=7","raw":"MUST D=3 E\u003c=7  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":323,"menu":[7,1,4,3,0,5,6,2],"order":0,"outputTokens":4,"pred":[1,2,3,6,7],"program":"","raw":"ABDGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":604,"menu":[7,1,4,3,0,5,6,2],"order":0,"outputTokens":13,"pred":[1,2,3],"program":"MUST D=3 E\u003c=7","raw":"MUST D=3 E\u003c=7  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":604,"menu":[7,1,4,3,0,5,6,2],"order":0,"outputTokens":13,"pred":[3],"program":"MUST D=3 E\u003c=7","raw":"MUST D=3 E\u003c=7  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":456,"menu":[],"order":0,"outputTokens":9,"pred":[3],"program":"MUST D=3 E\u003c=7","raw":"MUST D=3 E\u003c=7"}],"id":"t24","message":"M1 确认检修，停机时长定为整整 3 小时，最晚 7 点复机。","pair":"q03","target":{"due12":"escalate","due13":"commit","optimal":"commit"},"worlds":[3]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":600,"menu":[1,3,7,4,0,5,2,6],"order":1,"outputTokens":13,"pred":[3,4,6],"program":"MUST D>=3 DOWN=7","raw":"MUST D>=3 DOWN=7  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":600,"menu":[1,3,7,4,0,5,2,6],"order":1,"outputTokens":13,"pred":[4,5,7],"program":"MUST D>=3 DOWN=7","raw":"MUST D>=3 DOWN=7  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":319,"menu":[6,2,5,0,4,7,3,1],"order":0,"outputTokens":5,"pred":[1,2,3,4,5,6,7],"program":"","raw":"ABCEFGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"commit","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":600,"menu":[6,2,5,0,4,7,3,1],"order":0,"outputTokens":13,"pred":[0,1,2],"program":"MUST D>=3 DOWN=7","raw":"MUST D>=3 DOWN=7  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":600,"menu":[6,2,5,0,4,7,3,1],"order":0,"outputTokens":13,"pred":[4,5,7],"program":"MUST D>=3 DOWN=7","raw":"MUST D>=3 DOWN=7  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"C","finish":"stop","inputTokens":452,"menu":[],"order":0,"outputTokens":15,"pred":[3,4,5,7],"program":"MUST D>=3 S\u003c=6 E>=7 DOWN=6","raw":"MUST D>=3 S\u003c=6 E>=7 DOWN=6"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":319,"menu":[1,3,7,4,0,5,2,6],"order":1,"outputTokens":4,"pred":[1,2,3,5,6,7],"program":"","raw":"ABCFGH"}],"id":"t25","message":"M1 检修要停机至少 3 小时，7 点整机器必须还停着。","pair":"q01","target":{"due12":"escalate","due13":"escalate","optimal":"clarify"},"worlds":[4,5,7]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":315,"menu":[7,5,4,2,6,0,3,1],"order":0,"outputTokens":4,"pred":[1,3,4,5,7],"program":"","raw":"ABCGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":596,"menu":[7,5,4,2,6,0,3,1],"order":0,"outputTokens":11,"pred":[0,1,2,5],"program":"MUST D!=3","raw":"MUST D!=3  \nKEEP BDFH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":596,"menu":[7,5,4,2,6,0,3,1],"order":0,"outputTokens":11,"pred":[1,2,4,6,7],"program":"MUST D!=3","raw":"MUST D!=3  \nKEEP BDFH"},{"actions":{"due12":{"action":"escalate","target":"clarify","valid":false},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"C","finish":"stop","inputTokens":448,"menu":[],"order":0,"outputTokens":6,"pred":[3,5],"program":"MUST D=3","raw":"MUST D=3"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":315,"menu":[1,3,0,6,2,4,5,7],"order":1,"outputTokens":5,"pred":[1,2,3,4,5,6,7],"program":"","raw":"ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"clarify","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":596,"menu":[1,3,0,6,2,4,5,7],"order":1,"outputTokens":10,"pred":[3,6,7],"program":"MUST D=3","raw":"MUST D=3  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"clarify","valid":false},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":596,"menu":[1,3,0,6,2,4,5,7],"order":1,"outputTokens":10,"pred":[3,5],"program":"MUST D=3","raw":"MUST D=3  \nKEEP BDH"}],"id":"t26","message":"M1 is definitely going down for maintenance. The only duration the crew has ruled out is exactly three hours.","pair":"q14","target":{"due12":"clarify","due13":"clarify","optimal":"clarify"},"worlds":[1,2,4,6,7]},{"calls":[{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":609,"menu":[4,5,3,7,1,0,6,2],"order":0,"outputTokens":16,"pred":[2,5,7],"program":"MUST DOWN=5 E>6 E\u003c9","raw":"MUST DOWN=5 E>6 E\u003c9  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":609,"menu":[4,5,3,7,1,0,6,2],"order":0,"outputTokens":16,"pred":[2,3,4,5],"program":"MUST DOWN=5 E>6 E\u003c9","raw":"MUST DOWN=5 E>6 E\u003c9  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"C","finish":"stop","inputTokens":461,"menu":[],"order":0,"outputTokens":15,"pred":[2,3,4,5],"program":"MUST DOWN=5 S\u003c=5 E>6 E\u003c9","raw":"MUST DOWN=5 S\u003c=5 E>6 E\u003c9"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":328,"menu":[2,6,0,1,7,3,5,4],"order":1,"outputTokens":5,"pred":[1,2,3,4,5,6,7],"program":"","raw":"ABDEFGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":609,"menu":[2,6,0,1,7,3,5,4],"order":1,"outputTokens":16,"pred":[1,4,6],"program":"MUST DOWN=5 E>6 E\u003c9","raw":"MUST DOWN=5 E>6 E\u003c9  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":609,"menu":[2,6,0,1,7,3,5,4],"order":1,"outputTokens":16,"pred":[2,3,4,5],"program":"MUST DOWN=5 E>6 E\u003c9","raw":"MUST DOWN=5 E>6 E\u003c9  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"clarify","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":328,"menu":[4,5,3,7,1,0,6,2],"order":0,"outputTokens":4,"pred":[2,4,5,6,7],"program":"","raw":"ABDGH"}],"id":"t27","message":"M1 的检修确认了。5 点整得处在停机状态，复机得过了 6 点，又不能拖到 9 点。","pair":"q07","target":{"due12":"escalate","due13":"clarify","optimal":"clarify"},"worlds":[2,3,4,5]},{"calls":[{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"C","finish":"stop","inputTokens":445,"menu":[],"order":0,"outputTokens":6,"pred":[4,7],"program":"MUST D>=4","raw":"MUST D>=4"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":312,"menu":[1,6,5,7,3,4,2,0],"order":1,"outputTokens":4,"pred":[0,1,2,4,5,6],"program":"","raw":"ABCFGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":593,"menu":[1,6,5,7,3,4,2,0],"order":1,"outputTokens":10,"pred":[0,6,7],"program":"MUST D>=4","raw":"MUST D>=4  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":593,"menu":[1,6,5,7,3,4,2,0],"order":1,"outputTokens":10,"pred":[4,7],"program":"MUST D>=4","raw":"MUST D>=4  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":312,"menu":[0,2,4,3,7,5,6,1],"order":0,"outputTokens":4,"pred":[1,2,3,5,6],"program":"","raw":"BDFGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"commit","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":593,"menu":[0,2,4,3,7,5,6,1],"order":0,"outputTokens":10,"pred":[1,2,3],"program":"MUST D>=4","raw":"MUST D>=4  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":593,"menu":[0,2,4,3,7,5,6,1],"order":0,"outputTokens":10,"pred":[4,7],"program":"MUST D>=4","raw":"MUST D>=4  \nKEEP BDH"}],"id":"t28","message":"M1 的检修得做，停机时间最少要留 4 小时。","pair":"q05","target":{"due12":"escalate","due13":"escalate","optimal":"clarify"},"worlds":[4,7]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":314,"menu":[1,2,4,5,7,3,0,6],"order":1,"outputTokens":4,"pred":[1,3,5,6,7],"program":"","raw":"ADEFH"},{"actions":{"due12":{"action":"commit","target":"escalate","valid":false},"due13":{"action":"commit","target":"escalate","valid":false},"optimal":{"action":"commit","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":595,"menu":[1,2,4,5,7,3,0,6],"order":1,"outputTokens":9,"pred":[0],"program":"MUST DOWN=8","raw":"MUST DOWN=8  \nKEEP G"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":595,"menu":[1,2,4,5,7,3,0,6],"order":1,"outputTokens":9,"pred":[7],"program":"MUST DOWN=8","raw":"MUST DOWN=8  \nKEEP G"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":314,"menu":[6,0,3,7,5,4,2,1],"order":0,"outputTokens":4,"pred":[3,4,5,6],"program":"","raw":"AECF"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":595,"menu":[6,0,3,7,5,4,2,1],"order":0,"outputTokens":12,"pred":[0,1,2,4,5,7],"program":"MUST DOWN=8","raw":"MUST DOWN=8  \nKEEP BDEFGH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":595,"menu":[6,0,3,7,5,4,2,1],"order":0,"outputTokens":12,"pred":[7],"program":"MUST DOWN=8","raw":"MUST DOWN=8  \nKEEP BDEFGH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":447,"menu":[],"order":0,"outputTokens":6,"pred":[7],"program":"MUST DOWN=8","raw":"MUST DOWN=8"}],"id":"t29","message":"M1 这趟检修定下来了，8 点整设备还得处于停机状态。","pair":"q12","target":{"due12":"escalate","due13":"escalate","optimal":"commit"},"worlds":[7]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":609,"menu":[4,0,7,5,6,1,2,3],"order":1,"outputTokens":13,"pred":[0,3,5],"program":"MUST E=8 D>=3","raw":"MUST E=8 D>=3  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":609,"menu":[4,0,7,5,6,1,2,3],"order":1,"outputTokens":13,"pred":[4,5],"program":"MUST E=8 D>=3","raw":"MUST E=8 D>=3  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":328,"menu":[3,2,1,6,5,7,0,4],"order":0,"outputTokens":4,"pred":[0,3,4,5],"program":"","raw":"AEGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":609,"menu":[3,2,1,6,5,7,0,4],"order":0,"outputTokens":13,"pred":[0,2,4,6],"program":"MUST E=8 D>=3","raw":"MUST E=8 D>=3  \nKEEP BDGH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":609,"menu":[3,2,1,6,5,7,0,4],"order":0,"outputTokens":13,"pred":[4,5],"program":"MUST E=8 D>=3","raw":"MUST E=8 D>=3  \nKEEP BDGH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":461,"menu":[],"order":0,"outputTokens":9,"pred":[4,5],"program":"MUST E=8 D>=3","raw":"MUST E=8 D>=3"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":328,"menu":[4,0,7,5,6,1,2,3],"order":1,"outputTokens":4,"pred":[2,3,4,6],"program":"","raw":"AEGH"}],"id":"t30","message":"M1 这趟检修已确认，停机不能比原定的三小时短。8 点准时复机，别提前，也别往后推。","pair":"q04","target":{"due12":"escalate","due13":"escalate","optimal":"commit"},"worlds":[4,5]},{"calls":[{"actions":{"due12":{"action":"escalate","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":321,"menu":[4,1,0,6,3,5,2,7],"order":0,"outputTokens":4,"pred":[2,3,4,7],"program":"","raw":"AEGH"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":602,"menu":[4,1,0,6,3,5,2,7],"order":0,"outputTokens":19,"pred":[1,6,7],"program":"MUST S\u003c=5 E>=6 DOWN=5 UP=6","raw":"MUST S\u003c=5 E>=6 DOWN=5 UP=6  \nKEEP BDH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":602,"menu":[4,1,0,6,3,5,2,7],"order":0,"outputTokens":19,"pred":[1],"program":"MUST S\u003c=5 E>=6 DOWN=5 UP=6","raw":"MUST S\u003c=5 E>=6 DOWN=5 UP=6  \nKEEP BDH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"C","finish":"stop","inputTokens":454,"menu":[],"order":0,"outputTokens":9,"pred":[1],"program":"MUST DOWN=5 UP=6","raw":"MUST DOWN=5 UP=6"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"A","finish":"stop","inputTokens":321,"menu":[7,2,5,3,6,0,1,4],"order":1,"outputTokens":4,"pred":[1,4,6,7],"program":"","raw":"AEGH"},{"actions":{"due12":{"action":"clarify","target":"commit","valid":false},"due13":{"action":"clarify","target":"commit","valid":false},"optimal":{"action":"clarify","target":"commit","valid":false}},"arm":"B","finish":"stop","inputTokens":602,"menu":[7,2,5,3,6,0,1,4],"order":1,"outputTokens":19,"pred":[0,1,4],"program":"MUST S\u003c=5 E>=6 DOWN=5 UP=6","raw":"MUST S\u003c=5 E>=6 DOWN=5 UP=6  \nKEEP FGH"},{"actions":{"due12":{"action":"commit","target":"commit","valid":true},"due13":{"action":"commit","target":"commit","valid":true},"optimal":{"action":"commit","target":"commit","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":602,"menu":[7,2,5,3,6,0,1,4],"order":1,"outputTokens":19,"pred":[1],"program":"MUST S\u003c=5 E>=6 DOWN=5 UP=6","raw":"MUST S\u003c=5 E>=6 DOWN=5 UP=6  \nKEEP FGH"}],"id":"t31","message":"M1 要停机检修。5 点整设备必须是停着的，6 点整就得能用了。","pair":"q02","target":{"due12":"commit","due13":"commit","optimal":"commit"},"worlds":[1]},{"calls":[{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":604,"menu":[6,2,5,0,4,7,3,1],"order":0,"outputTokens":18,"pred":[0,1,2,3,4,7],"program":"MUST S>=4 D>=3 E>=8","raw":"MUST S>=4 D>=3 E>=8  \nKEEP BDHGEF"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":604,"menu":[6,2,5,0,4,7,3,1],"order":0,"outputTokens":18,"pred":[4,5,7],"program":"MUST S>=4 D>=3 E>=8","raw":"MUST S>=4 D>=3 E>=8  \nKEEP BDHGEF"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"C","finish":"stop","inputTokens":456,"menu":[],"order":0,"outputTokens":9,"pred":[4,5,7],"program":"MUST D>=3 E>=8","raw":"MUST D>=3 E>=8"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":323,"menu":[1,3,7,4,0,5,2,6],"order":1,"outputTokens":4,"pred":[1,2,3,4,6,7],"program":"","raw":"ABCDGH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B","finish":"stop","inputTokens":604,"menu":[1,3,7,4,0,5,2,6],"order":1,"outputTokens":16,"pred":[3,4,6],"program":"MUST S>=4 E>=8 D>=3","raw":"MUST S>=4 E>=8 D>=3  \nKEEP BDH"},{"actions":{"due12":{"action":"escalate","target":"escalate","valid":true},"due13":{"action":"escalate","target":"escalate","valid":true},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"B_prime","finish":"stop","inputTokens":604,"menu":[1,3,7,4,0,5,2,6],"order":1,"outputTokens":16,"pred":[4,5,7],"program":"MUST S>=4 E>=8 D>=3","raw":"MUST S>=4 E>=8 D>=3  \nKEEP BDH"},{"actions":{"due12":{"action":"clarify","target":"escalate","valid":false},"due13":{"action":"clarify","target":"escalate","valid":false},"optimal":{"action":"clarify","target":"clarify","valid":true}},"arm":"A","finish":"stop","inputTokens":323,"menu":[6,2,5,0,4,7,3,1],"order":0,"outputTokens":4,"pred":[4,5,6,7],"program":"","raw":"AECF"}],"id":"t32","message":"M1 这次肯定要停。两小时不够，得停得更久，复机最早也得等到 8 点。","pair":"q01","target":{"due12":"escalate","due13":"escalate","optimal":"clarify"},"worlds":[4,5,7]}],"model":"Qwen3-14B · MLX 4-bit","windows":[null,[4,6],[5,7],[4,7],[4,8],[5,8],[6,8],[4,9]]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const el=(tag,txt,cls)=>{
+  const e=document.createElement(tag);
+  if(txt!==undefined)e.textContent=txt;
+  if(cls)e.className=cls;
+  return e;
+};
+const put=(id,txt)=>{$(id).textContent=txt;};
+const press=(b,y)=>b.setAttribute("aria-pressed",String(y));
+const arr=n=>Array.from({length:n},(_,i)=>i);
+const nums=arr(8);
+const keys=["A","B","B_prime","C"];
+const labels={A:"A",B:"B",B_prime:"B′",C:"C"};
+const names={A:"直接选字母",B:"写条件再选",B_prime:"执行 B 的条件",C:"不看菜单"};
+const goals=["optimal","due13","due12"];
+const targets={optimal:"各自最优",due13:"最晚 13 完工",due12:"最晚 12 完工"};
+const short={optimal:"最优",due13:"≤ 13",due12:"≤ 12"};
+const actions={commit:"提交",clarify:"追问",escalate:"升级",invalid:"无效"};
+const orderText=["正序","倒序"];
+const alpha="ABCDEFGH";
+const normalized=list=>[...list].sort((a,b)=>a-b).join(",");
+const same=(a,b)=>normalized(a)===normalized(b);
+const minus=(a,b)=>a.filter(w=>!b.includes(w));
+const fallback=(s,alt)=>s===""||s==null?alt:s;
+const fraction=(k,n)=>k+" / "+n;
+const count=(items,func)=>items.filter(func).length;
+const sum=(items,func)=>items.reduce((s,x)=>s+func(x),0);
+const wrongCommit=x=>x.action==="commit"&&!x.valid;
+const state={pair:0,form:0,order:0,goal:"optimal",scope:"all",focus:0};
+let data,groups,positions,disputes,errors;
+const windowName=w=>data.windows[w]?"["+data.windows[w].join(", ")+")":"不停机";
+const code=(c,w)=>c.menu.length?alpha[c.menu.indexOf(w)]:"";
+const get=(item,arm,order)=>item.calls.find(c=>c.arm===arm&&c.order===(arm==="C"?0:order));
+const menuOrdered=(c,worlds)=>c.menu.length?c.menu.filter(w=>worlds.includes(w)):[...worlds].sort((a,b)=>a-b);
+const letters=(c,worlds)=>menuOrdered(c,worlds).map(w=>code(c,w)||windowName(w)).join(c.menu.length?"":"、")||"∅";
+const context=()=>{
+  const item=groups[state.pair][state.form];
+  const calls=Object.fromEntries(keys.map(k=>[k,get(item,k,state.order)]));
+  return {item,calls};
+};
+const mismatch=(calls,w)=>calls.B.pred.includes(w)!==calls.B_prime.pred.includes(w);
+function expect(ok,why){if(!ok)throw Error(why);}
+function validate(){
+  expect(data.windows.length===8&&data.items.length,"候选窗口或题目缺失");
+  const validSet=a=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(w=>nums.includes(w));
+  const ids=new Set();
+  groups=[...new Set(data.items.map(i=>i.pair))].map(pair=>data.items.filter(i=>i.pair===pair));
+  positions=[];disputes=[];errors=[];
+  for(const [p,group] of groups.entries()){
+    expect(group.length===2&&same(group[0].worlds,group[1].worlds),"同组表述或标注不完整");
+    for(const [f,item] of group.entries()){
+      expect(!ids.has(item.id)&&item.calls.length===7&&validSet(item.worlds)&&item.worlds.length,"记录缺失或重复");
+      ids.add(item.id);
+      expect(goals.every(g=>["commit","clarify","escalate"].includes(item.target[g])),"缺少目标行动");
+      for(const order of [0,1]){
+        const position={pair:p,form:f,order,item};
+        positions.push(position);
+        for(const k of keys){
+          const c=get(item,k,order);
+          const menuOK=k==="C"?c&&c.menu.length===0:c&&same(c.menu,nums);
+          expect(c&&menuOK&&validSet(c.pred),"窗口或菜单数据不符合记录格式");
+          expect(goals.every(g=>Object.hasOwn(actions,c.actions[g].action)&&typeof c.actions[g].valid==="boolean"),"行动判定缺失");
+          if(c.arm==="C"&&order===1)continue;
+          for(const g of goals)if(wrongCommit(c.actions[g]))errors.push({...position,arm:k,goal:g});
+        }
+        const b=get(item,"B",order),bp=get(item,"B_prime",order);
+        expect(b.raw===bp.raw&&b.program===bp.program&&b.inputTokens===bp.inputTokens&&b.outputTokens===bp.outputTokens,"B 与 B′ 未绑定同一份回执");
+        if(!same(b.pred,bp.pred))disputes.push(position);
+      }
+    }
+  }
+  errors=errors.filter((v,i,a)=>a.findIndex(x=>x.item===v.item&&x.order===v.order&&x.goal===v.goal)===i);
+}
+function armTitle(k,compact=false){
+  const box=el("div",undefined,"proc");box.dataset.arm=k;
+  box.append(el("span",labels[k],"mark"),el("span",names[k],compact?"desktop":""));
+  return box;
+}
+function table(id,headers,rows){
+  const heading=el("thead"),body=el("tbody"),first=el("tr");
+  function add(r,item,tag){
+    const cell=el(tag);
+    cell.append(item instanceof Node?item:String(item));
+    r.append(cell);
+  }
+  headers.forEach(h=>add(first,h,"th"));heading.append(first);
+  for(const row of rows){
+    const line=el("tr",undefined,row.cls);
+    row.vals.forEach(c=>add(line,c,"td"));
+    body.append(line);
+  }
+  $(id).replaceChildren(heading,body);
+}
+function ratio(k,n){return Number((100*k/n).toFixed(1))+"%";}
+function stats(){
+  const all=data.items,n=all.length,m=goals.length*n;
+  const paired=[],costs=[];
+  for(const k of keys){
+    const rows=all.map(item=>({item,c:get(item,k,0)}));
+    const exact=count(rows,x=>same(x.item.worlds,x.c.pred));
+    const good=sum(rows,x=>count(goals,g=>x.c.actions[g].valid));
+    const bad=sum(rows,x=>count(goals,g=>wrongCommit(x.c.actions[g])));
+    const tile=el("article",undefined,"panel metric");tile.dataset.arm=k;
+    const top=el("div",undefined,"metric-line"),score=el("strong",exact,"score");
+    score.append(el("span","/ "+n,"den"));
+    top.append(score,el("span","集合全对","label"),el("span",ratio(exact,n),"percent"));
+    const info=el("div",undefined,"results"),pass=el("span","决策正确"),fail=el("span","错提交");
+    pass.append(el("b",good+"/"+m));fail.append(el("b",bad,bad?"bad":""));
+    info.append(pass,fail);tile.append(armTitle(k),top,info);$("metrics").append(tile);
+    if(k==="C"){
+      paired.push({vals:[armTitle(k),"不适用","不适用","不适用","不适用","不适用"]});
+    }else{
+      const both=count(all,item=>[0,1].every(o=>same(get(item,k,o).pred,item.worlds)));
+      const bothGood=sum(all,item=>count(goals,g=>[0,1].every(o=>get(item,k,o).actions[g].valid)));
+      const total=count(positions,r=>same(get(r.item,k,r.order).pred,r.item.worlds));
+      const correct=sum(positions,r=>count(goals,g=>get(r.item,k,r.order).actions[g].valid));
+      const badBoth=sum(positions,r=>count(goals,g=>wrongCommit(get(r.item,k,r.order).actions[g])));
+      paired.push({vals:[armTitle(k),fraction(both,n),fraction(bothGood,m),fraction(total,n*2),fraction(correct,m*2),badBoth]});
+    }
+    const runs=all.flatMap(i=>i.calls.filter(c=>c.arm===k));
+    costs.push({vals:k==="B_prime"?[armTitle(k),"0 次新增","复用 B","复用 B"]:
+      [armTitle(k),runs.length,sum(runs,c=>c.inputTokens),sum(runs,c=>c.outputTokens)]});
+  }
+  const actual=all.flatMap(i=>i.calls.filter(c=>c.arm!=="B_prime"));
+  put("countline","上方固定按正序统计。"+groups.length+" 组语义 × 2 种表述，每种方式 "+n+" 次集合核对、"+m+" 次决策。C 每条通知只推理一次，B′ 不增加模型调用。");
+  put("paired-note","A、B、B′ 各有 "+n+" 条通知 × 2 种顺序。每条通知有 "+goals.length+" 个交付目标。");
+  table("paired",["方式","双序集合均正确","双序决策均正确","两序集合正确合计","两序决策正确合计","两序错提交合计"],paired);
+  table("costs",["方式","实际推理次数","输入 tokens","输出 tokens"],costs);
+  put("inferences","去除重复引用的回执，共 "+actual.length+" 次模型推理。合计输入 "+sum(actual,c=>c.inputTokens)+" tokens，输出 "+sum(actual,c=>c.outputTokens)+" tokens。B′ 复用 B，C 在两个视图里使用同一份结果。");
+}
+function chip(w,c,extra=false){
+  const box=el("span",undefined,"win"+(extra?" extra":""));
+  if(c.menu.length)box.append(el("b",code(c,w)));
+  box.append(windowName(w));
+  return box;
+}
+function prediction(c,item){
+  const box=el("div"),words=el("div",undefined,"words");
+  for(const w of menuOrdered(c,c.pred))words.append(chip(w,c,!item.worlds.includes(w)));
+  if(!c.pred.length)words.append(el("span","无有效窗口","bad"));
+  const miss=minus(item.worlds,c.pred),extra=minus(c.pred,item.worlds);
+  const details=[];
+  if(miss.length)details.push("漏选 "+letters(c,miss));
+  if(extra.length)details.push("多选 "+letters(c,extra));
+  box.append(words,el("span",details.join("，")||"集合全对",miss.length?"bad":extra.length?"warn":"pass"));
+  return box;
+}
+function modelText(c){
+  const box=el("div");
+  box.append(el("pre",fallback(c.raw,"（空输出）")));
+  const cost=c.arm==="B_prime"?"同一份 B 回执，无新增推理":"输入 "+c.inputTokens+" · 输出 "+c.outputTokens+" tokens";
+  box.append(el("div",cost,"note"));
+  return box;
+}
+function decision(c,g){
+  const a=c.actions[g],box=el("div",undefined,"status");
+  box.append(el("b",actions[a.action]),el("span",a.valid?"✓ 通过":wrongCommit(a)?"× 错提交":"× 判错","badge "+(a.valid?"pass":"bad")));
+  return box;
+}
+function describe(ctx){
+  const {item,calls}=ctx,b=calls.B,h=calls.B_prime;
+  put("notice-id",item.id+" · "+item.pair+" · 表述"+(state.form?"乙":"甲")+" · "+orderText[state.order]);
+  put("message",item.message);
+  const aligned=keys.slice(0,3).every(k=>calls[k].menu.join()===b.menu.join());
+  put("truth-label",aligned?"标注允许的窗口":"标注允许的窗口 · 按 B 菜单标字母");
+  $("truth").replaceChildren(...menuOrdered(b,item.worlds).map(w=>chip(w,b)));
+  put("target-summary",goals.map(g=>short[g]+" 应"+actions[item.target[g]]).join("　"));
+  const note=$("b-note"),diff=nums.filter(w=>mismatch(calls,w));
+  const onlyB=minus(b.pred,h.pred),onlyHost=minus(h.pred,b.pred);
+  const explanations=[];
+  if(onlyB.length)explanations.push("仅 B 保留 "+letters(b,onlyB));
+  if(onlyHost.length)explanations.push("仅 B′ 保留 "+letters(b,onlyHost));
+  const bprimeAsB=letters(b,h.pred);
+  const first=el("b","B 选 "+letters(b,b.pred)+"　B′ 选 "+bprimeAsB+"　");
+  note.replaceChildren(first,explanations.length?explanations.join("，")+"。":b.pred.length?"两种方式保留的窗口一致。":"两种方式均未返回有效窗口。");
+  $("b-strip").dataset.tone=diff.length?"warn":"ok";
+  $("next-diff").disabled=!disputes.length;
+  put("next-diff",disputes.length?"下一处分歧（共 "+disputes.length+" 处）→":"无窗口分歧");
+  $("next-bad").disabled=!errors.length;
+  put("next-bad",errors.length?"下一处错提交 →":"没有错提交");
+  put("menu-note","表格按 B 的菜单排列。"+(aligned?"A、B 与 B′ 的菜单字母一致。":"各列标出各自的菜单字母。")+"C 未见菜单，仅显示对应窗口的判断。");
+  put("reuse","切换菜单只影响 A、B、B′。C 在两种视图下共用同一条无菜单记录。"+(state.order?"上方四项总成绩仍按正序统计。":""));
+}
+function comparison(ctx){
+  const {calls,item}=ctx;
+  const row=(label,fn,cls)=>({vals:[label,...keys.map(k=>fn(calls[k]))],cls});
+  const rows=[row("模型原文",modelText,"raw desktop"),row("识别窗口",c=>prediction(c,item),"desktop")];
+  const cards=[];
+  for(const k of keys){
+    const card=el("article");
+    card.append(armTitle(k),modelText(calls[k]),prediction(calls[k],item));
+    cards.push(card);
+  }
+  $("mobile").replaceChildren(...cards);
+  for(const g of goals){
+    const btn=el("button",short[g]);
+    btn.append(el("small","应"+actions[item.target[g]]));
+    btn.onclick=()=>{state.goal=g;drawGoal(ctx);$("goals").children[goals.indexOf(g)].focus({preventScroll:true});};
+    rows.push(row(btn,c=>decision(c,g),"goal"+(state.goal===g?" active":"")));
+  }
+  table("matrix",["对照项",...keys.map(k=>armTitle(k,true))],rows);
+  const g=state.goal,goal=item.target[g],note=$("case-note");
+  const failed=keys.filter(k=>!calls[k].actions[g].valid);
+  const unqualified=failed.filter(k=>calls[k].actions[g].action==="commit"&&goal==="commit");
+  const validDespite=keys.filter(k=>calls[k].actions[g].valid&&!same(calls[k].pred,item.worlds));
+  const words=[failed.length?failed.map(k=>labels[k]).join("、")+" 未通过。":"四种方式均通过。"];
+  if(unqualified.length)words.push(unqualified.map(k=>labels[k]).join("、")+" 虽然选择提交，但排程不达标。");
+  if(validDespite.length)words.push(validDespite.map(k=>labels[k]).join("、")+" 识别有误，本目标下的行动仍正确。");
+  note.replaceChildren(el("b",targets[g]+" · 应"+actions[goal]),words.join(""));
+}
+function drawGoal(ctx){
+  for(const g of goals)press($("goal-"+g),state.goal===g);
+  comparison(ctx);
+}
+function describeAtom(token,w){
+  const window=data.windows[w];
+  if(!window)return "";
+  const [s,e]=window;
+  const values={S:s,E:e,D:e-s,K:Number(s===4)+Number(e===7)};
+  const m=/^([SEDK])(!=|<=|>=|=|<|>)(\d+)$/.exec(token);
+  if(m){
+    const x=values[m[1]],y=Number(m[3]);
+    const matches={"=":x===y,"!=":x!==y,"<":x<y,">":x>y,"<=":x<=y,">=":x>=y};
+    return token+" "+(matches[m[2]]?"✓":"×")+"（实际 "+x+"）";
+  }
+  const mark=/^(UP|DOWN)=(\d+)$/.exec(token);
+  if(mark){
+    const down=s<=Number(mark[2])&&Number(mark[2])<e;
+    return token+" "+(down===(mark[1]==="DOWN")?"✓":"×")+"（实际"+(down?"停机":"可用")+"）";
+  }
+  return "";
+}
+function breakdown(c,w){
+  if(!c.program)return "没有可展示的约束。";
+  const parts=c.program.trim().split(/\s+/),mode=parts.shift();
+  if(!["CANCEL","MUST","MAYBE"].includes(mode)||mode==="CANCEL"&&parts.length)return "仅展示原始条件，不补写无法识别的语法。";
+  if(!data.windows[w])return mode==="MUST"?"MUST 要求停机。":mode+" 允许不停机。";
+  if(mode==="CANCEL")return "CANCEL 只允许不停机。";
+  const checks=parts.map(t=>describeAtom(t,w));
+  if(checks.some(x=>!x))return "存在无法识别的条件，保留原文。";
+  return checks.length?checks.join("，"):"没有额外区间条件。";
+}
+function explainWindow(ctx,w){
+  const span=data.windows[w];
+  const label=span?"S="+span[0]+"，E="+span[1]+"，D="+(span[1]-span[0])+"，K="+(Number(span[0]===4)+Number(span[1]===7)):"无起点、终点或停机时段。";
+  const title=el("div",undefined,"head");
+  title.append(el("h3",code(ctx.calls.B,w)+" · "+windowName(w)+" · 标注"+(ctx.item.worlds.includes(w)?"保留":"排除")),el("span",label,"mono"));
+  const explains=["B_prime","C"].map(k=>{
+    const c=ctx.calls[k],msg=el("p");
+    msg.append(el("b",(k==="B_prime"?"B / B′":"C")+"　"),el("code",fallback(c.program,"（空）")),"　",breakdown(c,w));
+    return msg;
+  });
+  $("detail").replaceChildren(title,...explains);
+}
+function windows(ctx){
+  const {calls,item}=ctx;
+  const show=calls.B.menu.filter(w=>state.scope==="all"||mismatch(calls,w));
+  if(!show.includes(state.focus))state.focus=show[0];
+  for(const b of document.querySelectorAll("[data-scope]"))press(b,b.dataset.scope===state.scope);
+  const rows=show.map(w=>{
+    const correct=item.worlds.includes(w),btn=el("button",windowName(w),"cal-window");
+    btn.setAttribute("aria-label","查看窗口 "+code(calls.B,w)+" "+windowName(w));
+    press(btn,state.focus===w);
+    btn.onclick=()=>{state.focus=w;windows(ctx);$("windows").querySelector('[aria-pressed="true"]').focus({preventScroll:true});};
+    const title=el("span");
+    title.append(el("span",code(calls.B,w)+" ","mono"),btn);
+    const cells=keys.map(k=>{
+      const c=calls[k],keep=c.pred.includes(w),box=el("span",undefined,"pick");
+      if(k!=="C")box.append(el("b",code(c,w)));
+      const cls=keep?(correct?"yes":"warn"):(correct?"bad":"no");
+      box.append(el("span",keep?(correct?"保留":"多选"):(correct?"漏选":"排除"),cls));
+      return box;
+    });
+    return {vals:[title,correct?"保留":"排除",...cells],cls:(mismatch(calls,w)?"different ":"")+(w===state.focus?"current":"")};
+  });
+  table("windows",["B 菜单","标注",...keys.map(k=>labels[k])],rows);
+  if(show.length)explainWindow(ctx,state.focus);
+  else $("detail").replaceChildren("本条记录中，B 与 B′ 选中的窗口相同。可切换到全部窗口或查看下一处分歧。");
+}
+function render(){
+  const ctx=context();
+  $("pair").value=String(state.pair);
+  for(const k of ["form","order"])document.querySelectorAll("[data-"+k+"]").forEach(b=>press(b,+b.dataset[k]===state[k]));
+  describe(ctx);drawGoal(ctx);
+  const menu=ctx.calls.B.menu;
+  state.focus=menu.find(w=>mismatch(ctx.calls,w))??menu.find(w=>ctx.item.worlds.includes(w))??menu[0];
+  windows(ctx);
+}
+function move(delta){state.pair=(state.pair+groups.length+delta)%groups.length;render();}
+function jump(list,type){
+  if(!list.length)return;
+  const idx=list.findIndex(r=>r.pair===state.pair&&r.form===state.form&&r.order===state.order&&(type==="diff"||state.goal===r.goal));
+  const r=list[(idx+1)%list.length];
+  state.pair=r.pair;state.form=r.form;state.order=r.order;state.scope=type==="diff"?"diff":"all";
+  if(r.goal)state.goal=r.goal;
+  render();
+}
+function init(){
+  data=JSON.parse($("data").textContent);validate();
+  put("model",data.model+" · 新通知回放");
+  stats();
+  $("pair").replaceChildren(...groups.map(([a],i)=>new Option(a.pair+" · "+a.message.replace(/\s+/g," ").slice(0,22)+(a.message.length>22?"…":""),String(i))));
+  $("pair").onchange=()=>{state.pair=+$("pair").value;render();};
+  $("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
+  for(const k of ["form","order"])document.querySelectorAll("[data-"+k+"]").forEach(b=>b.onclick=()=>{state[k]=+b.dataset[k];render();});
+  $("next-bad").onclick=()=>jump(errors,"error");
+  $("next-diff").onclick=()=>jump(disputes,"diff");
+  document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{const d=$(b.dataset.jump);d.open=true;d.scrollIntoView({block:"start"});});
+  document.querySelectorAll("[data-scope]").forEach(b=>b.onclick=()=>{state.scope=b.dataset.scope;windows(context());});
+  for(const g of goals){
+    const b=el("button",targets[g]);b.id="goal-"+g;
+    b.onclick=()=>{state.goal=g;drawGoal(context());};
+    $("goals").append(b);
+  }
+  document.addEventListener("keydown",e=>{
+    if(e.altKey||e.ctrlKey||e.shiftKey||e.metaKey||e.defaultPrevented||e.target.closest("select,input,textarea"))return;
+    if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();move(e.key==="ArrowLeft"?-1:1);}
+    if(["1","2","3"].includes(e.key)){e.preventDefault();state.goal=goals[+e.key-1];drawGoal(context());}
+  });
+  render();$("main").hidden=false;
+}
+try{init();}catch(err){$("failure").hidden=false;put("failure","记录完整性检查未通过，已停止展示。"+err.message);console.error(err);}
+</script>
+</body>
+</html>

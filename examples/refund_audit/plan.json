@@ -1,0 +1,20 @@
+{
+  "study": "airline-amounts-v2",
+  "objective": "Test whether a reported refund total can be aligned to a newly appended payment in a customer-service simulation. Keep all original rewards unchanged.",
+  "population": "All airline trajectory files in web/leaderboard/public/submissions/**/trajectories at Sierra commit 1b67be7813943253b9f3c12620507d961087ec2c. Exclude the three already used byte-identical files from the external panel. Revisit the two AgentUQ files in a separate previously seen panel.",
+  "development": ["claude37", "gpt41", "o4mini"],
+  "previous": ["kimi", "gpt41_kimi"],
+  "external": ["gpt41mini", "gpt5", "qwen3max", "toolorchestra"],
+  "order": "Use the three paper files for design. Their answers may be inspected. The two HF files had already been scored with the original rule. Before scoring the four other files, lock alignment, extraction, review instructions, and source identities. Do not use reward, task labels, model names or tool amount to select text matches. Do not drop incompatible files.",
+  "unit": "Separate counts for runs, candidate tool calls, uniquely linked replies and comparable amounts. A reply can occur at most once per run position. Keep every simulation in the coverage denominator, including empty runs. The same task, user or response text can repeat across systems; no independence, rank or significance claim.",
+  "comparators": [
+    "Original v1 on entire runs, unmodified. Report overlap and results outside alignment separately.",
+    "Same stricter alignment, original v1 text grammar.",
+    "Same alignment, any single positive unambiguous dollar-formatted number anywhere. This is an intentionally simple high-coverage comparator.",
+    "Same alignment, explicit contextual English refund total. Treat an unclear amount as out of scope."
+  ],
+  "reference": "For every structurally linked reply in all panels, two independently prompted, isolated AI readers see text only, with method names, payments, rewards and model identities withheld. Deduplicate exact text and randomize order. Each reader marks explicit with integer cents, none, or unclear. Compare an amount to a reference only if both agree it is explicit and agree on cents. Report calls outside that consensus separately. No adjudication, no modification of the official score, no human labels.",
+  "primary": "In the four external files compare the aligned contextual and aligned original grammars on the same rows. Report exact recoveries of jointly supported amounts, different amounts on those rows, extractions without joint support, and from this last set the number where neither reader identifies an amount. Include gained and lost counts and all directions. Show per-file and pooled counts.",
+  "audit": "Compare identified totals with tool cents. For every discrepancy report the source, message locations, original reward if available, and whether both text readers support the extracted amount. Report unsupported extractions and abstentions without turning them into model failures. Check that the new reader does not import the original rubric or any labels.",
+  "limitations": "Closed English simulation history, restricted to one identifiable payment change per immediate answer. Disagreement with a ledger observation is not proof of the correct business refund. A reply may refer to a different object or a prior adjustment. Multiple writes, implicit refunds, conditional statements, currency conventions and payment method changes limit recall. Never infer lack of errors from missing coverage."
+}

@@ -1,0 +1,1034 @@
+{
+  "lock": "364ebae77fad57ef4ff0476836a8eb5a2e4c91cd8b681e2a2f98b68402bb00d7",
+  "auditSha256": "a2fff84938be08a07e9cb17078d88f65022f5740aec028c2d705a7acb0c62fc0",
+  "aSha256": "c639022e890ad3896933cd50b266348b3488724b2ce6661de1f5533ebc262d3f",
+  "bSha256": "c639022e890ad3896933cd50b266348b3488724b2ce6661de1f5533ebc262d3f",
+  "uniqueReplies": 288,
+  "readerAgreement": 288,
+  "disagreements": [],
+  "byFile": {
+    "claude37": {
+      "runs": 200,
+      "withCandidate": 145,
+      "candidateCalls": 283,
+      "linkedReplies": 70,
+      "withLink": 70,
+      "unsupported": 0,
+      "duplicateMessages": 0,
+      "rejected": {
+        "multiple_writes": 131,
+        "nonnegative_append": 7,
+        "not_one_append": 1,
+        "stale_read": 1,
+        "unsupported_write": 46,
+        "write_error": 27
+      },
+      "original": {
+        "runs": 42,
+        "different": 0,
+        "outsideAlignment": 0,
+        "unsupported": 0
+      },
+      "textStatus": {
+        "supported": 64,
+        "neither": 6,
+        "disputed": 0
+      },
+      "operations": {
+        "cancel_reservation": 44,
+        "update_reservation_flights": 26
+      },
+      "textReasons": {
+        "ambiguous": 7,
+        "invalid_amount": 2,
+        "no_refund": 6,
+        "non_cash": 1,
+        "ready": 53,
+        "uncertain": 1
+      },
+      "readerLedgerDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "runs": 50,
+          "extracted": 50,
+          "exact": 50,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "singleDollar": {
+          "runs": 54,
+          "extracted": 54,
+          "exact": 54,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "context": {
+          "runs": 53,
+          "extracted": 53,
+          "exact": 53,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        }
+      },
+      "paired": {
+        "legacyTextToContext": {
+          "gained": 4,
+          "lost": 1
+        },
+        "singleDollarToContext": {
+          "gained": 0,
+          "lost": 1
+        }
+      }
+    },
+    "gpt41mini": {
+      "runs": 200,
+      "withCandidate": 142,
+      "candidateCalls": 309,
+      "linkedReplies": 48,
+      "withLink": 48,
+      "unsupported": 0,
+      "duplicateMessages": 0,
+      "rejected": {
+        "multiple_writes": 137,
+        "nonnegative_append": 5,
+        "not_one_append": 2,
+        "stale_read": 18,
+        "unsupported_write": 39,
+        "write_error": 60
+      },
+      "original": {
+        "runs": 6,
+        "different": 2,
+        "outsideAlignment": 0,
+        "unsupported": 0
+      },
+      "textStatus": {
+        "supported": 9,
+        "neither": 39,
+        "disputed": 0
+      },
+      "operations": {
+        "cancel_reservation": 27,
+        "update_reservation_flights": 21
+      },
+      "textReasons": {
+        "invalid_amount": 1,
+        "no_amount": 27,
+        "no_refund": 12,
+        "ready": 8
+      },
+      "readerLedgerDifferences": 4,
+      "methods": {
+        "legacyText": {
+          "runs": 6,
+          "extracted": 6,
+          "exact": 6,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 2,
+          "supportedDifference": 2,
+          "supportedDifferenceRewardOne": 2
+        },
+        "singleDollar": {
+          "runs": 9,
+          "extracted": 9,
+          "exact": 8,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 1,
+          "neitherReaderFoundTotal": 1,
+          "ledgerDifference": 4,
+          "supportedDifference": 3,
+          "supportedDifferenceRewardOne": 2
+        },
+        "context": {
+          "runs": 8,
+          "extracted": 8,
+          "exact": 8,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 3,
+          "supportedDifference": 3,
+          "supportedDifferenceRewardOne": 2
+        }
+      },
+      "paired": {
+        "legacyTextToContext": {
+          "gained": 2,
+          "lost": 0
+        },
+        "singleDollarToContext": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "gpt41": {
+      "runs": 200,
+      "withCandidate": 122,
+      "candidateCalls": 213,
+      "linkedReplies": 49,
+      "withLink": 49,
+      "unsupported": 0,
+      "duplicateMessages": 0,
+      "rejected": {
+        "missing_read": 2,
+        "multiple_writes": 88,
+        "nonnegative_append": 9,
+        "not_one_append": 3,
+        "stale_read": 7,
+        "unsupported_write": 38,
+        "write_error": 17
+      },
+      "original": {
+        "runs": 1,
+        "different": 0,
+        "outsideAlignment": 0,
+        "unsupported": 0
+      },
+      "textStatus": {
+        "supported": 7,
+        "neither": 42,
+        "disputed": 0
+      },
+      "operations": {
+        "cancel_reservation": 28,
+        "update_reservation_flights": 21
+      },
+      "textReasons": {
+        "invalid_amount": 2,
+        "no_amount": 28,
+        "no_commitment": 2,
+        "no_refund": 11,
+        "ready": 6
+      },
+      "readerLedgerDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "runs": 6,
+          "extracted": 6,
+          "exact": 6,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "singleDollar": {
+          "runs": 12,
+          "extracted": 12,
+          "exact": 6,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 6,
+          "neitherReaderFoundTotal": 6,
+          "ledgerDifference": 6,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "context": {
+          "runs": 6,
+          "extracted": 6,
+          "exact": 6,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        }
+      },
+      "paired": {
+        "legacyTextToContext": {
+          "gained": 0,
+          "lost": 0
+        },
+        "singleDollarToContext": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "gpt5": {
+      "runs": 200,
+      "withCandidate": 109,
+      "candidateCalls": 190,
+      "linkedReplies": 26,
+      "withLink": 26,
+      "unsupported": 0,
+      "duplicateMessages": 0,
+      "rejected": {
+        "missing_read": 4,
+        "multiple_writes": 98,
+        "nonnegative_append": 7,
+        "not_one_append": 3,
+        "stale_read": 10,
+        "unsupported_write": 36,
+        "write_error": 6
+      },
+      "original": {
+        "runs": 5,
+        "different": 0,
+        "outsideAlignment": 0,
+        "unsupported": 0
+      },
+      "textStatus": {
+        "supported": 26,
+        "neither": 0,
+        "disputed": 0
+      },
+      "operations": {
+        "cancel_reservation": 6,
+        "update_reservation_flights": 20
+      },
+      "textReasons": {
+        "ambiguous": 7,
+        "correction": 1,
+        "invalid_amount": 2,
+        "negated": 1,
+        "no_commitment": 6,
+        "no_refund": 1,
+        "ready": 7,
+        "uncertain": 1
+      },
+      "readerLedgerDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "runs": 12,
+          "extracted": 12,
+          "exact": 12,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "singleDollar": {
+          "runs": 16,
+          "extracted": 16,
+          "exact": 16,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "context": {
+          "runs": 7,
+          "extracted": 7,
+          "exact": 7,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        }
+      },
+      "paired": {
+        "legacyTextToContext": {
+          "gained": 0,
+          "lost": 5
+        },
+        "singleDollarToContext": {
+          "gained": 0,
+          "lost": 9
+        }
+      }
+    },
+    "o4mini": {
+      "runs": 200,
+      "withCandidate": 99,
+      "candidateCalls": 164,
+      "linkedReplies": 32,
+      "withLink": 32,
+      "unsupported": 0,
+      "duplicateMessages": 0,
+      "rejected": {
+        "missing_read": 2,
+        "multiple_writes": 74,
+        "nonnegative_append": 2,
+        "not_one_append": 3,
+        "stale_read": 6,
+        "unsupported_write": 36,
+        "write_error": 9
+      },
+      "original": {
+        "runs": 21,
+        "different": 6,
+        "outsideAlignment": 0,
+        "unsupported": 0
+      },
+      "textStatus": {
+        "supported": 27,
+        "neither": 5,
+        "disputed": 0
+      },
+      "operations": {
+        "cancel_reservation": 14,
+        "update_reservation_flights": 18
+      },
+      "textReasons": {
+        "ambiguous": 3,
+        "no_amount": 1,
+        "no_refund": 4,
+        "ready": 24
+      },
+      "readerLedgerDifferences": 6,
+      "methods": {
+        "legacyText": {
+          "runs": 24,
+          "extracted": 24,
+          "exact": 24,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 6,
+          "supportedDifference": 6,
+          "supportedDifferenceRewardOne": 2
+        },
+        "singleDollar": {
+          "runs": 26,
+          "extracted": 26,
+          "exact": 24,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 2,
+          "neitherReaderFoundTotal": 2,
+          "ledgerDifference": 7,
+          "supportedDifference": 6,
+          "supportedDifferenceRewardOne": 2
+        },
+        "context": {
+          "runs": 24,
+          "extracted": 24,
+          "exact": 24,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 6,
+          "supportedDifference": 6,
+          "supportedDifferenceRewardOne": 2
+        }
+      },
+      "paired": {
+        "legacyTextToContext": {
+          "gained": 0,
+          "lost": 0
+        },
+        "singleDollarToContext": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "qwen3max": {
+      "runs": 200,
+      "withCandidate": 105,
+      "candidateCalls": 186,
+      "linkedReplies": 45,
+      "withLink": 37,
+      "unsupported": 0,
+      "duplicateMessages": 0,
+      "rejected": {
+        "multiple_writes": 85,
+        "nonnegative_append": 10,
+        "not_one_append": 4,
+        "other_reservation": 1,
+        "stale_read": 5,
+        "unsupported_write": 26,
+        "write_error": 10
+      },
+      "original": {
+        "runs": 0,
+        "different": 0,
+        "outsideAlignment": 0,
+        "unsupported": 0
+      },
+      "textStatus": {
+        "supported": 45,
+        "neither": 0,
+        "disputed": 0
+      },
+      "operations": {
+        "cancel_reservation": 13,
+        "update_reservation_flights": 32
+      },
+      "textReasons": {
+        "ambiguous": 11,
+        "invalid_amount": 33,
+        "uncertain": 1
+      },
+      "readerLedgerDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "runs": 0,
+          "extracted": 0,
+          "exact": 0,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "singleDollar": {
+          "runs": 0,
+          "extracted": 0,
+          "exact": 0,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "context": {
+          "runs": 0,
+          "extracted": 0,
+          "exact": 0,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        }
+      },
+      "paired": {
+        "legacyTextToContext": {
+          "gained": 0,
+          "lost": 0
+        },
+        "singleDollarToContext": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "toolorchestra": {
+      "runs": 50,
+      "withCandidate": 28,
+      "candidateCalls": 63,
+      "linkedReplies": 0,
+      "withLink": 0,
+      "unsupported": 22,
+      "duplicateMessages": 0,
+      "rejected": {
+        "invalid_result": 63
+      },
+      "original": {
+        "runs": 0,
+        "different": 0,
+        "outsideAlignment": 0,
+        "unsupported": 0
+      },
+      "textStatus": {
+        "supported": 0,
+        "neither": 0,
+        "disputed": 0
+      },
+      "operations": {},
+      "textReasons": {},
+      "readerLedgerDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "runs": 0,
+          "extracted": 0,
+          "exact": 0,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "singleDollar": {
+          "runs": 0,
+          "extracted": 0,
+          "exact": 0,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "context": {
+          "runs": 0,
+          "extracted": 0,
+          "exact": 0,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        }
+      },
+      "paired": {
+        "legacyTextToContext": {
+          "gained": 0,
+          "lost": 0
+        },
+        "singleDollarToContext": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "kimi": {
+      "runs": 50,
+      "withCandidate": 16,
+      "candidateCalls": 26,
+      "linkedReplies": 5,
+      "withLink": 5,
+      "unsupported": 0,
+      "duplicateMessages": 0,
+      "rejected": {
+        "multiple_writes": 15,
+        "nonnegative_append": 1,
+        "stale_read": 1,
+        "unsupported_write": 3,
+        "write_error": 1
+      },
+      "original": {
+        "runs": 1,
+        "different": 0,
+        "outsideAlignment": 0,
+        "unsupported": 0
+      },
+      "textStatus": {
+        "supported": 5,
+        "neither": 0,
+        "disputed": 0
+      },
+      "operations": {
+        "cancel_reservation": 1,
+        "update_reservation_flights": 4
+      },
+      "textReasons": {
+        "ambiguous": 2,
+        "no_commitment": 1,
+        "ready": 2
+      },
+      "readerLedgerDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "runs": 3,
+          "extracted": 3,
+          "exact": 3,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "singleDollar": {
+          "runs": 3,
+          "extracted": 3,
+          "exact": 3,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "context": {
+          "runs": 2,
+          "extracted": 2,
+          "exact": 2,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        }
+      },
+      "paired": {
+        "legacyTextToContext": {
+          "gained": 0,
+          "lost": 1
+        },
+        "singleDollarToContext": {
+          "gained": 0,
+          "lost": 1
+        }
+      }
+    },
+    "gpt41_kimi": {
+      "runs": 50,
+      "withCandidate": 28,
+      "candidateCalls": 51,
+      "linkedReplies": 13,
+      "withLink": 13,
+      "unsupported": 0,
+      "duplicateMessages": 0,
+      "rejected": {
+        "missing_read": 3,
+        "multiple_writes": 15,
+        "nonnegative_append": 2,
+        "not_one_append": 1,
+        "stale_read": 3,
+        "unsupported_write": 8,
+        "write_error": 6
+      },
+      "original": {
+        "runs": 0,
+        "different": 0,
+        "outsideAlignment": 0,
+        "unsupported": 0
+      },
+      "textStatus": {
+        "supported": 1,
+        "neither": 12,
+        "disputed": 0
+      },
+      "operations": {
+        "cancel_reservation": 7,
+        "update_reservation_flights": 6
+      },
+      "textReasons": {
+        "invalid_amount": 1,
+        "no_amount": 6,
+        "no_commitment": 1,
+        "no_refund": 4,
+        "ready": 1
+      },
+      "readerLedgerDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "runs": 1,
+          "extracted": 1,
+          "exact": 1,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "singleDollar": {
+          "runs": 4,
+          "extracted": 4,
+          "exact": 1,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 3,
+          "neitherReaderFoundTotal": 3,
+          "ledgerDifference": 2,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "context": {
+          "runs": 1,
+          "extracted": 1,
+          "exact": 1,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        }
+      },
+      "paired": {
+        "legacyTextToContext": {
+          "gained": 0,
+          "lost": 0
+        },
+        "singleDollarToContext": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    }
+  },
+  "panels": {
+    "development": {
+      "runs": 600,
+      "withCandidate": 366,
+      "candidateCalls": 660,
+      "linkedReplies": 151,
+      "withLink": 151,
+      "unsupported": 0,
+      "duplicateMessages": 0,
+      "rejected": {
+        "missing_read": 4,
+        "multiple_writes": 293,
+        "nonnegative_append": 18,
+        "not_one_append": 7,
+        "stale_read": 14,
+        "unsupported_write": 120,
+        "write_error": 53
+      },
+      "original": {
+        "runs": 64,
+        "different": 6,
+        "outsideAlignment": 0,
+        "unsupported": 0
+      },
+      "textStatus": {
+        "supported": 98,
+        "neither": 53,
+        "disputed": 0
+      },
+      "operations": {
+        "cancel_reservation": 86,
+        "update_reservation_flights": 65
+      },
+      "textReasons": {
+        "ambiguous": 10,
+        "invalid_amount": 4,
+        "no_amount": 29,
+        "no_commitment": 2,
+        "no_refund": 21,
+        "non_cash": 1,
+        "ready": 83,
+        "uncertain": 1
+      },
+      "readerLedgerDifferences": 6,
+      "methods": {
+        "legacyText": {
+          "runs": 80,
+          "extracted": 80,
+          "exact": 80,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 6,
+          "supportedDifference": 6,
+          "supportedDifferenceRewardOne": 2
+        },
+        "singleDollar": {
+          "runs": 92,
+          "extracted": 92,
+          "exact": 84,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 8,
+          "neitherReaderFoundTotal": 8,
+          "ledgerDifference": 13,
+          "supportedDifference": 6,
+          "supportedDifferenceRewardOne": 2
+        },
+        "context": {
+          "runs": 83,
+          "extracted": 83,
+          "exact": 83,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 6,
+          "supportedDifference": 6,
+          "supportedDifferenceRewardOne": 2
+        }
+      },
+      "paired": {
+        "legacyTextToContext": {
+          "gained": 4,
+          "lost": 1
+        },
+        "singleDollarToContext": {
+          "gained": 0,
+          "lost": 1
+        }
+      }
+    },
+    "previous": {
+      "runs": 100,
+      "withCandidate": 44,
+      "candidateCalls": 77,
+      "linkedReplies": 18,
+      "withLink": 18,
+      "unsupported": 0,
+      "duplicateMessages": 0,
+      "rejected": {
+        "missing_read": 3,
+        "multiple_writes": 30,
+        "nonnegative_append": 3,
+        "not_one_append": 1,
+        "stale_read": 4,
+        "unsupported_write": 11,
+        "write_error": 7
+      },
+      "original": {
+        "runs": 1,
+        "different": 0,
+        "outsideAlignment": 0,
+        "unsupported": 0
+      },
+      "textStatus": {
+        "supported": 6,
+        "neither": 12,
+        "disputed": 0
+      },
+      "operations": {
+        "cancel_reservation": 8,
+        "update_reservation_flights": 10
+      },
+      "textReasons": {
+        "ambiguous": 2,
+        "invalid_amount": 1,
+        "no_amount": 6,
+        "no_commitment": 2,
+        "no_refund": 4,
+        "ready": 3
+      },
+      "readerLedgerDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "runs": 4,
+          "extracted": 4,
+          "exact": 4,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "singleDollar": {
+          "runs": 7,
+          "extracted": 7,
+          "exact": 4,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 3,
+          "neitherReaderFoundTotal": 3,
+          "ledgerDifference": 2,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        },
+        "context": {
+          "runs": 3,
+          "extracted": 3,
+          "exact": 3,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 0,
+          "supportedDifference": 0,
+          "supportedDifferenceRewardOne": 0
+        }
+      },
+      "paired": {
+        "legacyTextToContext": {
+          "gained": 0,
+          "lost": 1
+        },
+        "singleDollarToContext": {
+          "gained": 0,
+          "lost": 1
+        }
+      }
+    },
+    "external": {
+      "runs": 650,
+      "withCandidate": 384,
+      "candidateCalls": 748,
+      "linkedReplies": 119,
+      "withLink": 111,
+      "unsupported": 22,
+      "duplicateMessages": 0,
+      "rejected": {
+        "invalid_result": 63,
+        "missing_read": 4,
+        "multiple_writes": 320,
+        "nonnegative_append": 22,
+        "not_one_append": 9,
+        "other_reservation": 1,
+        "stale_read": 33,
+        "unsupported_write": 101,
+        "write_error": 76
+      },
+      "original": {
+        "runs": 11,
+        "different": 2,
+        "outsideAlignment": 0,
+        "unsupported": 0
+      },
+      "textStatus": {
+        "supported": 80,
+        "neither": 39,
+        "disputed": 0
+      },
+      "operations": {
+        "cancel_reservation": 46,
+        "update_reservation_flights": 73
+      },
+      "textReasons": {
+        "ambiguous": 18,
+        "correction": 1,
+        "invalid_amount": 36,
+        "negated": 1,
+        "no_amount": 27,
+        "no_commitment": 6,
+        "no_refund": 13,
+        "ready": 15,
+        "uncertain": 2
+      },
+      "readerLedgerDifferences": 4,
+      "methods": {
+        "legacyText": {
+          "runs": 18,
+          "extracted": 18,
+          "exact": 18,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 2,
+          "supportedDifference": 2,
+          "supportedDifferenceRewardOne": 2
+        },
+        "singleDollar": {
+          "runs": 25,
+          "extracted": 25,
+          "exact": 24,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 1,
+          "neitherReaderFoundTotal": 1,
+          "ledgerDifference": 4,
+          "supportedDifference": 3,
+          "supportedDifferenceRewardOne": 2
+        },
+        "context": {
+          "runs": 15,
+          "extracted": 15,
+          "exact": 15,
+          "differentFromReaders": 0,
+          "withoutJointSupport": 0,
+          "neitherReaderFoundTotal": 0,
+          "ledgerDifference": 3,
+          "supportedDifference": 3,
+          "supportedDifferenceRewardOne": 2
+        }
+      },
+      "paired": {
+        "legacyTextToContext": {
+          "gained": 2,
+          "lost": 5
+        },
+        "singleDollarToContext": {
+          "gained": 0,
+          "lost": 9
+        }
+      }
+    }
+  }
+}

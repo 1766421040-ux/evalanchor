@@ -52,3 +52,41 @@ def test_frozen_schedule_and_solver_sensitivity():
 def test_browser_enumeration_and_objective_changes(tmp_path):
     subprocess.run([sys.executable, "-B", str(ROOT / "demo/verify.py")],
                    cwd=tmp_path, check=True, timeout=30)
+
+
+@pytest.mark.parametrize("argv", [
+    ("check_notices.py",),
+    ("run.py", "verify"),
+    ("transfer/verify_fresh.py",),
+    ("transfer/reproduce.py", "verify"),
+    ("transfer/probe.py", "verify"),
+    ("-m", "unittest", "discover", "-s", str(ROOT / "notices")),
+])
+def test_ambiguous_outage_notices(argv, tmp_path):
+    if argv[0].endswith(".py"):
+        argv = (str(ROOT / "notices" / argv[0]), *argv[1:])
+    subprocess.run([sys.executable, "-B", *argv], cwd=tmp_path, check=True, timeout=60)
+
+
+def test_notice_export_offline(tmp_path):
+    page = tmp_path / "replay.html"
+    subprocess.run([sys.executable, "-B", str(ROOT / "notices" / "export.py"), "--output", str(page)],
+                   cwd=tmp_path, check=True, timeout=60)
+    content = page.read_text(encoding="utf-8")
+    raw = content.split('<script id="data" type="application/json">', 1)[1].split("</script>", 1)[0]
+    replay = json.loads(raw)
+    assert len(replay["items"]) == 48 and len(replay["solutions"]) == 255
+    assert sum(len(i["calls"]) for i in replay["items"]) == 192
+
+
+def test_transfer_export_offline(tmp_path):
+    transfer = ROOT / "notices" / "transfer"
+    page = tmp_path / "transfer.html"
+    subprocess.run([sys.executable, "-B", str(transfer / "export_transfer.py"), "--output", str(page)],
+                   cwd=tmp_path, check=True, timeout=60)
+    assert page.read_bytes() == (transfer / "demo.html").read_bytes()
+    raw = page.read_text(encoding="utf-8").split('<script id="data" type="application/json">', 1)[1].split("</script>", 1)[0]
+    data = json.loads(raw)
+    assert len(data["items"]) == 32
+    assert sum(len(i["calls"]) for i in data["items"]) == 224
+    assert sum(c["arm"] != "B_prime" for i in data["items"] for c in i["calls"]) == 160

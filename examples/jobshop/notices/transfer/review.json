@@ -1,0 +1,35 @@
+{
+  "firstSource": {
+    "created": "2026-12-26T03:56:39.326245+00:00",
+    "parentLock": "cc446dac786dfb4b8cc7b8a2095f9a94335546178c8d6e8e76c4f81425af8eba",
+    "sha256": {
+      "contracts.py": "2ec4207d6a704a5e34d48c185e185061bb799dd0028176fde553859a233d7295",
+      "design.json": "efa70a0405fcbe7c1ee22fdd0371dbeaa254e4ce7334d2db8cbcf8e1bcebfab3",
+      "study.py": "dd4ec5e0fbae93380a0e0363045e1df29f21198c13879b513a4298b9cee2e39d",
+      "reproduce.py": "c364ac1f67d1cb2a0943ac6ab93b4dceb1327377a56cdafb46b81cbd2d97cd55"
+    }
+  },
+  "firstData": {
+    "created": "2026-12-26T03:57:22.913746+00:00",
+    "sourceLock": "9dedb06b356c972d6043084b684498b46c32b378417d75cebc1b83dafaf94a64",
+    "sha256": {
+      "fresh.json": "23fb40304fbc6a4d03364be66a95097d88b9e7a1964c56f6950635d13006b39b",
+      "verify_fresh.py": "ab6443f7f391e5431e1bd8c9966e4a6b2c5fc3e8afaa23721bbf54288a5d035e",
+      "dataset.md": "26f0b4d705429aa312137a739ea8eb13067cd2a7fcb91e4ca5e1a18818c38a51"
+    }
+  },
+  "reviewed": "2026-12-26T03:57:46.115082+00:00",
+  "coverage": "Before any transfer inference. Two aggregation fixes only. In the intersection of usable fields, require both rows to count a pair. Do not count old diagnostics as novel.",
+  "oldFile": "study.py",
+  "edits": [
+    [
+      "\"novel\": len(worlds) > 1",
+      "\"novel\": row[\"split\"] == \"fresh\" and len(worlds) > 1"
+    ],
+    [
+      "    groups = {r[\"pair\"] for r in rows}",
+      "    groups = {key for key, count in Counter(r[\"pair\"] for r in rows).items() if count == 2}"
+    ]
+  ],
+  "orderedTrialHash": "6022c7403d4ba161ef69abc9d96b409c71ddb094f6983a6d6cca99c21f7ee39e"
+}

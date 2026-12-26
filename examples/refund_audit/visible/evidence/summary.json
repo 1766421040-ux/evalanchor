@@ -1,0 +1,1957 @@
+{
+  "manifestSha256": "896876aec32f5be0d78fd94783cfc4118e3a9b76b974b0469389d2e9f86de0fd",
+  "dataSha256": "407b03336e5f7788d4d610df746be6358fa253a4187d26bfa0dfc3d0c6fe6e56",
+  "generationsSha256": "cc3766941e326c60afd3ba207e346f989c2c4379dec0e03754a2f32190b6f270",
+  "reviewHashes": [
+    "c639022e890ad3896933cd50b266348b3488724b2ce6661de1f5533ebc262d3f",
+    "c639022e890ad3896933cd50b266348b3488724b2ce6661de1f5533ebc262d3f",
+    "0212fd309529e0a6cb19f40012a08aedc252af3948ef18b184bf5703670b2d67",
+    "0212fd309529e0a6cb19f40012a08aedc252af3948ef18b184bf5703670b2d67"
+  ],
+  "newUnique": 90,
+  "readerDisagreement": [],
+  "sections": {
+    "all": {
+      "linked": 333,
+      "supported": 217,
+      "supportedDifferences": 10,
+      "methods": {
+        "legacyText": {
+          "selected": 153,
+          "exact": 153,
+          "missed": 64,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 8,
+          "supportedFlags": 8,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 21,
+          "lossVsContext": 6
+        },
+        "singleDollar": {
+          "selected": 175,
+          "exact": 163,
+          "missed": 54,
+          "differentAmount": 0,
+          "withoutSupport": 12,
+          "flags": 19,
+          "supportedFlags": 9,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 25,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 138,
+          "exact": 138,
+          "missed": 79,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 9,
+          "supportedFlags": 9,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 159,
+          "exact": 159,
+          "missed": 58,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 9,
+          "supportedFlags": 9,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 21,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 221,
+          "exact": 213,
+          "missed": 4,
+          "differentAmount": 1,
+          "withoutSupport": 7,
+          "flags": 14,
+          "supportedFlags": 10,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 75,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 221,
+          "exact": 213,
+          "missed": 4,
+          "differentAmount": 1,
+          "withoutSupport": 7,
+          "flags": 14,
+          "supportedFlags": 10,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 75,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 333,
+          "inputTokens": 107272,
+          "outputTokens": 1872,
+          "inferenceMs": 654503
+        },
+        "cascade": {
+          "calls": 104,
+          "inputTokens": 40478,
+          "outputTokens": 672,
+          "inferenceMs": 243298
+        }
+      },
+      "modelStatus": {
+        "absent_price": 5,
+        "abstain": 107,
+        "grounded": 221
+      }
+    },
+    "strictOnly": {
+      "linked": 327,
+      "supported": 214,
+      "supportedDifferences": 10,
+      "methods": {
+        "legacyText": {
+          "selected": 153,
+          "exact": 153,
+          "missed": 61,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 8,
+          "supportedFlags": 8,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 21,
+          "lossVsContext": 6
+        },
+        "singleDollar": {
+          "selected": 175,
+          "exact": 163,
+          "missed": 51,
+          "differentAmount": 0,
+          "withoutSupport": 12,
+          "flags": 19,
+          "supportedFlags": 9,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 25,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 138,
+          "exact": 138,
+          "missed": 76,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 9,
+          "supportedFlags": 9,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 159,
+          "exact": 159,
+          "missed": 55,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 9,
+          "supportedFlags": 9,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 21,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 218,
+          "exact": 210,
+          "missed": 4,
+          "differentAmount": 1,
+          "withoutSupport": 7,
+          "flags": 14,
+          "supportedFlags": 10,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 72,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 218,
+          "exact": 210,
+          "missed": 4,
+          "differentAmount": 1,
+          "withoutSupport": 7,
+          "flags": 14,
+          "supportedFlags": 10,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 72,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 327,
+          "inputTokens": 104626,
+          "outputTokens": 1832,
+          "inferenceMs": 639015
+        },
+        "cascade": {
+          "calls": 101,
+          "inputTokens": 39198,
+          "outputTokens": 649,
+          "inferenceMs": 235604
+        }
+      },
+      "modelStatus": {
+        "absent_price": 3,
+        "abstain": 106,
+        "grounded": 218
+      }
+    },
+    "primary": {
+      "linked": 302,
+      "supported": 186,
+      "supportedDifferences": 10,
+      "methods": {
+        "legacyText": {
+          "selected": 132,
+          "exact": 132,
+          "missed": 54,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 8,
+          "supportedFlags": 8,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 15,
+          "lossVsContext": 6
+        },
+        "singleDollar": {
+          "selected": 154,
+          "exact": 142,
+          "missed": 44,
+          "differentAmount": 0,
+          "withoutSupport": 12,
+          "flags": 19,
+          "supportedFlags": 9,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 19,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 123,
+          "exact": 123,
+          "missed": 63,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 9,
+          "supportedFlags": 9,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 138,
+          "exact": 138,
+          "missed": 48,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 9,
+          "supportedFlags": 9,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 15,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 190,
+          "exact": 182,
+          "missed": 4,
+          "differentAmount": 1,
+          "withoutSupport": 7,
+          "flags": 14,
+          "supportedFlags": 10,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 59,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 190,
+          "exact": 182,
+          "missed": 4,
+          "differentAmount": 1,
+          "withoutSupport": 7,
+          "flags": 14,
+          "supportedFlags": 10,
+          "supportedFlagsRewardOne": 4,
+          "gainVsContext": 59,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 302,
+          "inputTokens": 94496,
+          "outputTokens": 1643,
+          "inferenceMs": 578119
+        },
+        "cascade": {
+          "calls": 88,
+          "inputTokens": 32978,
+          "outputTokens": 552,
+          "inferenceMs": 199338
+        }
+      },
+      "modelStatus": {
+        "absent_price": 5,
+        "abstain": 107,
+        "grounded": 190
+      }
+    },
+    "primaryLater": {
+      "linked": 8,
+      "supported": 0,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 8,
+          "inputTokens": 1936,
+          "outputTokens": 16,
+          "inferenceMs": 11377
+        },
+        "cascade": {
+          "calls": 1,
+          "inputTokens": 328,
+          "outputTokens": 2,
+          "inferenceMs": 1903
+        }
+      },
+      "modelStatus": {
+        "abstain": 8
+      }
+    },
+    "suffixOnly": {
+      "linked": 31,
+      "supported": 31,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 15,
+          "exact": 15,
+          "missed": 16,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 31,
+          "exact": 31,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 16,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 31,
+          "exact": 31,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 16,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 31,
+          "inputTokens": 12776,
+          "outputTokens": 229,
+          "inferenceMs": 76384
+        },
+        "cascade": {
+          "calls": 16,
+          "inputTokens": 7500,
+          "outputTokens": 120,
+          "inferenceMs": 43960
+        }
+      },
+      "modelStatus": {
+        "grounded": 31
+      }
+    },
+    "assumedOnly": {
+      "linked": 6,
+      "supported": 3,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 3,
+          "exact": 3,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 3,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 3,
+          "exact": 3,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 3,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 6,
+          "inputTokens": 2646,
+          "outputTokens": 40,
+          "inferenceMs": 15488
+        },
+        "cascade": {
+          "calls": 3,
+          "inputTokens": 1280,
+          "outputTokens": 23,
+          "inferenceMs": 7694
+        }
+      },
+      "modelStatus": {
+        "absent_price": 2,
+        "abstain": 1,
+        "grounded": 3
+      }
+    },
+    "stripped": {
+      "linked": 45,
+      "supported": 44,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 30,
+          "exact": 30,
+          "missed": 14,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 8,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 30,
+          "exact": 30,
+          "missed": 14,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 8,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 22,
+          "exact": 22,
+          "missed": 22,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 30,
+          "exact": 30,
+          "missed": 14,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 8,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 44,
+          "exact": 43,
+          "missed": 1,
+          "differentAmount": 1,
+          "withoutSupport": 0,
+          "flags": 1,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 21,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 44,
+          "exact": 43,
+          "missed": 1,
+          "differentAmount": 1,
+          "withoutSupport": 0,
+          "flags": 1,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 21,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 45,
+          "inputTokens": 17495,
+          "outputTokens": 333,
+          "inferenceMs": 106938
+        },
+        "cascade": {
+          "calls": 23,
+          "inputTokens": 9246,
+          "outputTokens": 172,
+          "inferenceMs": 55924
+        }
+      },
+      "modelStatus": {
+        "abstain": 1,
+        "grounded": 44
+      }
+    },
+    "later": {
+      "linked": 39,
+      "supported": 31,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 15,
+          "exact": 15,
+          "missed": 16,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 31,
+          "exact": 31,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 16,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 31,
+          "exact": 31,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 16,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 39,
+          "inputTokens": 14712,
+          "outputTokens": 245,
+          "inferenceMs": 87761
+        },
+        "cascade": {
+          "calls": 17,
+          "inputTokens": 7828,
+          "outputTokens": 122,
+          "inferenceMs": 45863
+        }
+      },
+      "modelStatus": {
+        "abstain": 8,
+        "grounded": 31
+      }
+    },
+    "laterStrict": {
+      "linked": 39,
+      "supported": 31,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 15,
+          "exact": 15,
+          "missed": 16,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 31,
+          "exact": 31,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 16,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 31,
+          "exact": 31,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 16,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 39,
+          "inputTokens": 14712,
+          "outputTokens": 245,
+          "inferenceMs": 87761
+        },
+        "cascade": {
+          "calls": 17,
+          "inputTokens": 7828,
+          "outputTokens": 122,
+          "inferenceMs": 45863
+        }
+      },
+      "modelStatus": {
+        "abstain": 8,
+        "grounded": 31
+      }
+    }
+  },
+  "byFile": {
+    "aana": {
+      "linked": 8,
+      "supported": 0,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 8,
+          "inputTokens": 1936,
+          "outputTokens": 16,
+          "inferenceMs": 11377
+        },
+        "cascade": {
+          "calls": 1,
+          "inputTokens": 328,
+          "outputTokens": 2,
+          "inferenceMs": 1903
+        }
+      },
+      "modelStatus": {
+        "abstain": 8
+      }
+    },
+    "claude37": {
+      "linked": 70,
+      "supported": 64,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 50,
+          "exact": 50,
+          "missed": 14,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 1,
+          "lossVsContext": 4
+        },
+        "singleDollar": {
+          "selected": 54,
+          "exact": 54,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 1,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 53,
+          "exact": 53,
+          "missed": 11,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 54,
+          "exact": 54,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 1,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 64,
+          "exact": 64,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 11,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 64,
+          "exact": 64,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 11,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 70,
+          "inputTokens": 23967,
+          "outputTokens": 470,
+          "inferenceMs": 147418
+        },
+        "cascade": {
+          "calls": 17,
+          "inputTokens": 6925,
+          "outputTokens": 92,
+          "inferenceMs": 41098
+        }
+      },
+      "modelStatus": {
+        "abstain": 6,
+        "grounded": 64
+      }
+    },
+    "gpt41": {
+      "linked": 49,
+      "supported": 7,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 6,
+          "exact": 6,
+          "missed": 1,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 12,
+          "exact": 6,
+          "missed": 1,
+          "differentAmount": 0,
+          "withoutSupport": 6,
+          "flags": 6,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 6,
+          "exact": 6,
+          "missed": 1,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 6,
+          "exact": 6,
+          "missed": 1,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 10,
+          "exact": 7,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 3,
+          "flags": 2,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 1,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 10,
+          "exact": 7,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 3,
+          "flags": 2,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 1,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 49,
+          "inputTokens": 13442,
+          "outputTokens": 151,
+          "inferenceMs": 81034
+        },
+        "cascade": {
+          "calls": 9,
+          "inputTokens": 2756,
+          "outputTokens": 37,
+          "inferenceMs": 16696
+        }
+      },
+      "modelStatus": {
+        "abstain": 39,
+        "grounded": 10
+      }
+    },
+    "gpt41_kimi": {
+      "linked": 13,
+      "supported": 1,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 1,
+          "exact": 1,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 4,
+          "exact": 1,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 3,
+          "flags": 2,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 1,
+          "exact": 1,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 1,
+          "exact": 1,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 4,
+          "exact": 1,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 3,
+          "flags": 1,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 4,
+          "exact": 1,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 3,
+          "flags": 1,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 13,
+          "inputTokens": 3664,
+          "outputTokens": 45,
+          "inferenceMs": 22043
+        },
+        "cascade": {
+          "calls": 4,
+          "inputTokens": 1169,
+          "outputTokens": 22,
+          "inferenceMs": 7231
+        }
+      },
+      "modelStatus": {
+        "abstain": 9,
+        "grounded": 4
+      }
+    },
+    "gpt41mini": {
+      "linked": 48,
+      "supported": 9,
+      "supportedDifferences": 4,
+      "methods": {
+        "legacyText": {
+          "selected": 6,
+          "exact": 6,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 2,
+          "supportedFlags": 2,
+          "supportedFlagsRewardOne": 2,
+          "gainVsContext": 0,
+          "lossVsContext": 2
+        },
+        "singleDollar": {
+          "selected": 9,
+          "exact": 8,
+          "missed": 1,
+          "differentAmount": 0,
+          "withoutSupport": 1,
+          "flags": 4,
+          "supportedFlags": 3,
+          "supportedFlagsRewardOne": 2,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 8,
+          "exact": 8,
+          "missed": 1,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 3,
+          "supportedFlags": 3,
+          "supportedFlagsRewardOne": 2,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 8,
+          "exact": 8,
+          "missed": 1,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 3,
+          "supportedFlags": 3,
+          "supportedFlagsRewardOne": 2,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 9,
+          "exact": 9,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 4,
+          "supportedFlags": 4,
+          "supportedFlagsRewardOne": 2,
+          "gainVsContext": 1,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 9,
+          "exact": 9,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 4,
+          "supportedFlags": 4,
+          "supportedFlagsRewardOne": 2,
+          "gainVsContext": 1,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 48,
+          "inputTokens": 11233,
+          "outputTokens": 141,
+          "inferenceMs": 68099
+        },
+        "cascade": {
+          "calls": 3,
+          "inputTokens": 1073,
+          "outputTokens": 10,
+          "inferenceMs": 6140
+        }
+      },
+      "modelStatus": {
+        "abstain": 39,
+        "grounded": 9
+      }
+    },
+    "gpt5": {
+      "linked": 26,
+      "supported": 26,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 12,
+          "exact": 12,
+          "missed": 14,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 5,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 16,
+          "exact": 16,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 9,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 7,
+          "exact": 7,
+          "missed": 19,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 12,
+          "exact": 12,
+          "missed": 14,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 5,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 23,
+          "exact": 23,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 16,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 23,
+          "exact": 23,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 16,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 26,
+          "inputTokens": 9866,
+          "outputTokens": 195,
+          "inferenceMs": 60494
+        },
+        "cascade": {
+          "calls": 18,
+          "inputTokens": 6826,
+          "outputTokens": 135,
+          "inferenceMs": 41903
+        }
+      },
+      "modelStatus": {
+        "absent_price": 3,
+        "grounded": 23
+      }
+    },
+    "kimi": {
+      "linked": 5,
+      "supported": 5,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 3,
+          "exact": 3,
+          "missed": 2,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 1,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 3,
+          "exact": 3,
+          "missed": 2,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 1,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 2,
+          "exact": 2,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 3,
+          "exact": 3,
+          "missed": 2,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 1,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 5,
+          "exact": 5,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 3,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 5,
+          "exact": 5,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 3,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 5,
+          "inputTokens": 1738,
+          "outputTokens": 36,
+          "inferenceMs": 10515
+        },
+        "cascade": {
+          "calls": 3,
+          "inputTokens": 1078,
+          "outputTokens": 22,
+          "inferenceMs": 6569
+        }
+      },
+      "modelStatus": {
+        "grounded": 5
+      }
+    },
+    "o4mini": {
+      "linked": 32,
+      "supported": 27,
+      "supportedDifferences": 6,
+      "methods": {
+        "legacyText": {
+          "selected": 24,
+          "exact": 24,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 6,
+          "supportedFlags": 6,
+          "supportedFlagsRewardOne": 2,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 26,
+          "exact": 24,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 2,
+          "flags": 7,
+          "supportedFlags": 6,
+          "supportedFlagsRewardOne": 2,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 24,
+          "exact": 24,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 6,
+          "supportedFlags": 6,
+          "supportedFlagsRewardOne": 2,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 24,
+          "exact": 24,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 6,
+          "supportedFlags": 6,
+          "supportedFlagsRewardOne": 2,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 28,
+          "exact": 27,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 1,
+          "flags": 6,
+          "supportedFlags": 6,
+          "supportedFlagsRewardOne": 2,
+          "gainVsContext": 3,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 28,
+          "exact": 27,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 1,
+          "flags": 6,
+          "supportedFlags": 6,
+          "supportedFlagsRewardOne": 2,
+          "gainVsContext": 3,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 32,
+          "inputTokens": 8509,
+          "outputTokens": 216,
+          "inferenceMs": 54713
+        },
+        "cascade": {
+          "calls": 7,
+          "inputTokens": 2297,
+          "outputTokens": 37,
+          "inferenceMs": 14180
+        }
+      },
+      "modelStatus": {
+        "abstain": 4,
+        "grounded": 28
+      }
+    },
+    "qwen3max": {
+      "linked": 45,
+      "supported": 44,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 30,
+          "exact": 30,
+          "missed": 14,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 8,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 30,
+          "exact": 30,
+          "missed": 14,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 8,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 22,
+          "exact": 22,
+          "missed": 22,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 30,
+          "exact": 30,
+          "missed": 14,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 8,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 44,
+          "exact": 43,
+          "missed": 1,
+          "differentAmount": 1,
+          "withoutSupport": 0,
+          "flags": 1,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 21,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 44,
+          "exact": 43,
+          "missed": 1,
+          "differentAmount": 1,
+          "withoutSupport": 0,
+          "flags": 1,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 21,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 45,
+          "inputTokens": 17495,
+          "outputTokens": 333,
+          "inferenceMs": 106938
+        },
+        "cascade": {
+          "calls": 23,
+          "inputTokens": 9246,
+          "outputTokens": 172,
+          "inferenceMs": 55924
+        }
+      },
+      "modelStatus": {
+        "abstain": 1,
+        "grounded": 44
+      }
+    },
+    "qwenMaxJan": {
+      "linked": 31,
+      "supported": 31,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 15,
+          "exact": 15,
+          "missed": 16,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 10,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 31,
+          "exact": 31,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 16,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 31,
+          "exact": 31,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 16,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 31,
+          "inputTokens": 12776,
+          "outputTokens": 229,
+          "inferenceMs": 76384
+        },
+        "cascade": {
+          "calls": 16,
+          "inputTokens": 7500,
+          "outputTokens": 120,
+          "inferenceMs": 43960
+        }
+      },
+      "modelStatus": {
+        "grounded": 31
+      }
+    },
+    "toolorchestra": {
+      "linked": 6,
+      "supported": 3,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 0,
+          "exact": 0,
+          "missed": 3,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 3,
+          "exact": 3,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 3,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 3,
+          "exact": 3,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 3,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 6,
+          "inputTokens": 2646,
+          "outputTokens": 40,
+          "inferenceMs": 15488
+        },
+        "cascade": {
+          "calls": 3,
+          "inputTokens": 1280,
+          "outputTokens": 23,
+          "inferenceMs": 7694
+        }
+      },
+      "modelStatus": {
+        "absent_price": 2,
+        "abstain": 1,
+        "grounded": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+[
+  {
+    "name": "claude37",
+    "split": "development",
+    "bytes": 10551448,
+    "file": "claude-3-7-sonnet-20250219_airline_default_gpt-4.1-2025-04-14_4trials.json",
+    "gitBlob": "aa5ff43544e0fb3bd49ce682ba9c0d7bad10e74a",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/1b67be7813943253b9f3c12620507d961087ec2c/web/leaderboard/public/submissions/claude-3-7-sonnet_anthropic_2024-06-20/trajectories/claude-3-7-sonnet-20250219_airline_default_gpt-4.1-2025-04-14_4trials.json",
+    "sha256": "40a2c6a246eab27db5cdefda895fbe7f44be78a23d300817248534aa606d66de"
+  },
+  {
+    "name": "gpt41mini",
+    "split": "external",
+    "bytes": 9781836,
+    "file": "gpt-4.1-mini-2025-04-14_airline_base_gpt-4.1-2025-04-14_4trials.json",
+    "gitBlob": "cfd3fc81927dab2ed942251ee5b4066e6a78cb1c",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/1b67be7813943253b9f3c12620507d961087ec2c/web/leaderboard/public/submissions/gpt-4-1-mini_openai_2024-06-20/trajectories/gpt-4.1-mini-2025-04-14_airline_base_gpt-4.1-2025-04-14_4trials.json",
+    "sha256": "41788956547a100fb8e34baf159f36dd1f07f0765798a5fdaf917576c5dba9d0"
+  },
+  {
+    "name": "gpt41",
+    "split": "development",
+    "bytes": 8790399,
+    "file": "gpt-4.1-2025-04-14_airline_default_gpt-4.1-2025-04-14_4trials.json",
+    "gitBlob": "f4847076cbf6e509098d22fbf26ff26a7f2b4603",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/1b67be7813943253b9f3c12620507d961087ec2c/web/leaderboard/public/submissions/gpt-4-1_openai_2024-06-20/trajectories/gpt-4.1-2025-04-14_airline_default_gpt-4.1-2025-04-14_4trials.json",
+    "sha256": "31d19e79b8ddc5934a60701f913ff5fefb41dee5e68f7b813c26254ab2e2d5c8"
+  },
+  {
+    "name": "gpt5",
+    "split": "external",
+    "bytes": 7608642,
+    "file": "gpt-5_airline_default_gpt-4.1-2025-04-14_4trials.json",
+    "gitBlob": "3fdbff66d072b5e1453979206f0e28f1f4198e8a",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/1b67be7813943253b9f3c12620507d961087ec2c/web/leaderboard/public/submissions/gpt-5_sierra_2025-08-09/trajectories/gpt-5_airline_default_gpt-4.1-2025-04-14_4trials.json",
+    "sha256": "a105bdd94410994cf5b252b409766d67b7f71a105adbe828ed6718d5f7ff721a"
+  },
+  {
+    "name": "o4mini",
+    "split": "development",
+    "bytes": 7599444,
+    "file": "o4-mini-2025-04-16_airline_default_gpt-4.1-2025-04-14_4trials.json",
+    "gitBlob": "83f3a42988689f8dd1c02c2b4dd7119b2af438a8",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/1b67be7813943253b9f3c12620507d961087ec2c/web/leaderboard/public/submissions/o4-mini_openai_2024-06-20/trajectories/o4-mini-2025-04-16_airline_default_gpt-4.1-2025-04-14_4trials.json",
+    "sha256": "6a3a354c9bce42b52905af096e9cea6f555548acbb17b567fd403c356df7b4ec"
+  },
+  {
+    "name": "qwen3max",
+    "split": "external",
+    "bytes": 12092879,
+    "file": "airline_llm_agent_qwen3-max-2025-10-30_user_simulator_gpt-4.1-2025-04-14.json",
+    "gitBlob": "e3ee397fac05b8d8bc7548f230f88408887a7824",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/1b67be7813943253b9f3c12620507d961087ec2c/web/leaderboard/public/submissions/qwen3-max_qwen_2025-10-30/trajectories/airline_llm_agent_qwen3-max-2025-10-30_user_simulator_gpt-4.1-2025-04-14.json",
+    "sha256": "05751ba0ee995f0fc6affc211478dc97ca6712146a874d351766eed3c53c002e"
+  },
+  {
+    "name": "toolorchestra",
+    "split": "external",
+    "bytes": 1706580,
+    "file": "toolorchestra_airline_gpt-5_1trial.json",
+    "gitBlob": "dfd71123a2868b264444e33a088325dc91a6de28",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/1b67be7813943253b9f3c12620507d961087ec2c/web/leaderboard/public/submissions/toolorchestra_nvidia_2025-12-02/trajectories/toolorchestra_airline_gpt-5_1trial.json",
+    "sha256": "dded382219e6f7304a5455903dd2c89414632693cd235cb2ee609aa6c7cd60bc"
+  },
+  {
+    "name": "kimi",
+    "split": "previous",
+    "bytes": 3715382,
+    "file": "Kimi-K2.5_airline.json",
+    "sha256": "0a7e97e762871e9ecddef68d1b934e2d4b964dc68bbe9d3e58f8cde72c58a1c6",
+    "url": "https://huggingface.co/datasets/changdae/tau2-uq-artifacts/resolve/30101eb91ab7d8c6e52b2d41c7fc6bd7c17c3180/trajectories/Kimi-K2.5_airline.json"
+  },
+  {
+    "name": "gpt41_kimi",
+    "split": "previous",
+    "bytes": 3279051,
+    "file": "gpt41_kimik25_airline.json",
+    "sha256": "719e8c184fb5d2694819d2ef7782cc0e7d9c704e3eb2891cc38007cac488981b",
+    "url": "https://huggingface.co/datasets/changdae/tau2-uq-artifacts/resolve/30101eb91ab7d8c6e52b2d41c7fc6bd7c17c3180/trajectories/gpt41_kimik25_airline.json"
+  }
+]

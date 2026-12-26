@@ -22,6 +22,34 @@ from release_policy import ROOT_FILES, DIRECTORIES, excluded, release_version
 
 ARCHIVE_PREFIX = f"evalanchor-{release_version()}"
 REQUIRED_EVIDENCE = frozenset({
+    *{f"examples/jobshop/notices/{name}" for name in (
+        "README.md", "analysis.py", "check_notices.py", "demo.html", "design.md", "engine.py",
+        "evidence/generations.json", "evidence/manifest.json", "evidence/summary.json", "experiment.py",
+        "export.py", "lock.json", "mlx_worker.py", "notices.json", "order_checks.py", "plan.json",
+        "preview.png", "run.py", "solver.md", "template.html", "test_engine.py", "test_experiment.py",
+        "test_probe.py", "test_replay.py", "test_rules.py", "test_transfer.py", "test_transfer_archive.py",
+        "transfer/README.md", "transfer/blind_map.json", "transfer/check_blind.json",
+        "transfer/contracts.py", "transfer/dataset-lock.json", "transfer/dataset.md", "transfer/demo.html",
+        "transfer/design.json", "transfer/diagnostics.json", "transfer/evidence/generations.json",
+        "transfer/evidence/manifest.json", "transfer/evidence/summary.json", "transfer/export_transfer.py",
+        "transfer/fresh.json", "transfer/lock.json", "transfer/preview.png", "transfer/probe-lock.json",
+        "transfer/probe.json", "transfer/probe.md", "transfer/probe.py", "transfer/probe/generations.json",
+        "transfer/probe/manifest.json", "transfer/probe/summary.json", "transfer/reproduce.py",
+        "transfer/review.json", "transfer/review_checks.py", "transfer/rule_check.py",
+        "transfer/rules-summary.json", "transfer/rules.md", "transfer/rules.py", "transfer/study.py",
+        "transfer/template.html", "transfer/verify_fresh.py")},
+    *{f"examples/refund_audit/{name}" for name in (
+        "README.md", "alignment.py", "audit.py", "check_development.py", "claim.md", "claim.py",
+        "collect.py", "demo.html", "evidence/audit.json", "evidence/reader-a.json", "evidence/reader-b.json",
+        "evidence/summary.json", "export.py", "later.json", "lock.json", "metrics.py", "plan.json",
+        "preview.png", "rubric.md", "scan.md", "scan.py", "sources.json", "template.html",
+        "test_alignment.py", "test_archive.py", "test_claim.py", "test_panel.py", "test_scan.py",
+        "test_visible.py", "visible/README.md", "visible/amendment.json", "visible/design.json",
+        "visible/evidence/data.json", "visible/evidence/generations.json", "visible/evidence/manifest.json",
+        "visible/evidence/reader-a.json", "visible/evidence/reader-b.json", "visible/evidence/routed.json",
+        "visible/evidence/summary.json", "visible/fetch_later.py", "visible/interface.py",
+        "visible/lock.json", "visible/panel.py", "visible/reroute.py", "visible/review.py",
+        "visible/run_visible.py", "visible/score_visible.py", "visible/section.html")},
     *{f"examples/jobshop/{name}" for name in (
         "README.md", "run.py", "cases.py", "checked.py", "jobshop.py", "oracle.py", "selftest.py",
         "benchmark.py", "harness.py", "ablation.py", "example.json", "protocol.json", "protocol2.json",

@@ -24,6 +24,12 @@ python3 scripts/verify_v4.py --html runs/repeat.html
 
 ![重复评测工作台，展示航空任务的单次成功率与四次全过率变化](docs/figures/reliability.png)
 
+### 换一批日志，还能找到高分错额吗？
+
+[退款证据与覆盖范围](examples/refund_audit/README.md)把工具事件配对、文字读数和上游评分分开。另检查 650 次模拟，GPT-4.1 mini 也出现了两条 414 美元与 61、207 美元不一致的满分记录。它们与前两条来自同一道题。换成退款语境规则，在同一组回复里多读对 2 条，也失去 5 条。
+
+[最终答复实验](examples/refund_audit/visible/README.md)用本地模型对照规则，检验混入推理段、缺少工具状态时结果如何改变。可直接[离线扫描自己的 τ² 航空日志](examples/refund_audit/scan.md)，原文件不改动，输出只保留位置、金额与诊断计数等字段。
+
 ## 可选实验 · 已经算好的排程，提交前日历又变了
 
 同一份草案交给五种执行策略。只在不可行时重算，432 份已接受的排程里有 100 份仍可缩短工期。加入最优性证明后，432 份均达到最短工期。两种策略都另有 48 个事件因持续冲突耗尽重试，仍计入评测的 480 个事件。
@@ -31,6 +37,12 @@ python3 scripts/verify_v4.py --html runs/repeat.html
 与每次变更都重算相比，证明复用让求解调用从 576 降至 362。用轻量求解器时总耗时反而增加 6.09%，换用预建模板的 CP-SAT 后总耗时减少 24.59%。这些是结构化模拟事件上的本机计时，只检验执行框架。打开 [交互甘特图](examples/jobshop/demo/index.html) 或运行 `python3 examples/jobshop/run.py` 可复核。
 
 [手算反例、协议和后续验证](examples/jobshop/README.md) · [独立 CP-SAT 对照](examples/jobshop/optional_cp/README.md)
+
+### 如果停机通知本身有歧义呢？
+
+[32 条新通知](examples/jobshop/notices/transfer/README.md)让本地 Qwen3-14B 先写时间条件，再列出仍然可能的日历。固定首序菜单，读回答里的字母只通过 33/96 项行动检查。让程序执行同一回答的条件，通过 83/96 项，仍有 1 次错提交。[删除格式示例再测](examples/jobshop/notices/transfer/probe.md)，两种读法分别通过 35 和 79 项，错提交却从 1 增至 3 次。
+
+答案按参考日历中的具体工序表核验。每条通知考三个目标，数据来自同一间小车间，和 480 个结构化事件分别计分。运行 `python3 examples/jobshop/notices/transfer/reproduce.py verify` 可离线复算。
 
 ## v0.3 · 明确回答一次升级是否值得
 

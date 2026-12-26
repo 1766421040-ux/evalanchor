@@ -1,0 +1,30 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "conversion": "MLX affine 4 bit, group size 64",
+  "generation": {
+    "enable_thinking": false,
+    "seed": 0,
+    "temperature": 0,
+    "max_tokens": 32
+  },
+  "test": {
+    "messages": 48,
+    "meanings": 24,
+    "orderings": 2,
+    "views": [
+      "intervals",
+      "derived"
+    ]
+  },
+  "development": 4,
+  "menus": "Assign a fixed shuffled A-H permutation per pair without reading labels. Reverse its order to change the binding of every letter. Keep both, never select the better of the two.",
+  "input": "Only the released calendar menu, public timing semantics and the message. The agent does not see the objective, labels, question ID, schedule, required action, any other answer or the paired alternative.",
+  "intervention": "Report endpoints only versus endpoints with deterministic duration, changes relative to the old outage and occupied ticks. Same model, no thinking, independent greedy inferences.",
+  "output": "One or more distinct uppercase menu letters, no other characters except outer whitespace. Order immaterial. Length stops and malformed answers fail all goals. Do not retry, repair or replace them.",
+  "primary": "For each view, count messages for which the exact set of possible calendars is correct under both letter orderings. Also report both paraphrases jointly correct under both orderings.",
+  "decision": "For each message, ordering and goal check the action and actual submitted plan against the reference worlds. Same prediction reused for all goals. Report clarification, escalation and commitment separately, with unnecessary questions and incorrect commitments.",
+  "baselines": "Oracle calendar set, automatic clarification on any multi-window prediction, choose first listed predicted window, unconditional clarification. Controller sees the predicted set only. No baseline receives model credit.",
+  "scope": "A synthetic language-to-calendar component coupled to exact solvers. Results are conditional on this finite menu and fixed plant, not an estimate of human label uncertainty or economic benefit.",
+  "orderSensitivity": "Extra two-call diagnostics on each message: compare the first order, the reversed order, taking the union of both sets, and asking whenever the two disagree. Reject if either input is malformed for a two-call rule. Never use labels for this choice."
+}

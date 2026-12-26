@@ -8,6 +8,16 @@
 
 [任务定义](protocol.json) · [逐条输入](data/cases.json) · [每次提案与提交](data/results.json) · [分组统计](data/summary.json) · [更换求解器的对照](optional_cp/README.md)
 
+## 追问还是排产
+
+另一个实验从自然语言开始。新通知只说缩短一格、一个边界不变。原来停机 [4,7)，现在可能是 [4,6) 或 [5,7)。如果要求各自最优，应当追问。如果最迟允许在时刻 13 完工，两种解释已经有共同达标的方案。切换到 [4,6) 与 [6,8) 时，两个日历分别都能在 12 完工，同一份排程却最早要到 14。
+
+[第一轮 48 条通知](notices/README.md)用本地 Qwen3-14B 从八个候选中多选，两种菜单次序下都选对的只有一条。[第二轮 32 条新通知](notices/transfer/README.md)让模型先写条件再选字母。在第一种菜单顺序下，读取字母是 0/32，执行同一回答里的条件是 26/32。模型常复述提示中的字母示例，因此也要看[去掉示例和逐个判断的附加对照](notices/transfer/probe.md)。两批实验都在同一固定车间运行，没有与下文 480 个结构化事件合并计分。
+
+[下载手动推演与原始回放](notices/demo.html?raw=1) · [下载新题的四路对照](notices/transfer/demo.html?raw=1) · [检查提交的实际工序表](notices/solver.md)
+
+![两个单独的最优值不能证明一张共同排程存在](notices/preview.png)
+
 ## 交互演示
 
 在本地打开 [demo/index.html](demo/index.html)。先比较“推迟停机”和“提前复机”，再把交付目标改为“工期 ≤ 13”。两种情况都能继续沿用旧排程，只有在以最短工期为目标时，第二种情况值得重算。可切换到自定义窗口，点击色块逐项检查工序。浏览器使用独立的 JavaScript 枚举逻辑。另有 Node.js 18+ 的环境可执行 `python3 demo/verify.py`，用第二种枚举方法验证 33 个窗口和 66 种目标组合。
@@ -111,4 +121,4 @@ print(evaluate_checked(group, "early_end", "certificate"))
 
 [Google OR-Tools 的 Job Shop 示例](https://developers.google.com/optimization/scheduling/job_shop) 提供手算组的工序数据和初始最优排程，网页内容采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本例把初始计划改写为按作业排列的开始时刻数组，另行构造停机与日历修订。未复制 Google 示例代码。
 
-[ORAgentBench](https://arxiv.org/html/2606.19787v1) 已涵盖重规划与冻结前序决定。[ShiftGuard](https://arxiv.org/abs/2609.29522) 已研究工具提案形成后，提交前状态变化的危害。这里额外观察一种可由独立求解验证的损失，即方案仍合法但错过更优工期。[DynaSchedBench](https://proceedings.mlr.press/v306/cao26z.html) 也已覆盖动态车间调度。这里将变更时刻限制在草案完成后，并用两个不同开销的求解器检验同一项复用判断。问题规模刻意限制在能完整枚举的范围。现有实验无法说明语言模型能否正确解析改期通知，也未评估真实生产中更换排程、加班和延迟交货的成本。
+[ORAgentBench](https://arxiv.org/html/2606.19787v1) 已涵盖重规划与冻结前序决定。[ShiftGuard](https://arxiv.org/abs/2609.29522) 已研究工具提案形成后，提交前状态变化的危害。这里额外观察一种可由独立求解验证的损失，即方案仍合法但错过更优工期。[DynaSchedBench](https://proceedings.mlr.press/v306/cao26z.html) 也已覆盖动态车间调度。这里将变更时刻限制在草案完成后，并用两个不同开销的求解器检验同一项复用判断。问题规模刻意限制在能完整枚举的范围。上述结构化测试只检验执行框架。自然语言部分另用合成通知测试有限菜单内的判断。两部分均未评估真实生产中更换排程、加班和延迟交货的成本。

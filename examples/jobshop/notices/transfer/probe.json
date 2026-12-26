@@ -1,0 +1,9 @@
+{
+  "stage": "Extra controls after inspecting transfer results, not an independent test.",
+  "motivation": "B's last line exactly repeated the KEEP BDH example in 32 of 64 calls. Distinguish copying the example from errors in manipulating a list of option letters.",
+  "omit": "Remove only the worked example sentence from B's prompt. Both menus; same grammar; score the KEEP and constraint lines separately.",
+  "swap": "Replace the three example letters with the disjoint set ACG, preserving their order. Both menus; same grammar. Count exact BDH and ACG last lines, plus paired transitions following the example.",
+  "one": "For each of the 32 fresh messages, ask the same model to include or exclude each of the eight possible calendars in its own independent binary call. Windows in first-menu order with no labels. Any malformed response or empty selected set invalidates the prediction. Apply the same decision checker. Also report always-keep and always-reject per-candidate accuracy and receipt totals.",
+  "cost": "No retries. 64 omit plus 64 swap plus 256 individual prompts, a total of 384 new calls. Same MLX environment and weights. Never use the better order, choose between methods using labels or extend the main held-out result.",
+  "scope": "Protocol locked after the 32 labels and original B results were seen, before this follow-up. Search for failure mechanisms in these same cases. No new generalization or causal claim, no service cost estimate."
+}

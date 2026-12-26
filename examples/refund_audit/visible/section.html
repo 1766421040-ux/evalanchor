@@ -1,0 +1,430 @@
+<style>
+#ea-visible{
+ --ev-line:#d8e5e1;--ev-soft:#526970;--ev-ink:#152f37;--ev-green:#006b5c;--ev-fill:#f5f9f8;
+ --ev-mint:#e9f6f0;--ev-warn:#8a470e;--ev-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ border:1px solid #c5ded5;border-radius:13px;background:white;margin:15px 0 19px;color:var(--ev-ink);
+ font-size:14px;line-height:1.55;scroll-margin-top:12px;min-width:0
+}
+#ea-visible *{box-sizing:border-box;min-width:0}
+#ea-visible [hidden]{display:none!important}
+#ea-visible :is(h2,h3,p){margin:0}
+#ea-visible summary{display:flex;align-items:center;gap:8px 12px;padding:12px 16px;list-style:none;cursor:pointer;background:#ebf6f1;border-radius:12px;font-size:15px;font-weight:670;line-height:1.5}
+#ea-visible summary::-webkit-details-marker{display:none}
+#ea-visible summary::before{content:"";width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);color:var(--ev-green)}
+#ea-visible[open] summary::before{transform:rotate(45deg) translateY(-2px)}
+#ea-visible[open] summary{border-bottom:1px solid var(--ev-line);border-radius:12px 12px 0 0}
+#ea-visible summary b{font-size:12px;font-weight:630;color:var(--ev-green);background:#fff;border-radius:6px;padding:3px 8px;white-space:nowrap}
+#ea-visible #ev-highlight{margin-left:auto;font-size:12.5px;font-weight:570;color:var(--ev-green)}
+#ea-visible .ev-content{padding:14px 17px 15px}
+#ea-visible :is(button,select){font:inherit;font-size:13px;cursor:pointer;color:var(--ev-ink)}
+#ea-visible button{font-weight:610;border:0;background:transparent;padding:0;color:var(--ev-green)}
+#ea-visible button:enabled:hover{text-decoration:underline;text-underline-offset:3px}
+#ea-visible :is(button,select):disabled{opacity:.56;cursor:default}
+#ea-visible :is(button,select,summary):focus-visible{outline:3px solid #c98318;outline-offset:2px}
+#ea-visible select{height:35px;max-width:100%;padding-inline:8px;background:white;border:1px solid #c8d9d5;border-radius:7px;text-overflow:ellipsis}
+#ea-visible .ev-row,#ea-visible .ev-group{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}
+#ea-visible .ev-row{justify-content:space-between}
+#ea-visible .ev-group{gap:7px}
+#ea-visible .ev-note,#ea-visible label{font-size:12.5px;color:var(--ev-soft)}
+#ea-visible label{font-weight:560}
+#ea-visible .ev-note{overflow-wrap:anywhere}
+#ea-visible .ev-note b{font-weight:650;color:var(--ev-ink)}
+#ea-visible h3{font-size:15px;font-weight:660;line-height:1.5}
+#ea-visible #ev-scope{width:296px}
+#ea-visible #ev-caption{margin-top:7px}
+#ea-visible .ev-compare{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(0,1fr));border:1px solid var(--ev-line);border-radius:10px;margin:12px 0 8px;overflow:hidden}
+#ea-visible .ev-compare>div{padding:11px 14px}
+#ea-visible .ev-compare>div+div{border-left:1px solid var(--ev-line)}
+#ea-visible .ev-compare>div:first-child{background:var(--ev-fill)}
+#ea-visible .ev-compare>div:nth-child(2){background:#eff8f4}
+#ea-visible .ev-compare h3{font-size:13px;color:var(--ev-soft)}
+#ea-visible .ev-num{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin:4px 0;font-size:13px}
+#ea-visible .ev-num strong{font-size:25px;line-height:1.25;letter-spacing:-.035em}
+#ea-visible .ev-num small{font-size:12.5px;color:var(--ev-soft)}
+#ea-visible .ev-compare div:nth-child(2) strong{color:var(--ev-green)}
+#ea-visible #ev-moves{margin-bottom:7px}
+#ea-visible summary>span,#ea-visible .ev-compare .ev-note,#ea-visible #ev-count{text-wrap:balance}
+#ea-visible #ev-spotlight{display:block;text-align:left;margin:6px 0 10px;padding:7px 10px;width:100%;background:#f1f7f5;border-radius:7px;font-size:12.5px;overflow-wrap:anywhere}
+#ea-visible summary span span{display:inline-block;white-space:nowrap}
+#ea-visible #ev-spotlight span,#ea-visible #ev-count span,#ea-visible .ev-compare p span{white-space:nowrap}
+#ea-visible #ev-count{display:flex;flex-wrap:wrap;gap:2px 12px}
+#ea-visible .ev-compare p{display:flex;flex-wrap:wrap;gap:0 10px}
+#ea-visible #ev-example{font-size:12.5px}
+#ea-visible .ev-cost{border-top:1px solid var(--ev-line);padding-top:8px}
+#ea-visible .ev-section{margin:15px 0 7px}
+#ea-visible .ev-matrix{border:1px solid var(--ev-line);border-radius:9px;overflow:hidden}
+#ea-visible table{border-collapse:collapse;width:100%;text-align:right}
+#ea-visible :is(th,td){padding:8px 10px;border-bottom:1px solid #e2ebe8;font-size:13px;line-height:1.5}
+#ea-visible th{font-size:12px;font-weight:550;color:var(--ev-soft);background:var(--ev-fill)}
+#ea-visible :is(th,td):first-child{text-align:left;padding-left:14px}
+#ea-visible :is(th,td):last-child{padding-right:14px}
+#ea-visible tbody tr:last-child td{border-bottom:0}
+#ea-visible .ev-on{background:var(--ev-mint)}
+#ea-visible .ev-on td:first-child{box-shadow:inset 3px 0 var(--ev-green)}
+#ea-visible td button{text-decoration:underline;text-decoration-color:#9ac5ba;text-underline-offset:3px}
+#ea-visible td button[aria-pressed=true]{text-decoration:none}
+#ea-visible #ev-defs{margin:7px 0}
+#ea-visible .ev-inspect{border:1px solid var(--ev-line);border-radius:10px;overflow:hidden}
+#ea-visible .ev-bar{background:#f8fbfa;border-bottom:1px solid var(--ev-line);padding:10px 13px}
+#ea-visible #ev-method{width:122px}
+#ea-visible #ev-filter{width:183px}
+#ea-visible .ev-nav{display:flex;align-items:center;gap:6px;flex:1}
+#ea-visible #ev-case{flex:1;width:0}
+#ea-visible .ev-nav button{display:grid;place-items:center;width:33px;height:35px;flex:none;border:1px solid #c8d9d5;background:white;border-radius:7px;font-size:18px;color:var(--ev-ink)}
+#ea-visible .ev-nav button:hover:enabled{background:var(--ev-mint);text-decoration:none}
+#ea-visible #ev-ordinal{white-space:nowrap;font-size:12.5px;min-width:46px;text-align:center}
+#ea-visible #ev-proof{padding:12px 14px}
+#ea-visible #ev-empty{text-align:center;padding:18px 14px;color:var(--ev-soft)}
+#ea-visible #ev-case-heading{font-size:14px;overflow-wrap:anywhere}
+#ea-visible #ev-traits{font-size:12px;color:var(--ev-green);font-weight:590}
+#ea-visible .ev-amounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0;gap:8px}
+#ea-visible .ev-amounts>div{padding:10px 12px;background:var(--ev-fill);border-radius:8px}
+#ea-visible .ev-amounts>div:nth-child(2){background:var(--ev-mint)}
+#ea-visible .ev-amounts span{font-size:12px;color:var(--ev-soft)}
+#ea-visible .ev-amounts strong{display:block;font:680 clamp(16px,1.5vw,20px)/1.45 var(--ev-font);letter-spacing:-.035em;margin-top:4px;overflow-wrap:anywhere}
+#ea-visible .ev-amounts strong.ev-none{line-height:1.6;font-family:inherit;font-size:15px;font-weight:600;letter-spacing:0;color:var(--ev-soft)}
+#ea-visible #ev-verdict{font-size:13px}
+#ea-visible #ev-route{margin-top:5px}
+#ea-visible #ev-case-foot{display:flex;flex-wrap:wrap;gap:5px 14px;padding:9px 14px;background:var(--ev-fill);border-top:1px solid var(--ev-line)}
+#ea-visible #ev-case-foot button{font-size:12px;color:var(--ev-soft);overflow-wrap:anywhere}
+#ea-visible #ev-case-foot button[aria-pressed=true]{color:var(--ev-green)}
+#ea-visible .ev-limit{margin:10px 0 0}
+#ea-visible #ev-error{padding:12px;color:var(--ev-warn)}
+@media(max-width:1000px){
+ #ea-visible summary{flex-wrap:wrap;gap:5px 10px}
+ #ea-visible #ev-highlight{flex-basis:100%;padding-left:19px}
+ #ea-visible .ev-content{padding:12px}
+ #ea-visible :is(th,td){padding:7px 5px}
+ #ea-visible #ev-table :is(th,td):first-child{padding-left:10px}
+ #ea-visible .ev-nav{flex-basis:100%}
+ #ea-visible .ev-bar>.ev-group{flex:1}
+ #ea-visible #ev-method,#ea-visible #ev-filter{flex:1;width:auto}
+ #ea-visible .ev-compare>div{padding:10px}
+}
+@media(max-width:810px){
+ #ea-visible .ev-compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ea-visible .ev-compare>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--ev-line)}
+ #ea-visible .ev-compare>div:nth-child(2){border-left:none}
+ #ea-visible .ev-amounts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ea-visible table,#ea-visible tbody{display:block}
+ #ea-visible thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+ #ea-visible tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 10px;padding:10px;border-bottom:1px solid var(--ev-line)}
+ #ea-visible tbody tr:last-child{border:0}
+ #ea-visible tr.ev-on{box-shadow:inset 3px 0 var(--ev-green)}
+ #ea-visible #ev-table tbody td:first-child{padding:0;grid-column:1/-1;box-shadow:none}
+ #ea-visible #ev-table tbody td{border:0;text-align:left;padding:0}
+ #ea-visible tbody td:not(:first-child)::before{display:block;content:attr(data-ev-label);font-size:11.5px;color:var(--ev-soft)}
+}
+@media(max-width:560px){
+ #ea-visible summary{display:grid;grid-template-columns:10px minmax(0,1fr);gap:4px 9px;padding:10px 11px;font-size:14px}
+ #ea-visible summary b{display:none}
+ #ea-visible #ev-highlight{grid-column:2;padding-left:0;font-size:12px;margin-left:0}
+ #ea-visible .ev-content{padding:10px}
+ #ea-visible .ev-row,#ea-visible .ev-group{gap:6px}
+ #ea-visible .ev-group{width:100%}
+ #ea-visible .ev-note,#ea-visible label{font-size:12px}
+ #ea-visible #ev-scope{flex:1;width:0}
+ #ea-visible .ev-num strong{font-size:21px}
+ #ea-visible .ev-num small{font-size:12px}
+ #ea-visible .ev-compare>div{padding:8px}
+ #ea-visible .ev-compare h3{font-size:12.5px}
+ #ea-visible tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ea-visible #ev-proof,#ea-visible .ev-bar,#ea-visible #ev-case-foot{padding:9px}
+ #ea-visible .ev-bar>.ev-group{flex-basis:100%}
+ #ea-visible .ev-amounts{gap:5px}
+ #ea-visible .ev-amounts>div{padding:7px}
+ #ea-visible .ev-amounts span{font-size:11.5px}
+ #ea-visible .ev-amounts strong{font-size:15px}
+ #ea-visible .ev-amounts strong.ev-none{font-size:13px}
+ #ea-visible .ev-nav{display:grid;grid-template-columns:1fr 1fr 1fr;justify-items:center}
+ #ea-visible #ev-case{grid-column:1/-1;width:100%}
+ #ea-visible .ev-nav button{width:100%;height:31px}
+ #ea-visible #ev-case-foot{gap:5px 10px}
+}
+</style>
+<details id="ea-visible">
+ <summary><b>补充实验</b><span><span>只读最终答复，</span><span>规则优先与全量模型差多少？</span></span><span id="ev-highlight"></span></summary>
+ <div id="ev-error" role="alert" hidden>补充实验的数据不完整，请核对嵌入的复核文件。</div>
+ <div class="ev-content" id="ev-main" hidden>
+  <div class="ev-row">
+   <div class="ev-group"><label for="ev-scope">样本范围</label><select id="ev-scope"></select></div>
+   <span class="ev-note" id="ev-count"></span>
+  </div>
+  <p class="ev-note" id="ev-caption"></p>
+  <div class="ev-compare" aria-live="polite">
+   <div>
+    <h3>同一批记录，两次复核给出同一总额</h3>
+    <div class="ev-num"><small>原消息</small><strong id="ev-before"></strong><span aria-hidden="true">→</span><small>最终答复</small><strong id="ev-after"></strong></div>
+    <p class="ev-note" id="ev-overlap"></p>
+   </div>
+   <div>
+    <h3>规则优先 · 合格金额</h3>
+    <div class="ev-num"><strong id="ev-cascade"></strong><small id="ev-cascade-den"></small></div>
+    <p class="ev-note" id="ev-cascade-info"></p>
+   </div>
+   <div>
+    <h3>全量模型 · 合格金额</h3>
+    <div class="ev-num"><strong id="ev-model"></strong><small id="ev-model-den"></small></div>
+    <p class="ev-note" id="ev-model-info"></p>
+   </div>
+  </div>
+  <p class="ev-note" id="ev-moves"></p>
+  <button type="button" id="ev-spotlight" hidden></button>
+  <p class="ev-note ev-cost" id="ev-budget"></p>
+  <div class="ev-row ev-section"><h3>同一批最终答复，六种金额读法</h3><span class="ev-note">选读法查看下面的个例</span></div>
+  <div class="ev-matrix">
+   <table id="ev-table" aria-label="最终答复的金额提取与回执差异">
+    <thead><tr><th>读法</th><th>已提取</th><th>合格</th><th>未命中</th><th>其中读错</th><th>无共同支持</th><th>回执差异</th><th>合格差异</th><th>其中原评分通过</th></tr></thead>
+    <tbody id="ev-body"></tbody>
+   </table>
+  </div>
+  <p class="ev-note" id="ev-defs">同系列 AI 两次独立复核给出同一明确总额，才有文字参考。读数与参考一致算合格，未命中包括漏提和读错。无共同支持指提取了金额但没有参考。合格差异只计合格金额与回执不同的回复。</p>
+  <div class="ev-row ev-section"><h3>对照原消息和最终答复</h3><button id="ev-example" type="button"></button></div>
+  <div class="ev-inspect">
+   <div class="ev-bar ev-row">
+    <div class="ev-group"><label for="ev-method">读法</label><select id="ev-method"></select></div>
+    <div class="ev-group"><label for="ev-filter">筛选</label><select id="ev-filter"></select></div>
+    <div class="ev-nav">
+     <select id="ev-case" aria-label="选择最终答复"></select>
+     <button type="button" id="ev-prev" aria-label="上一条最终答复">←</button><span id="ev-ordinal"></span>
+     <button type="button" id="ev-next" aria-label="下一条最终答复">→</button>
+    </div>
+   </div>
+   <p id="ev-empty" hidden>该范围内没有符合条件的回复。<button type="button" id="ev-reset">查看全部</button></p>
+   <div id="ev-record" aria-live="polite">
+    <div id="ev-proof">
+     <div class="ev-row"><h3 id="ev-case-heading"></h3><span id="ev-traits"></span></div>
+     <div class="ev-amounts">
+      <div><span>原消息 · 复核参考</span><strong id="ev-raw"></strong></div>
+      <div><span>最终答复 · 复核参考</span><strong id="ev-final"></strong></div>
+      <div><span>工具回执</span><strong id="ev-ledger"></strong></div>
+      <div><span id="ev-claim-label"></span><strong id="ev-claim"></strong></div>
+     </div>
+     <p id="ev-verdict"></p>
+     <p class="ev-note" id="ev-route"></p>
+    </div>
+    <div id="ev-case-foot"></div>
+   </div>
+  </div>
+  <p class="ev-note ev-limit" id="ev-method-note"></p>
+  <p class="ev-note ev-limit">这是查看首次实验后追加的分析。相同文字复用原复核，新增文字重新独立复核。各范围有重叠，不能相加。差异不决定应退金额，也不改变原评分。</p>
+ </div>
+</details>
+<script id="ev-data" type="application/json">__VISIBLE_STUDY__</script>
+<script id="ev-controller">
+(()=>{
+"use strict";
+const root=document.getElementById("ea-visible");
+const at=id=>root.querySelector("#ev-"+id);
+const put=(id,txt)=>{at(id).textContent=txt;};
+const el=(tag,txt)=>{const node=document.createElement(tag);if(txt!=null)node.textContent=txt;return node;};
+const num=x=>Number(x??0).toLocaleString("en-US");
+const usd=v=>v==null?"未提取":"$"+(v/100n).toLocaleString("en-US")+"."+String(v%100n).padStart(2,"0");
+const count=(rows,fn)=>rows.filter(fn).length;
+const mNames={context:"退款语境",cascade:"规则优先",model:"全量模型",union:"合并句式",legacyText:"原句式",singleDollar:"单个 $"};
+const fileNames={claude37:"Claude 3.7 Sonnet",gpt41:"GPT-4.1",o4mini:"o4-mini",gpt41mini:"GPT-4.1 mini",gpt5:"GPT-5",qwen3max:"Qwen3-Max",toolorchestra:"ToolOrchestra",kimi:"Kimi-K2.5",gpt41_kimi:"GPT-4.1 / Kimi-K2.5",qwenMaxJan:"Qwen3-Max · 追加文件",aana:"AANA · 追加文件"};
+const fileName=k=>Object.hasOwn(fileNames,k)?fileNames[k]:k;
+const formats={plain:"普通答复",stripped:"已去成对推理段",suffix_only:"仅按结束标记截取"};
+const modelState={abstain:"模型放弃提取",grounded:"输出金额在答复中出现",malformed:"输出格式不合要求",absent_price:"该数字不符合美元价格匹配规则"};
+const later=r=>r.source==="qwenMaxJan"||r.source==="aana";
+const primary=r=>r.format!=="suffix_only";
+const modes={
+ primary:["主分析",primary,"保留普通答复，或去掉开头完整配对的推理段。包含补齐缺失错误标记后才能绑定的记录。"],
+ all:["全部 · 含补充假设",()=>true,"在主分析基础上，纳入只有结束标记的追加文件。这部分依赖额外假设。"],
+ strictBoth:["两项都严格 · 扫描默认",r=>primary(r)&&r.strict,"只接受显式的工具结果状态和普通或完整配对的答复。与离线扫描工具的默认设置一致。"],
+ strictOnly:["工具错误标记完整",r=>r.strict,"无需补齐工具的错误标记。这里仍包含只有结束标记的答复，工具格式和答复格式是两项独立条件。"],
+ assumedOnly:["仅补齐标记后可绑定",r=>!r.strict,"仅将缺失的工具 error 字段按历史默认值 false 处理。这里的绑定依赖这个假设。"],
+ stripped:["已去掉成对推理段",r=>r.format==="stripped","只保留去掉一段完整推理后仍有最终答复的记录，适合与原消息按同一回执位置对照。"],
+ suffixOnly:["仅有结束标记",r=>r.format==="suffix_only","追加的 Qwen 文件只有推理结束标记。临时假定开始标记在消息前，取结束标记后的文字。这是单独的敏感性检查。"],
+ primaryLater:["追加文件 · 主分析",r=>primary(r)&&later(r),"只看追加文件中符合主分析格式的回复。仅有结束标记的消息不计入。"],
+ later:["追加文件 · 全部",later,"追加的两份文件单独检查。其中仅有结束标记的回复依赖补充假设。"],
+ laterStrict:["追加文件 · 工具标记完整",r=>later(r)&&r.strict,"只看追加文件中无需补齐工具错误标记的回复。保留仅有推理结束标记的答复。"]
+};
+let pool,example,summary,part,view,available,filters,index=0;
+const state={scope:"primary",method:"cascade",filter:"all"};
+const val=r=>r.answers[state.method];
+const hit=(r,k=state.method)=>r.consensus!=null&&r.answers[k]===r.consensus;
+const mismatch=r=>val(r)!=null&&val(r)!==r.tool_cents;
+const changed=r=>r.hadRaw&&r.consensus!==r.rawConsensus;
+const label=r=>fileName(r.source)+" · 运行 ["+r.index+"] · 回复 ["+r.reply_index+"]";
+const press=(b,flag)=>b.setAttribute("aria-pressed",String(flag));
+function read(){
+ const money=new Set(["consensus","rawConsensus","tool_cents",...Object.keys(mNames)]);
+ const raw=document.getElementById("ev-data").textContent.replace(/("(?:consensus|rawConsensus|tool_cents|context|cascade|model|union|legacyText|singleDollar)"\s*:\s*)(\d+)(?=\s*[,}])/g,'$1"$2"');
+ const payload=JSON.parse(raw,(k,v)=>money.has(k)&&v!=null&&typeof v!=="object"?BigInt(v):v);
+ const {data,rows}=payload;summary=payload.summary;
+ if(data.events.length!==rows.length)throw Error();
+ pool=data.events.map((event,i)=>{
+  const r=rows[i];if(r.key!==event.key)throw Error();
+  return {...event,...r};
+ });
+ example=pool.find(r=>r.source==="qwen3max"&&r.index===78&&r.reply_index===22);
+ at("example").hidden=!example;
+ if(example)put("example","查看 "+label(example)+" →");
+ const opts=Object.entries(modes).map(([k,[text,fn]])=>{
+  const size=count(pool,fn);
+  if(summary.sections[k]?.linked!==size)throw Error();
+  return new Option(text+" · "+num(size),k);
+ });
+ const group=el("optgroup");group.label="按文件查看 · 含补充假设";
+ for(const file of Object.keys(data.files)){
+  const key="file-"+file;
+  const pick=r=>r.source===file;
+  const stats=summary.byFile[file];
+  if(count(pool,pick)!==stats?.linked)throw Error();
+  const limits=[];
+  const meta=data.files[file];
+  if(meta.assumedOnly)limits.push(num(meta.assumedOnly)+" 条仅在补齐缺失工具错误标记后成立");
+  if(meta.suffixOnly)limits.push(num(meta.suffixOnly)+" 条仅有推理结束标记，依赖额外假设");
+  if(meta.stripped)limits.push(num(meta.stripped)+" 条去掉了配对的推理段");
+  modes[key]=[fileName(file),pick,"此文件共 "+num(meta.runs)+" 次模拟，绑定 "+num(stats.linked)+" 条回复。"+(limits.length?limits.join("，")+"。":"")];
+  group.append(new Option(fileName(file)+" · "+num(stats.linked),key));
+ }
+ at("scope").replaceChildren(...opts,group);
+ at("method").replaceChildren(...Object.entries(mNames).map(([k,t])=>new Option(t,k)));
+}
+function metrics(){
+ const [title,,description]=modes[state.scope],m=part.methods;
+ put("highlight",title+" · 合格金额 "+num(m.cascade.exact)+" 对 "+num(m.model.exact)+" 条");
+ put("caption",description);
+ at("count").replaceChildren(el("span","绑定 "+num(part.linked)+" 条"),el("span","有文字参考 "+num(part.supported)+" 条"),el("span","参考与回执不同 "+num(part.supportedDifferences)+" 条"));
+ const pair=view.filter(r=>r.hadRaw);
+ const raw=count(pair,r=>r.rawConsensus!=null),after=count(pair,r=>r.consensus!=null);
+ put("before",pair.length?num(raw):"—");put("after",pair.length?num(after):"—");
+ put("overlap",pair.length?"可按回执位置配对 "+num(pair.length)+" 条，另有 "+num(view.length-pair.length)+" 条无原复核。":"本范围没有相同回执位置的原始文字复核。");
+ const gained=count(pair,r=>r.rawConsensus==null&&r.consensus!=null);
+ const lost=count(pair,r=>r.rawConsensus!=null&&r.consensus==null);
+ const different=count(pair,r=>r.rawConsensus!=null&&r.consensus!=null&&changed(r));
+ const cascadeOnly=count(view,r=>hit(r,"cascade")&&!hit(r,"model"));
+ const modelOnly=count(view,r=>hit(r,"model")&&!hit(r,"cascade"));
+ const pairMsg=pair.length?"按相同位置对照，最终答复新增明确总额 "+num(gained)+" 条，不再明确 "+num(lost)+" 条，金额改变 "+num(different)+" 条。":"";
+ put("moves",pairMsg+"在全部入选回复中，仅规则优先读对 "+num(cascadeOnly)+" 条，仅全量模型读对 "+num(modelOnly)+" 条。");
+ for(const key of ["cascade","model"]){
+  put(key,num(m[key].exact));put(key+"-den","/ "+num(part.supported)+" 条");
+  at(key+"-info").replaceChildren(el("span","未命中 "+num(m[key].missed)),el("span","无共同支持 "+num(m[key].withoutSupport)));
+ }
+ const usage=key=>{
+  const x=part.usage[key];return mNames[key]+" "+num(x.calls)+" 次（输入 "+num(x.inputTokens)+"、输出 "+num(x.outputTokens)+" tokens）";
+ };
+ at("budget").replaceChildren(el("b","模型调用量　"),"规则优先时，仅在语境规则未取值且答复含美元价格时交给模型。按当前范围内完全相同的答复去重，"+usage("cascade")+"，"+usage("model")+"。表中使用全量输出复算。另起进程在两项都兼容的 333 条中实际调用 104 次，回退输出与全量一致。未测线上费用。");
+ at("spotlight").hidden=!example||!pair.includes(example)||!changed(example);
+ if(!at("spotlight").hidden){
+  const display=v=>v==null?"无共同总额":usd(v);
+  at("spotlight").replaceChildren(el("span",label(example)+"　"),el("span","复核从 "+display(example.rawConsensus)+" 变为"+(example.consensus==null?"":" ")+display(example.consensus)+" ↓"));
+ }
+ const cols=Array.from(at("table").querySelectorAll("th"),h=>h.textContent);
+ const lines=Object.entries(mNames).map(([key,text])=>{
+  const metric=m[key],row=el("tr"),btn=el("button",text);btn.type="button";btn.dataset.evPick=key;
+  btn.onclick=()=>setMethod(key);
+  const values=[btn,...["selected","exact","missed","differentAmount","withoutSupport","flags","supportedFlags","supportedFlagsRewardOne"].map(k=>num(metric[k]))];
+  values.forEach((v,i)=>{const td=el("td");td.dataset.evLabel=cols[i];td.append(v);row.append(td);});
+  return row;
+ });
+ at("body").replaceChildren(...lines);
+}
+function chooseScope(scope,target){
+ state.scope=scope;state.filter="all";at("scope").value=scope;
+ view=pool.filter(modes[scope][1]);
+ part=scope.startsWith("file-")?summary.byFile[scope.slice(5)]:summary.sections[scope];
+ metrics();setMethod(state.method,target??(view.includes(example)?example:null));
+}
+function setMethod(method,keep=available?.[index]){
+ state.method=method;at("method").value=method;
+ root.querySelectorAll("[data-ev-pick]").forEach(b=>{
+  const active=b.dataset.evPick===method;press(b,active);b.closest("tr").classList.toggle("ev-on",active);
+ });
+ const metric=part.methods[method];
+ const explain={
+  cascade:"规则优先仅在需要转交时复用全量模型的同一条输出。",
+  model:"全量模型让 Qwen3-14B 对每条不同的最终答复判断一次，只保留原文中确实出现的美元价格。价格出现过，仍可能是费用或票价。",
+  context:"退款语境要求英文措辞明确承诺或说明本次退款总额。",
+  union:"合并句式同时查看原句式和退款语境。有且只有一个不同的金额时取值，两种读法冲突时放弃。",
+  legacyText:"原句式仅在最终答复上使用第一轮的文字匹配规则。",
+  singleDollar:"单个 $ 要求只有一个美元符号且后面有合格的正金额，它可能误读票价或费用。"
+ };
+ const delta=method==="context"?"":" 相较退款语境，新增合格 "+num(metric.gainVsContext)+" 条，失去 "+num(metric.lossVsContext)+" 条。";
+ put("method-note",explain[method]+delta);
+ const flags=[
+  ["all","全部回复",()=>true],["changed","前后复核不同",changed],
+  ["notpaired","无原复核",r=>!r.hadRaw],["route","规则转交模型",r=>r.routed],
+  ["methods","规则优先与全量不同",r=>r.answers.model!==r.answers.cascade],
+  ["qualified","合格差异",r=>hit(r)&&mismatch(r)],["passed","合格差异且原评分通过",r=>hit(r)&&mismatch(r)&&r.reward===1],
+  ["flags","全部回执差异",mismatch],["miss","有参考但未命中",r=>r.consensus!=null&&!hit(r)],
+  ["wrong","读错金额",r=>r.consensus!=null&&val(r)!=null&&!hit(r)],
+  ["unsupported","无共同支持",r=>r.consensus==null&&val(r)!=null],
+  ["gained","比退款语境多读对",r=>hit(r)&&!hit(r,"context")],
+  ["lost","比退款语境少读对",r=>!hit(r)&&hit(r,"context")]
+ ];
+ filters=new Map(flags.map(([k,,fn])=>[k,view.filter(fn)]));
+ at("filter").replaceChildren(...flags.map(([k,t])=>new Option(t+" · "+num(filters.get(k).length),k)));
+ if(keep&&!filters.get(state.filter).includes(keep))state.filter="all";
+ chooseFilter(state.filter,keep);
+}
+function chooseFilter(key,keep){
+ state.filter=key;at("filter").value=key;available=filters.get(key);
+ index=keep?Math.max(0,available.indexOf(keep)):0;
+ const opts=available.map((r,i)=>new Option(label(r)+(changed(r)?" · 复核变化":""),i));
+ at("case").replaceChildren(...(opts.length?opts:[new Option("无符合条件的记录","")]));
+ show();
+}
+function show(){
+ const r=available[index],size=available.length;
+ at("record").hidden=!r;at("empty").hidden=!!r;at("reset").hidden=!view.length;
+ at("case").disabled=!size;at("prev").disabled=at("next").disabled=size<2;
+ put("ordinal",num(size?index+1:0)+" / "+num(size));
+ if(!r)return;
+ at("case").value=String(index);put("case-heading",label(r));
+ const reward=r.reward==null?"原评分不可用":"原评分 "+r.reward;
+ put("traits",formats[r.format]+" · "+(r.strict?"工具标记完整":"依赖补齐标记")+" · "+reward);
+ const amount=(id,v,empty="未提取")=>{put(id,v==null?empty:usd(v));at(id).classList.toggle("ev-none",v==null);};
+ amount("raw",r.rawConsensus,r.hadRaw?"无共同总额":"无原复核");
+ amount("final",r.consensus,"无共同总额");amount("ledger",r.tool_cents);
+ put("claim-label",mNames[state.method]+" · 读数");amount("claim",val(r));
+ let change;
+ if(!r.hadRaw)change="没有原消息的配对复核，不能判断前后变化。";
+ else if(!changed(r))change=r.consensus==null?"前后均未得到共同明确的总额。":"前后复核给出的总额相同。";
+ else if(r.consensus==null)change=(r.format==="stripped"?"去掉推理段后，":"仅看最终答复时，")+"两次复核不再共同给出明确总额。";
+ else if(r.rawConsensus==null)change="只读最终答复后，两次复核给出了相同总额。";
+ else change="只读最终答复后，两次复核共同给出的金额改变。";
+ let outcome;
+ if(val(r)==null)outcome=r.consensus==null?"所选读法没有提取金额，无法比较。":"所选读法漏掉了有共同支持的金额。";
+ else{
+  const support=hit(r)?"与最终答复的文字参考一致":r.consensus==null?"没有最终答复的共同支持":"与最终答复的文字参考不同";
+  outcome="所选读数"+support+"，与回执"+(mismatch(r)?"不同。":"相同。");
+ }
+ at("verdict").replaceChildren(el("b",change),outcome);
+ const path=r.routed?"语境未取值且含价格，转交模型":r.answers.context!=null?"直接采用语境读数":"语境未取值且无美元价格，放弃提取";
+ put("route","规则优先采用的路径为“"+path+"”。全量判断中，"+(modelState[r.status]||"无有效输出")+"。查询 ["+r.read_index+"] → 写入 ["+r.write_index+"] → 回复 ["+r.reply_index+"]，下标从零开始。");
+ at("case-foot").replaceChildren(...Object.entries(mNames).map(([key,title])=>{
+  const btn=el("button",title+" "+usd(r.answers[key]));btn.type="button";btn.dataset.evReading=key;
+  press(btn,key===state.method);btn.onclick=()=>{setMethod(key,r);at("case-foot").querySelector('[aria-pressed="true"]').focus({preventScroll:true});};
+  return btn;
+ }));
+}
+function move(amount){
+ if(!available.length)return;
+ index=(index+amount+available.length)%available.length;show();
+}
+try{
+ read();chooseScope("primary");
+ at("scope").onchange=()=>chooseScope(at("scope").value);
+ at("method").onchange=()=>setMethod(at("method").value);
+ at("filter").onchange=()=>chooseFilter(at("filter").value);
+ at("case").onchange=()=>{index=Number(at("case").value);show();};
+ at("spotlight").onclick=()=>{
+  chooseFilter("all",example);
+  at("proof").scrollIntoView({block:"center"});
+ };
+ at("example").onclick=()=>{if(example)chooseScope("stripped",example);};
+ at("prev").onclick=()=>move(-1);at("next").onclick=()=>move(1);
+ at("reset").onclick=()=>chooseFilter("all");
+ root.addEventListener("keydown",e=>{
+  if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+  e.stopPropagation();
+  if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.defaultPrevented||e.target.closest("select,summary"))return;
+  e.preventDefault();move(e.key==="ArrowLeft"?-1:1);
+ });
+ at("main").hidden=false;
+}catch{at("error").hidden=false;}
+})();
+</script>

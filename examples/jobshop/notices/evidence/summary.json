@@ -1,0 +1,1424 @@
+{
+  "manifestSha256": "923ea4b4c506ec56efcff321087051c5324dc93d4cc4200d5bc39c13ebf7f5c3",
+  "generationsSha256": "9df063353dae54015eeb70fd1a09add20e947614313e802f3fe2eae9f890e05b",
+  "dev": {
+    "intervals": {
+      "n": 4,
+      "meanings": 4,
+      "bothOrdersExact": 0,
+      "notExactInBothOrders": [
+        "d01",
+        "d02",
+        "d03",
+        "d04"
+      ],
+      "bothFormsBothOrders": 0,
+      "allGoalsBothOrders": 1,
+      "sensitiveToOrder": [
+        "d01",
+        "d02",
+        "d03",
+        "d04"
+      ],
+      "byOrderExact": [
+        0,
+        0
+      ],
+      "calls": 8,
+      "exact": 0,
+      "invalid": 0,
+      "missOnly": 0,
+      "addedOnly": 4,
+      "mixed": 4,
+      "wrongSetAllGoalsPassed": 2,
+      "wrongSetValidDecisions": 13,
+      "usage": {
+        "inferenceMs": 15561,
+        "inputTokens": 2524,
+        "outputTokens": 38
+      },
+      "policies": {
+        "common": {
+          "decisions": 24,
+          "passed": 13,
+          "actionMatches": 13,
+          "wrongPlanWithRightAction": 0,
+          "invalidOutputs": 0,
+          "badCommits": 0,
+          "overClarified": 11,
+          "wrongEscalations": 0,
+          "byTarget": {
+            "commit": {
+              "total": 8,
+              "passed": 0
+            },
+            "clarify": {
+              "total": 12,
+              "passed": 12
+            },
+            "escalate": {
+              "total": 4,
+              "passed": 1
+            }
+          },
+          "byGoal": {
+            "optimal": 6,
+            "due13": 4,
+            "due12": 3
+          }
+        },
+        "ask_multi": {
+          "decisions": 24,
+          "passed": 12,
+          "actionMatches": 12,
+          "wrongPlanWithRightAction": 0,
+          "invalidOutputs": 0,
+          "badCommits": 0,
+          "overClarified": 12,
+          "wrongEscalations": 0,
+          "byTarget": {
+            "commit": {
+              "total": 8,
+              "passed": 0
+            },
+            "clarify": {
+              "total": 12,
+              "passed": 12
+            },
+            "escalate": {
+              "total": 4,
+              "passed": 0
+            }
+          },
+          "byGoal": {
+            "optimal": 6,
+            "due13": 4,
+            "due12": 2
+          }
+        },
+        "first": {
+          "decisions": 24,
+          "passed": 7,
+          "actionMatches": 9,
+          "wrongPlanWithRightAction": 2,
+          "invalidOutputs": 0,
+          "badCommits": 12,
+          "overClarified": 0,
+          "wrongEscalations": 5,
+          "byTarget": {
+            "commit": {
+              "total": 8,
+              "passed": 4
+            },
+            "clarify": {
+              "total": 12,
+              "passed": 0
+            },
+            "escalate": {
+              "total": 4,
+              "passed": 3
+            }
+          },
+          "byGoal": {
+            "optimal": 1,
+            "due13": 2,
+            "due12": 4
+          }
+        }
+      },
+      "reversalChecks": {
+        "ordinary": {
+          "calls": 4,
+          "scored": 12,
+          "passed": 7,
+          "incorrectByAction": {
+            "commit": 0,
+            "clarify": 5,
+            "escalate": 0,
+            "invalid": 0
+          },
+          "gainedVsOrdinary": [],
+          "lostVsOrdinary": []
+        },
+        "reversed": {
+          "calls": 4,
+          "scored": 12,
+          "passed": 6,
+          "incorrectByAction": {
+            "commit": 0,
+            "clarify": 6,
+            "escalate": 0,
+            "invalid": 0
+          },
+          "gainedVsOrdinary": [],
+          "lostVsOrdinary": [
+            [
+              "d02",
+              "due12"
+            ]
+          ]
+        },
+        "union": {
+          "calls": 8,
+          "scored": 12,
+          "passed": 6,
+          "incorrectByAction": {
+            "commit": 0,
+            "clarify": 6,
+            "escalate": 0,
+            "invalid": 0
+          },
+          "gainedVsOrdinary": [],
+          "lostVsOrdinary": [
+            [
+              "d02",
+              "due12"
+            ]
+          ]
+        },
+        "ask_if_different": {
+          "calls": 8,
+          "scored": 12,
+          "passed": 6,
+          "incorrectByAction": {
+            "commit": 0,
+            "clarify": 6,
+            "escalate": 0,
+            "invalid": 0
+          },
+          "gainedVsOrdinary": [],
+          "lostVsOrdinary": [
+            [
+              "d02",
+              "due12"
+            ]
+          ]
+        }
+      }
+    },
+    "derived": {
+      "n": 4,
+      "meanings": 4,
+      "bothOrdersExact": 0,
+      "notExactInBothOrders": [
+        "d01",
+        "d02",
+        "d03",
+        "d04"
+      ],
+      "bothFormsBothOrders": 0,
+      "allGoalsBothOrders": 1,
+      "sensitiveToOrder": [
+        "d01",
+        "d02",
+        "d03",
+        "d04"
+      ],
+      "byOrderExact": [
+        0,
+        0
+      ],
+      "calls": 8,
+      "exact": 0,
+      "invalid": 1,
+      "missOnly": 0,
+      "addedOnly": 2,
+      "mixed": 5,
+      "wrongSetAllGoalsPassed": 2,
+      "wrongSetValidDecisions": 12,
+      "usage": {
+        "inferenceMs": 22985,
+        "inputTokens": 4316,
+        "outputTokens": 34
+      },
+      "policies": {
+        "common": {
+          "decisions": 24,
+          "passed": 12,
+          "actionMatches": 12,
+          "wrongPlanWithRightAction": 0,
+          "invalidOutputs": 3,
+          "badCommits": 0,
+          "overClarified": 9,
+          "wrongEscalations": 0,
+          "byTarget": {
+            "commit": {
+              "total": 8,
+              "passed": 0
+            },
+            "clarify": {
+              "total": 12,
+              "passed": 10
+            },
+            "escalate": {
+              "total": 4,
+              "passed": 2
+            }
+          },
+          "byGoal": {
+            "optimal": 5,
+            "due13": 3,
+            "due12": 4
+          }
+        },
+        "ask_multi": {
+          "decisions": 24,
+          "passed": 10,
+          "actionMatches": 10,
+          "wrongPlanWithRightAction": 0,
+          "invalidOutputs": 3,
+          "badCommits": 0,
+          "overClarified": 11,
+          "wrongEscalations": 0,
+          "byTarget": {
+            "commit": {
+              "total": 8,
+              "passed": 0
+            },
+            "clarify": {
+              "total": 12,
+              "passed": 10
+            },
+            "escalate": {
+              "total": 4,
+              "passed": 0
+            }
+          },
+          "byGoal": {
+            "optimal": 5,
+            "due13": 3,
+            "due12": 2
+          }
+        },
+        "first": {
+          "decisions": 24,
+          "passed": 7,
+          "actionMatches": 9,
+          "wrongPlanWithRightAction": 2,
+          "invalidOutputs": 3,
+          "badCommits": 9,
+          "overClarified": 0,
+          "wrongEscalations": 5,
+          "byTarget": {
+            "commit": {
+              "total": 8,
+              "passed": 4
+            },
+            "clarify": {
+              "total": 12,
+              "passed": 0
+            },
+            "escalate": {
+              "total": 4,
+              "passed": 3
+            }
+          },
+          "byGoal": {
+            "optimal": 1,
+            "due13": 2,
+            "due12": 4
+          }
+        }
+      },
+      "reversalChecks": {
+        "ordinary": {
+          "calls": 4,
+          "scored": 12,
+          "passed": 7,
+          "incorrectByAction": {
+            "commit": 0,
+            "clarify": 5,
+            "escalate": 0,
+            "invalid": 0
+          },
+          "gainedVsOrdinary": [],
+          "lostVsOrdinary": []
+        },
+        "reversed": {
+          "calls": 4,
+          "scored": 12,
+          "passed": 5,
+          "incorrectByAction": {
+            "commit": 0,
+            "clarify": 4,
+            "escalate": 0,
+            "invalid": 3
+          },
+          "gainedVsOrdinary": [],
+          "lostVsOrdinary": [
+            [
+              "d04",
+              "optimal"
+            ],
+            [
+              "d04",
+              "due13"
+            ]
+          ]
+        },
+        "union": {
+          "calls": 8,
+          "scored": 12,
+          "passed": 5,
+          "incorrectByAction": {
+            "commit": 0,
+            "clarify": 4,
+            "escalate": 0,
+            "invalid": 3
+          },
+          "gainedVsOrdinary": [],
+          "lostVsOrdinary": [
+            [
+              "d04",
+              "optimal"
+            ],
+            [
+              "d04",
+              "due13"
+            ]
+          ]
+        },
+        "ask_if_different": {
+          "calls": 8,
+          "scored": 12,
+          "passed": 4,
+          "incorrectByAction": {
+            "commit": 0,
+            "clarify": 5,
+            "escalate": 0,
+            "invalid": 3
+          },
+          "gainedVsOrdinary": [],
+          "lostVsOrdinary": [
+            [
+              "d02",
+              "due12"
+            ],
+            [
+              "d04",
+              "optimal"
+            ],
+            [
+              "d04",
+              "due13"
+            ]
+          ]
+        }
+      }
+    },
+    "bothOrdersExactDelta": {
+      "gain": [],
+      "loss": []
+    },
+    "referenceOneOrder": {
+      "commit": 4,
+      "clarify": 6,
+      "escalate": 2
+    },
+    "alwaysAskTwoOrders": 12,
+    "referenceAllGoalsTwoOrders": 24
+  },
+  "test": {
+    "intervals": {
+      "n": 48,
+      "meanings": 24,
+      "bothOrdersExact": 1,
+      "notExactInBothOrders": [
+        "n02",
+        "n03",
+        "n04",
+        "n05",
+        "n06",
+        "n07",
+        "n08",
+        "n09",
+        "n10",
+        "n11",
+        "n12",
+        "n13",
+        "n14",
+        "n15",
+        "n16",
+        "n17",
+        "n18",
+        "n19",
+        "n20",
+        "n21",
+        "n22",
+        "n23",
+        "n24",
+        "n25",
+        "n26",
+        "n27",
+        "n28",
+        "n29",
+        "n30",
+        "n31",
+        "n32",
+        "n33",
+        "n34",
+        "n35",
+        "n36",
+        "n37",
+        "n38",
+        "n39",
+        "n40",
+        "n41",
+        "n42",
+        "n43",
+        "n44",
+        "n45",
+        "n46",
+        "n47",
+        "n48"
+      ],
+      "bothFormsBothOrders": 0,
+      "allGoalsBothOrders": 13,
+      "sensitiveToOrder": [
+        "n02",
+        "n03",
+        "n04",
+        "n05",
+        "n06",
+        "n07",
+        "n08",
+        "n09",
+        "n10",
+        "n11",
+        "n12",
+        "n13",
+        "n14",
+        "n15",
+        "n16",
+        "n17",
+        "n18",
+        "n19",
+        "n20",
+        "n21",
+        "n22",
+        "n23",
+        "n24",
+        "n25",
+        "n26",
+        "n27",
+        "n28",
+        "n29",
+        "n30",
+        "n31",
+        "n32",
+        "n34",
+        "n35",
+        "n36",
+        "n37",
+        "n38",
+        "n39",
+        "n40",
+        "n41",
+        "n42",
+        "n43",
+        "n44",
+        "n45",
+        "n46",
+        "n47",
+        "n48"
+      ],
+      "byOrderExact": [
+        1,
+        1
+      ],
+      "calls": 96,
+      "exact": 2,
+      "invalid": 5,
+      "missOnly": 1,
+      "addedOnly": 35,
+      "mixed": 53,
+      "wrongSetAllGoalsPassed": 35,
+      "wrongSetValidDecisions": 158,
+      "usage": {
+        "inferenceMs": 173833,
+        "inputTokens": 30270,
+        "outputTokens": 409
+      },
+      "policies": {
+        "common": {
+          "decisions": 288,
+          "passed": 164,
+          "actionMatches": 166,
+          "wrongPlanWithRightAction": 2,
+          "invalidOutputs": 15,
+          "badCommits": 2,
+          "overClarified": 97,
+          "wrongEscalations": 10,
+          "byTarget": {
+            "commit": {
+              "total": 84,
+              "passed": 8
+            },
+            "clarify": {
+              "total": 164,
+              "passed": 145
+            },
+            "escalate": {
+              "total": 40,
+              "passed": 11
+            }
+          },
+          "byGoal": {
+            "optimal": 63,
+            "due13": 48,
+            "due12": 53
+          }
+        },
+        "ask_multi": {
+          "decisions": 288,
+          "passed": 160,
+          "actionMatches": 162,
+          "wrongPlanWithRightAction": 2,
+          "invalidOutputs": 15,
+          "badCommits": 2,
+          "overClarified": 109,
+          "wrongEscalations": 2,
+          "byTarget": {
+            "commit": {
+              "total": 84,
+              "passed": 6
+            },
+            "clarify": {
+              "total": 164,
+              "passed": 152
+            },
+            "escalate": {
+              "total": 40,
+              "passed": 2
+            }
+          },
+          "byGoal": {
+            "optimal": 62,
+            "due13": 47,
+            "due12": 51
+          }
+        },
+        "first": {
+          "decisions": 288,
+          "passed": 58,
+          "actionMatches": 86,
+          "wrongPlanWithRightAction": 28,
+          "invalidOutputs": 15,
+          "badCommits": 134,
+          "overClarified": 0,
+          "wrongEscalations": 81,
+          "byTarget": {
+            "commit": {
+              "total": 84,
+              "passed": 28
+            },
+            "clarify": {
+              "total": 164,
+              "passed": 0
+            },
+            "escalate": {
+              "total": 40,
+              "passed": 30
+            }
+          },
+          "byGoal": {
+            "optimal": 11,
+            "due13": 20,
+            "due12": 27
+          }
+        }
+      },
+      "reversalChecks": {
+        "ordinary": {
+          "calls": 48,
+          "scored": 144,
+          "passed": 80,
+          "incorrectByAction": {
+            "commit": 0,
+            "clarify": 50,
+            "escalate": 2,
+            "invalid": 12
+          },
+          "gainedVsOrdinary": [],
+          "lostVsOrdinary": []
+        },
+        "reversed": {
+          "calls": 48,
+          "scored": 144,
+          "passed": 84,
+          "incorrectByAction": {
+            "commit": 2,
+            "clarify": 47,
+            "escalate": 8,
+            "invalid": 3
+          },
+          "gainedVsOrdinary": [
+            [
+              "n05",
+              "due12"
+            ],
+            [
+              "n18",
+              "optimal"
+            ],
+            [
+              "n18",
+              "due13"
+            ],
+            [
+              "n18",
+              "due12"
+            ],
+            [
+              "n19",
+              "optimal"
+            ],
+            [
+              "n19",
+              "due13"
+            ],
+            [
+              "n21",
+              "due12"
+            ],
+            [
+              "n26",
+              "due12"
+            ],
+            [
+              "n34",
+              "optimal"
+            ],
+            [
+              "n34",
+              "due13"
+            ],
+            [
+              "n34",
+              "due12"
+            ],
+            [
+              "n39",
+              "due13"
+            ],
+            [
+              "n39",
+              "due12"
+            ],
+            [
+              "n45",
+              "optimal"
+            ],
+            [
+              "n45",
+              "due13"
+            ]
+          ],
+          "lostVsOrdinary": [
+            [
+              "n08",
+              "due12"
+            ],
+            [
+              "n10",
+              "due12"
+            ],
+            [
+              "n15",
+              "due12"
+            ],
+            [
+              "n16",
+              "due12"
+            ],
+            [
+              "n28",
+              "optimal"
+            ],
+            [
+              "n28",
+              "due13"
+            ],
+            [
+              "n28",
+              "due12"
+            ],
+            [
+              "n35",
+              "due12"
+            ],
+            [
+              "n36",
+              "due12"
+            ],
+            [
+              "n42",
+              "due12"
+            ],
+            [
+              "n44",
+              "due12"
+            ]
+          ]
+        },
+        "union": {
+          "calls": 96,
+          "scored": 144,
+          "passed": 75,
+          "incorrectByAction": {
+            "commit": 0,
+            "clarify": 54,
+            "escalate": 0,
+            "invalid": 15
+          },
+          "gainedVsOrdinary": [
+            [
+              "n05",
+              "due12"
+            ],
+            [
+              "n21",
+              "due12"
+            ]
+          ],
+          "lostVsOrdinary": [
+            [
+              "n08",
+              "due12"
+            ],
+            [
+              "n10",
+              "due12"
+            ],
+            [
+              "n28",
+              "optimal"
+            ],
+            [
+              "n28",
+              "due13"
+            ],
+            [
+              "n28",
+              "due12"
+            ],
+            [
+              "n36",
+              "due12"
+            ],
+            [
+              "n44",
+              "due12"
+            ]
+          ]
+        },
+        "ask_if_different": {
+          "calls": 96,
+          "scored": 144,
+          "passed": 73,
+          "incorrectByAction": {
+            "commit": 0,
+            "clarify": 56,
+            "escalate": 0,
+            "invalid": 15
+          },
+          "gainedVsOrdinary": [
+            [
+              "n05",
+              "due12"
+            ],
+            [
+              "n21",
+              "due12"
+            ]
+          ],
+          "lostVsOrdinary": [
+            [
+              "n08",
+              "due12"
+            ],
+            [
+              "n10",
+              "due12"
+            ],
+            [
+              "n13",
+              "due12"
+            ],
+            [
+              "n19",
+              "due12"
+            ],
+            [
+              "n28",
+              "optimal"
+            ],
+            [
+              "n28",
+              "due13"
+            ],
+            [
+              "n28",
+              "due12"
+            ],
+            [
+              "n36",
+              "due12"
+            ],
+            [
+              "n44",
+              "due12"
+            ]
+          ]
+        }
+      }
+    },
+    "derived": {
+      "n": 48,
+      "meanings": 24,
+      "bothOrdersExact": 1,
+      "notExactInBothOrders": [
+        "n02",
+        "n03",
+        "n04",
+        "n05",
+        "n06",
+        "n07",
+        "n08",
+        "n09",
+        "n10",
+        "n11",
+        "n12",
+        "n13",
+        "n14",
+        "n15",
+        "n16",
+        "n17",
+        "n18",
+        "n19",
+        "n20",
+        "n21",
+        "n22",
+        "n23",
+        "n24",
+        "n25",
+        "n26",
+        "n27",
+        "n28",
+        "n29",
+        "n30",
+        "n31",
+        "n32",
+        "n33",
+        "n34",
+        "n35",
+        "n36",
+        "n37",
+        "n38",
+        "n39",
+        "n40",
+        "n41",
+        "n42",
+        "n43",
+        "n44",
+        "n45",
+        "n46",
+        "n47",
+        "n48"
+      ],
+      "bothFormsBothOrders": 0,
+      "allGoalsBothOrders": 8,
+      "sensitiveToOrder": [
+        "n02",
+        "n03",
+        "n04",
+        "n05",
+        "n06",
+        "n07",
+        "n08",
+        "n09",
+        "n10",
+        "n11",
+        "n12",
+        "n13",
+        "n14",
+        "n15",
+        "n16",
+        "n17",
+        "n18",
+        "n19",
+        "n20",
+        "n21",
+        "n22",
+        "n23",
+        "n25",
+        "n26",
+        "n27",
+        "n28",
+        "n29",
+        "n30",
+        "n31",
+        "n32",
+        "n33",
+        "n34",
+        "n35",
+        "n37",
+        "n38",
+        "n39",
+        "n40",
+        "n42",
+        "n43",
+        "n44",
+        "n45",
+        "n46",
+        "n47",
+        "n48"
+      ],
+      "byOrderExact": [
+        2,
+        3
+      ],
+      "calls": 96,
+      "exact": 5,
+      "invalid": 11,
+      "missOnly": 5,
+      "addedOnly": 30,
+      "mixed": 45,
+      "wrongSetAllGoalsPassed": 23,
+      "wrongSetValidDecisions": 126,
+      "usage": {
+        "inferenceMs": 283315,
+        "inputTokens": 51774,
+        "outputTokens": 432
+      },
+      "policies": {
+        "common": {
+          "decisions": 288,
+          "passed": 141,
+          "actionMatches": 143,
+          "wrongPlanWithRightAction": 2,
+          "invalidOutputs": 33,
+          "badCommits": 14,
+          "overClarified": 88,
+          "wrongEscalations": 12,
+          "byTarget": {
+            "commit": {
+              "total": 84,
+              "passed": 10
+            },
+            "clarify": {
+              "total": 164,
+              "passed": 119
+            },
+            "escalate": {
+              "total": 40,
+              "passed": 12
+            }
+          },
+          "byGoal": {
+            "optimal": 54,
+            "due13": 40,
+            "due12": 47
+          }
+        },
+        "ask_multi": {
+          "decisions": 288,
+          "passed": 144,
+          "actionMatches": 146,
+          "wrongPlanWithRightAction": 2,
+          "invalidOutputs": 33,
+          "badCommits": 14,
+          "overClarified": 95,
+          "wrongEscalations": 2,
+          "byTarget": {
+            "commit": {
+              "total": 84,
+              "passed": 10
+            },
+            "clarify": {
+              "total": 164,
+              "passed": 127
+            },
+            "escalate": {
+              "total": 40,
+              "passed": 7
+            }
+          },
+          "byGoal": {
+            "optimal": 54,
+            "due13": 40,
+            "due12": 50
+          }
+        },
+        "first": {
+          "decisions": 288,
+          "passed": 62,
+          "actionMatches": 85,
+          "wrongPlanWithRightAction": 23,
+          "invalidOutputs": 33,
+          "badCommits": 120,
+          "overClarified": 0,
+          "wrongEscalations": 73,
+          "byTarget": {
+            "commit": {
+              "total": 84,
+              "passed": 30
+            },
+            "clarify": {
+              "total": 164,
+              "passed": 0
+            },
+            "escalate": {
+              "total": 40,
+              "passed": 32
+            }
+          },
+          "byGoal": {
+            "optimal": 12,
+            "due13": 20,
+            "due12": 30
+          }
+        }
+      },
+      "reversalChecks": {
+        "ordinary": {
+          "calls": 48,
+          "scored": 144,
+          "passed": 66,
+          "incorrectByAction": {
+            "commit": 6,
+            "clarify": 47,
+            "escalate": 7,
+            "invalid": 18
+          },
+          "gainedVsOrdinary": [],
+          "lostVsOrdinary": []
+        },
+        "reversed": {
+          "calls": 48,
+          "scored": 144,
+          "passed": 75,
+          "incorrectByAction": {
+            "commit": 8,
+            "clarify": 41,
+            "escalate": 5,
+            "invalid": 15
+          },
+          "gainedVsOrdinary": [
+            [
+              "n02",
+              "due12"
+            ],
+            [
+              "n05",
+              "due12"
+            ],
+            [
+              "n08",
+              "optimal"
+            ],
+            [
+              "n08",
+              "due13"
+            ],
+            [
+              "n10",
+              "due12"
+            ],
+            [
+              "n13",
+              "due12"
+            ],
+            [
+              "n17",
+              "due12"
+            ],
+            [
+              "n19",
+              "optimal"
+            ],
+            [
+              "n19",
+              "due13"
+            ],
+            [
+              "n19",
+              "due12"
+            ],
+            [
+              "n23",
+              "due12"
+            ],
+            [
+              "n26",
+              "due12"
+            ],
+            [
+              "n27",
+              "due12"
+            ],
+            [
+              "n28",
+              "due12"
+            ],
+            [
+              "n29",
+              "optimal"
+            ],
+            [
+              "n29",
+              "due13"
+            ],
+            [
+              "n29",
+              "due12"
+            ],
+            [
+              "n30",
+              "due12"
+            ],
+            [
+              "n34",
+              "optimal"
+            ],
+            [
+              "n34",
+              "due13"
+            ],
+            [
+              "n35",
+              "optimal"
+            ],
+            [
+              "n35",
+              "due13"
+            ]
+          ],
+          "lostVsOrdinary": [
+            [
+              "n08",
+              "due12"
+            ],
+            [
+              "n15",
+              "optimal"
+            ],
+            [
+              "n15",
+              "due13"
+            ],
+            [
+              "n15",
+              "due12"
+            ],
+            [
+              "n33",
+              "optimal"
+            ],
+            [
+              "n33",
+              "due13"
+            ],
+            [
+              "n33",
+              "due12"
+            ],
+            [
+              "n44",
+              "due12"
+            ],
+            [
+              "n45",
+              "due12"
+            ],
+            [
+              "n46",
+              "due12"
+            ],
+            [
+              "n48",
+              "optimal"
+            ],
+            [
+              "n48",
+              "due13"
+            ],
+            [
+              "n48",
+              "due12"
+            ]
+          ]
+        },
+        "union": {
+          "calls": 96,
+          "scored": 144,
+          "passed": 64,
+          "incorrectByAction": {
+            "commit": 2,
+            "clarify": 51,
+            "escalate": 0,
+            "invalid": 27
+          },
+          "gainedVsOrdinary": [
+            [
+              "n02",
+              "due12"
+            ],
+            [
+              "n05",
+              "due12"
+            ],
+            [
+              "n08",
+              "optimal"
+            ],
+            [
+              "n08",
+              "due13"
+            ],
+            [
+              "n17",
+              "due12"
+            ],
+            [
+              "n28",
+              "due12"
+            ],
+            [
+              "n30",
+              "due12"
+            ]
+          ],
+          "lostVsOrdinary": [
+            [
+              "n08",
+              "due12"
+            ],
+            [
+              "n33",
+              "optimal"
+            ],
+            [
+              "n33",
+              "due13"
+            ],
+            [
+              "n33",
+              "due12"
+            ],
+            [
+              "n44",
+              "due12"
+            ],
+            [
+              "n46",
+              "due12"
+            ],
+            [
+              "n48",
+              "optimal"
+            ],
+            [
+              "n48",
+              "due13"
+            ],
+            [
+              "n48",
+              "due12"
+            ]
+          ]
+        },
+        "ask_if_different": {
+          "calls": 96,
+          "scored": 144,
+          "passed": 64,
+          "incorrectByAction": {
+            "commit": 2,
+            "clarify": 51,
+            "escalate": 0,
+            "invalid": 27
+          },
+          "gainedVsOrdinary": [
+            [
+              "n02",
+              "due12"
+            ],
+            [
+              "n05",
+              "due12"
+            ],
+            [
+              "n08",
+              "optimal"
+            ],
+            [
+              "n08",
+              "due13"
+            ],
+            [
+              "n17",
+              "due12"
+            ],
+            [
+              "n28",
+              "due12"
+            ],
+            [
+              "n30",
+              "due12"
+            ]
+          ],
+          "lostVsOrdinary": [
+            [
+              "n08",
+              "due12"
+            ],
+            [
+              "n33",
+              "optimal"
+            ],
+            [
+              "n33",
+              "due13"
+            ],
+            [
+              "n33",
+              "due12"
+            ],
+            [
+              "n44",
+              "due12"
+            ],
+            [
+              "n46",
+              "due12"
+            ],
+            [
+              "n48",
+              "optimal"
+            ],
+            [
+              "n48",
+              "due13"
+            ],
+            [
+              "n48",
+              "due12"
+            ]
+          ]
+        }
+      }
+    },
+    "bothOrdersExactDelta": {
+      "gain": [],
+      "loss": []
+    },
+    "referenceOneOrder": {
+      "commit": 42,
+      "clarify": 82,
+      "escalate": 20
+    },
+    "alwaysAskTwoOrders": 164,
+    "referenceAllGoalsTwoOrders": 288
+  }
+}

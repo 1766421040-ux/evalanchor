@@ -1,0 +1,13 @@
+{
+  "id": "calendar-transfer-v1",
+  "origin": "Follow-up after both first-study representations managed only 1/48 exact sets under both orders. The 48 original messages are now development material. Do not count them in the new test.",
+  "design": "A separate author was given the eight windows, time semantics, allowed condition types and existing multi-window sets to avoid. Use 16 pairs of new messages. Eight singleton conditions necessarily reuse the old outcome, the other eight must introduce new sets. New pair text must stay hidden from the intervention designer until source lock.",
+  "A": "Exact first-study interval-only question. Assign a new frozen permutation for each pair and reverse it. At most 32 tokens.",
+  "B": "Generate one line of constraints, then KEEP and the set of letters. At most 96 tokens, both menu orders.",
+  "B_prime": "Reuse B with zero new calls. Evaluate its first line instead of its KEEP field, including both orders. B and B_prime require termination and exactly two lines. Each field is scored separately. Also report the subset with both nonempty predictions.",
+  "C": "One call without any menu, returning only a constraint line. Host applies it to the eight windows. At most 96 tokens. No duplicate or synthetic second-order score.",
+  "primary": "Exact candidate set for each of the 32 new messages in the first shuffled order, for A, B, B_prime and C. Compare C vs A and B_prime vs B on matched items. Also report both forms jointly, novel sets separately and all observed reverse-order results.",
+  "downstream": "Same three objectives, controller, independent numeric validator and invalid-output treatment as before. Each prediction is used for three decisions. Report incorrect commitments, over-clarification, unnecessary escalation and always-clarify baseline. Include identity and paired changes rather than significance tests.",
+  "spend": "Run 160 new-test calls (32 times 5). Then, separately, run C on all original 48 diagnostic messages. Exactly 208 new calls. Alternate trial order by rotating the five conditions, no feedback, retries, outside tools or label repair. Same Qwen3-14B 4-bit weights and no-thinking greedy inference as the preceding study.",
+  "limitations": "A vs C changes the prompt, examples, output format, decoding budget and location of enumeration. Only B vs B_prime shares the identical model output. This is a closed-world trial on one workshop, not parsing arbitrary constraints or solving schedules with the language model."
+}

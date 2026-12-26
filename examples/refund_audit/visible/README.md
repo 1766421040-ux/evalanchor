@@ -2,7 +2,7 @@
 
 11 份公开航空模拟文件共 1,600 次运行，原始字段存在格式差异。按预先约定的完整推理标记口径，能把 302 条最终答复绑定到具体退款，186 条有两次 AI 复核共同确认的金额。全量模型读对 182 条。先运行语境规则、只把未解决且带有美元价格的答复交给模型，所需调用从 302 次降到 88 次。两种方法的读数和弃答在这批回复上逐条相同，**仍然有错**。
 
-[下载交互页，展开“补充实验”](../demo.html?raw=1) · [设计](design.json) · [最终答复构造](panel.py) · [输入与金额约束](interface.py) · [模型记录](evidence/generations.json) · [逐组计数](evidence/summary.json)
+[下载交互页，展开“补充实验”](../demo.html?raw=1) · [换八份日志再测](../transfer/README.md) · [设计](design.json) · [最终答复构造](panel.py) · [输入与金额约束](interface.py) · [模型记录](evidence/generations.json) · [逐组计数](evidence/summary.json)
 
 ## 为什么直接匹配金额会误报
 

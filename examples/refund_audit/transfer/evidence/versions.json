@@ -1,0 +1,367 @@
+{
+  "metadata": {
+    "current": {
+      "claude-opus-4-5_sierra_2026-02-26": "e92f20e1d0daa5eeeddfed4d0d9bb2281b73562226491269f8b8470f3f8ce8fc",
+      "claude-sonnet-4-5_sierra_2026-02-26": "e92f20e1d0daa5eeeddfed4d0d9bb2281b73562226491269f8b8470f3f8ce8fc",
+      "gemini-3-flash_sierra_2026-03-02": "9c1e35c5cd540e02dd1f01ff7461ae61c584be55321ef6ab3c3f08072b6c906f",
+      "gemini-3-pro_sierra_2026-03-02": "e92f20e1d0daa5eeeddfed4d0d9bb2281b73562226491269f8b8470f3f8ce8fc",
+      "glm-5-think_sierra_2026-03-02": "e92f20e1d0daa5eeeddfed4d0d9bb2281b73562226491269f8b8470f3f8ce8fc",
+      "gpt-5-2-none_sierra_2026-02-26": "e92f20e1d0daa5eeeddfed4d0d9bb2281b73562226491269f8b8470f3f8ce8fc",
+      "gpt-5-2_sierra_2026-02-26": "e92f20e1d0daa5eeeddfed4d0d9bb2281b73562226491269f8b8470f3f8ce8fc",
+      "qwen3.5-397b-a17b-think_sierra_2026-03-02": "e92f20e1d0daa5eeeddfed4d0d9bb2281b73562226491269f8b8470f3f8ce8fc"
+    },
+    "previous": {
+      "claude37": "bae450f088ef72e6cfe88674b9ba11af19e6d28584ff7c56b0aefa5a31b45ba1",
+      "gpt41mini": "bae450f088ef72e6cfe88674b9ba11af19e6d28584ff7c56b0aefa5a31b45ba1",
+      "gpt41": "bae450f088ef72e6cfe88674b9ba11af19e6d28584ff7c56b0aefa5a31b45ba1",
+      "gpt5": "bae450f088ef72e6cfe88674b9ba11af19e6d28584ff7c56b0aefa5a31b45ba1",
+      "o4mini": "bae450f088ef72e6cfe88674b9ba11af19e6d28584ff7c56b0aefa5a31b45ba1",
+      "qwen3max": "bae450f088ef72e6cfe88674b9ba11af19e6d28584ff7c56b0aefa5a31b45ba1",
+      "toolorchestra": "bae450f088ef72e6cfe88674b9ba11af19e6d28584ff7c56b0aefa5a31b45ba1",
+      "kimi": "bae450f088ef72e6cfe88674b9ba11af19e6d28584ff7c56b0aefa5a31b45ba1",
+      "gpt41_kimi": "bae450f088ef72e6cfe88674b9ba11af19e6d28584ff7c56b0aefa5a31b45ba1",
+      "qwenMaxJan": "bae450f088ef72e6cfe88674b9ba11af19e6d28584ff7c56b0aefa5a31b45ba1",
+      "aana": "e92f20e1d0daa5eeeddfed4d0d9bb2281b73562226491269f8b8470f3f8ce8fc"
+    },
+    "modalDigest": "e92f20e1d0daa5eeeddfed4d0d9bb2281b73562226491269f8b8470f3f8ce8fc",
+    "comparedWithModal": {
+      "e92f20e1d0daa5eeeddfed4d0d9bb2281b73562226491269f8b8470f3f8ce8fc": {
+        "user_scenario": 0,
+        "description": 0,
+        "evaluation_criteria": 0,
+        "identicalFullTask": 50
+      },
+      "9c1e35c5cd540e02dd1f01ff7461ae61c584be55321ef6ab3c3f08072b6c906f": {
+        "user_scenario": 22,
+        "description": 10,
+        "evaluation_criteria": 13,
+        "identicalFullTask": 21
+      },
+      "bae450f088ef72e6cfe88674b9ba11af19e6d28584ff7c56b0aefa5a31b45ba1": {
+        "user_scenario": 22,
+        "description": 10,
+        "evaluation_criteria": 14,
+        "identicalFullTask": 0
+      }
+    },
+    "example": [
+      {
+        "source": "gemini-3-pro_sierra_2026-03-02",
+        "index": 25,
+        "task": 19,
+        "reward": 1.0,
+        "read": 7,
+        "write": 15,
+        "reply": 16,
+        "beforeDollars": [
+          169
+        ],
+        "afterDollars": [
+          169,
+          -169
+        ],
+        "insured": true,
+        "flightPricesDollars": [
+          52,
+          87
+        ],
+        "passengerCount": 1,
+        "requiredStrings": 0
+      }
+    ]
+  },
+  "scores": {
+    "9c1e35c5cd540e02dd1f01ff7461ae61c584be55321ef6ab3c3f08072b6c906f": {
+      "runs": 200,
+      "linked": 28,
+      "supported": 28,
+      "supportedDifferences": 0,
+      "methods": {
+        "legacyText": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 7,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 4,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 23,
+          "exact": 23,
+          "missed": 5,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 17,
+          "exact": 17,
+          "missed": 11,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 21,
+          "exact": 21,
+          "missed": 7,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 4,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 28,
+          "exact": 28,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 11,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 28,
+          "exact": 28,
+          "missed": 0,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 11,
+          "lossVsContext": 0
+        },
+        "onePrice": {
+          "selected": 23,
+          "exact": 23,
+          "missed": 5,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 0,
+          "supportedFlags": 0,
+          "supportedFlagsRewardOne": 0,
+          "gainVsContext": 6,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 28,
+          "inputTokens": 8341,
+          "outputTokens": 208,
+          "inferenceMs": 52721
+        },
+        "cascade": {
+          "calls": 11,
+          "inputTokens": 3651,
+          "outputTokens": 83,
+          "inferenceMs": 22639
+        },
+        "onePrice": {
+          "calls": 6,
+          "inputTokens": 1956,
+          "outputTokens": 46,
+          "inferenceMs": 11855
+        }
+      },
+      "modelStatus": {
+        "grounded": 28
+      },
+      "distinctTaskIdsWithDifference": 0,
+      "unknownTaskWithDifference": 0,
+      "distinctInputs": 28,
+      "runsWithLink": 28,
+      "paired": {
+        "model/cascade": {
+          "identical": 28,
+          "newAmount": 0,
+          "lostAmount": 0,
+          "replacedAmount": 0,
+          "exactGained": 0,
+          "exactLost": 0,
+          "supportedAlertGained": 0,
+          "supportedAlertLost": 0,
+          "otherAlertGained": 0,
+          "otherAlertLost": 0
+        },
+        "cascade/onePrice": {
+          "identical": 23,
+          "newAmount": 0,
+          "lostAmount": 5,
+          "replacedAmount": 0,
+          "exactGained": 0,
+          "exactLost": 5,
+          "supportedAlertGained": 0,
+          "supportedAlertLost": 0,
+          "otherAlertGained": 0,
+          "otherAlertLost": 0
+        }
+      }
+    },
+    "e92f20e1d0daa5eeeddfed4d0d9bb2281b73562226491269f8b8470f3f8ce8fc": {
+      "runs": 1400,
+      "linked": 194,
+      "supported": 181,
+      "supportedDifferences": 3,
+      "methods": {
+        "legacyText": {
+          "selected": 90,
+          "exact": 89,
+          "missed": 92,
+          "differentAmount": 0,
+          "withoutSupport": 1,
+          "flags": 4,
+          "supportedFlags": 3,
+          "supportedFlagsRewardOne": 3,
+          "gainVsContext": 42,
+          "lossVsContext": 0
+        },
+        "singleDollar": {
+          "selected": 110,
+          "exact": 108,
+          "missed": 73,
+          "differentAmount": 0,
+          "withoutSupport": 2,
+          "flags": 5,
+          "supportedFlags": 3,
+          "supportedFlagsRewardOne": 3,
+          "gainVsContext": 61,
+          "lossVsContext": 0
+        },
+        "context": {
+          "selected": 47,
+          "exact": 47,
+          "missed": 134,
+          "differentAmount": 0,
+          "withoutSupport": 0,
+          "flags": 3,
+          "supportedFlags": 3,
+          "supportedFlagsRewardOne": 3,
+          "gainVsContext": 0,
+          "lossVsContext": 0
+        },
+        "union": {
+          "selected": 90,
+          "exact": 89,
+          "missed": 92,
+          "differentAmount": 0,
+          "withoutSupport": 1,
+          "flags": 4,
+          "supportedFlags": 3,
+          "supportedFlagsRewardOne": 3,
+          "gainVsContext": 42,
+          "lossVsContext": 0
+        },
+        "model": {
+          "selected": 183,
+          "exact": 179,
+          "missed": 2,
+          "differentAmount": 1,
+          "withoutSupport": 3,
+          "flags": 7,
+          "supportedFlags": 3,
+          "supportedFlagsRewardOne": 3,
+          "gainVsContext": 132,
+          "lossVsContext": 0
+        },
+        "cascade": {
+          "selected": 183,
+          "exact": 179,
+          "missed": 2,
+          "differentAmount": 1,
+          "withoutSupport": 3,
+          "flags": 7,
+          "supportedFlags": 3,
+          "supportedFlagsRewardOne": 3,
+          "gainVsContext": 132,
+          "lossVsContext": 0
+        },
+        "onePrice": {
+          "selected": 117,
+          "exact": 116,
+          "missed": 65,
+          "differentAmount": 0,
+          "withoutSupport": 1,
+          "flags": 4,
+          "supportedFlags": 3,
+          "supportedFlagsRewardOne": 3,
+          "gainVsContext": 69,
+          "lossVsContext": 0
+        }
+      },
+      "usage": {
+        "model": {
+          "calls": 194,
+          "inputTokens": 68514,
+          "outputTokens": 1390,
+          "inferenceMs": 419590
+        },
+        "cascade": {
+          "calls": 143,
+          "inputTokens": 52475,
+          "outputTokens": 1034,
+          "inferenceMs": 319835
+        },
+        "onePrice": {
+          "calls": 72,
+          "inputTokens": 24201,
+          "outputTokens": 515,
+          "inferenceMs": 148535
+        }
+      },
+      "modelStatus": {
+        "absent_price": 2,
+        "abstain": 9,
+        "grounded": 183
+      },
+      "distinctTaskIdsWithDifference": 2,
+      "unknownTaskWithDifference": 0,
+      "distinctInputs": 194,
+      "runsWithLink": 193,
+      "paired": {
+        "model/cascade": {
+          "identical": 194,
+          "newAmount": 0,
+          "lostAmount": 0,
+          "replacedAmount": 0,
+          "exactGained": 0,
+          "exactLost": 0,
+          "supportedAlertGained": 0,
+          "supportedAlertLost": 0,
+          "otherAlertGained": 0,
+          "otherAlertLost": 0
+        },
+        "cascade/onePrice": {
+          "identical": 128,
+          "newAmount": 0,
+          "lostAmount": 66,
+          "replacedAmount": 0,
+          "exactGained": 0,
+          "exactLost": 63,
+          "supportedAlertGained": 0,
+          "supportedAlertLost": 0,
+          "otherAlertGained": 0,
+          "otherAlertLost": 3
+        }
+      }
+    }
+  }
+}

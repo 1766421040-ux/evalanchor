@@ -1,0 +1,58 @@
+[
+  {
+    "name": "claude-opus-4-5_sierra_2026-02-26",
+    "file": "claude-opus-4-5_high_airline_gpt-5.2_4trials.json",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/2f6c259b85fb6ced67f75ed3d0f8becae6d3dea6/web/leaderboard/public/submissions/claude-opus-4-5_sierra_2026-02-26/trajectories/claude-opus-4-5_high_airline_gpt-5.2_4trials.json",
+    "gitBlob": "b4b5d0a368b9cc1e87034ade71792f60928fd81f",
+    "bytes": 19870992
+  },
+  {
+    "name": "claude-sonnet-4-5_sierra_2026-02-26",
+    "file": "claude-sonnet-4-5_enabled_airline_gpt-5.2_4trials.json",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/2f6c259b85fb6ced67f75ed3d0f8becae6d3dea6/web/leaderboard/public/submissions/claude-sonnet-4-5_sierra_2026-02-26/trajectories/claude-sonnet-4-5_enabled_airline_gpt-5.2_4trials.json",
+    "gitBlob": "88188238edf5230db158ade347ebc16ebc31caf4",
+    "bytes": 15733531
+  },
+  {
+    "name": "gemini-3-flash_sierra_2026-03-02",
+    "file": "geminiflash-airline.json",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/2f6c259b85fb6ced67f75ed3d0f8becae6d3dea6/web/leaderboard/public/submissions/gemini-3-flash_sierra_2026-03-02/trajectories/geminiflash-airline.json",
+    "gitBlob": "b53935d4e3d1c2f662c5bb0fdaee1dafb7cf1fba",
+    "bytes": 32180641
+  },
+  {
+    "name": "gemini-3-pro_sierra_2026-03-02",
+    "file": "geminipro-airline.json",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/2f6c259b85fb6ced67f75ed3d0f8becae6d3dea6/web/leaderboard/public/submissions/gemini-3-pro_sierra_2026-03-02/trajectories/geminipro-airline.json",
+    "gitBlob": "19940e39906363e822c70a237544e085acfdbe21",
+    "bytes": 32414404
+  },
+  {
+    "name": "glm-5-think_sierra_2026-03-02",
+    "file": "glm-5_enabled_airline_gpt-5.2_4trials.json",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/2f6c259b85fb6ced67f75ed3d0f8becae6d3dea6/web/leaderboard/public/submissions/glm-5-think_sierra_2026-03-02/trajectories/glm-5_enabled_airline_gpt-5.2_4trials.json",
+    "gitBlob": "aad8267ea39752078b0a9f1d962ba1f537491bf5",
+    "bytes": 17731279
+  },
+  {
+    "name": "gpt-5-2-none_sierra_2026-02-26",
+    "file": "gpt-5.2_none_airline_gpt-5.2_4trials.json",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/2f6c259b85fb6ced67f75ed3d0f8becae6d3dea6/web/leaderboard/public/submissions/gpt-5-2-none_sierra_2026-02-26/trajectories/gpt-5.2_none_airline_gpt-5.2_4trials.json",
+    "gitBlob": "349af64c2833200897249a9289b4e0d4e4f583de",
+    "bytes": 14016801
+  },
+  {
+    "name": "gpt-5-2_sierra_2026-02-26",
+    "file": "gpt-5.2_high_airline_gpt-5.2_4trials.json",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/2f6c259b85fb6ced67f75ed3d0f8becae6d3dea6/web/leaderboard/public/submissions/gpt-5-2_sierra_2026-02-26/trajectories/gpt-5.2_high_airline_gpt-5.2_4trials.json",
+    "gitBlob": "80db107dab84845c008c73acecb7a5e5cdcc88d2",
+    "bytes": 13809245
+  },
+  {
+    "name": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+    "file": "qwen3.5-397b-a17b_enabled_airline_gpt-5.2_4trials.json",
+    "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/2f6c259b85fb6ced67f75ed3d0f8becae6d3dea6/web/leaderboard/public/submissions/qwen3.5-397b-a17b-think_sierra_2026-03-02/trajectories/qwen3.5-397b-a17b_enabled_airline_gpt-5.2_4trials.json",
+    "gitBlob": "19a4b657e51d29a9093dbd8d1124c4c198de7bdd",
+    "bytes": 30157029
+  }
+]

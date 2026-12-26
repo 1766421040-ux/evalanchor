@@ -2,7 +2,7 @@
 
 在 2025 年的 τ² 航空任务 30 里，工具回执增加了一笔 **414 美元**的退款，助手却把总额说成 61 或 207 美元，上游仍给了 1 分。此前在 o4-mini 找到两条这样的记录。这次换四份文件复核，GPT-4.1 mini 也各出现一次。四次都在**同一道模拟题**里，不能当成四道题或真实客诉。
 
-[下载交互页](demo.html?raw=1) · [检查自己的模拟日志](scan.md) · [仅读最终答复的模型实验](visible/README.md) · [原始实验设计](plan.json) · [文件与摘要](sources.json) · [逐条坐标](evidence/audit.json) · [全部计数](evidence/summary.json)
+[下载交互页](demo.html?raw=1) · [检查自己的模拟日志](scan.md) · [仅读最终答复的模型实验](visible/README.md) · [在八份后续文件中复测](transfer/README.md) · [原始实验设计](plan.json) · [文件与摘要](sources.json) · [逐条坐标](evidence/audit.json) · [全部计数](evidence/summary.json)
 
 ![在新文件中选择通过原评分的两条差异，核对美分与原始位置](preview.png)
 

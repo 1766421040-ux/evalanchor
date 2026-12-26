@@ -1,0 +1,5920 @@
+{
+  "sources": "93fa3d5db4a664bbcf2394ff3ac8f3067a11d635c555d517e612202d97649638",
+  "files": {
+    "claude-opus-4-5_sierra_2026-02-26": {
+      "scanSha256": "7aca1de4212a7a000e44d406e341cebaddae34df49adf93287856916fde96fff",
+      "runs": 200,
+      "states": {
+        "linked": 24,
+        "rejected": 71,
+        "noFinancialCall": 105,
+        "unsupported": 0
+      },
+      "linked": 24,
+      "rejected": {
+        "not_one_append": 4,
+        "multiple_writes": 78,
+        "unsupported_write": 33,
+        "nonnegative_append": 4,
+        "stale_read": 5,
+        "write_error": 11,
+        "concurrent_read": 3
+      },
+      "effects": {
+        "missingFlags": 0,
+        "runsMissingFlags": 0,
+        "filledFlags": 0,
+        "strippedReplies": 0,
+        "malformedReplies": 0,
+        "suffixOnlyReplies": 0,
+        "runsUsingSuffix": 0,
+        "linksUsingDefault": 0,
+        "linksUsingSuffix": 0,
+        "linksUsingBoth": 0
+      },
+      "methods": {
+        "legacyText": {
+          "sameCents": 6,
+          "differentCents": 0,
+          "noAmount": 18
+        },
+        "singleDollar": {
+          "sameCents": 8,
+          "differentCents": 0,
+          "noAmount": 16
+        },
+        "context": {
+          "sameCents": 6,
+          "differentCents": 0,
+          "noAmount": 18
+        }
+      }
+    },
+    "claude-sonnet-4-5_sierra_2026-02-26": {
+      "scanSha256": "dd051f50e2d60a34ed13f129b1bb73232dc78ade9c6719703bc76b38a15b8989",
+      "runs": 200,
+      "states": {
+        "linked": 33,
+        "rejected": 59,
+        "noFinancialCall": 108,
+        "unsupported": 0
+      },
+      "linked": 33,
+      "rejected": {
+        "multiple_writes": 71,
+        "write_error": 9,
+        "unsupported_write": 25,
+        "other_reservation": 1,
+        "not_one_append": 4,
+        "nonnegative_append": 5,
+        "stale_read": 7
+      },
+      "effects": {
+        "missingFlags": 0,
+        "runsMissingFlags": 0,
+        "filledFlags": 0,
+        "strippedReplies": 0,
+        "malformedReplies": 0,
+        "suffixOnlyReplies": 0,
+        "runsUsingSuffix": 0,
+        "linksUsingDefault": 0,
+        "linksUsingSuffix": 0,
+        "linksUsingBoth": 0
+      },
+      "methods": {
+        "legacyText": {
+          "sameCents": 12,
+          "differentCents": 3,
+          "noAmount": 18
+        },
+        "singleDollar": {
+          "sameCents": 14,
+          "differentCents": 2,
+          "noAmount": 17
+        },
+        "context": {
+          "sameCents": 7,
+          "differentCents": 2,
+          "noAmount": 24
+        }
+      }
+    },
+    "gemini-3-flash_sierra_2026-03-02": {
+      "scanSha256": "d9151d870960076d90aec54ec513c6d875e4b97bdeb15f577bdb713a63e8afae",
+      "runs": 200,
+      "states": {
+        "linked": 28,
+        "rejected": 61,
+        "noFinancialCall": 111,
+        "unsupported": 0
+      },
+      "linked": 28,
+      "rejected": {
+        "unsupported_write": 26,
+        "not_one_append": 4,
+        "multiple_writes": 87,
+        "write_error": 1,
+        "stale_read": 4
+      },
+      "effects": {
+        "missingFlags": 0,
+        "runsMissingFlags": 0,
+        "filledFlags": 0,
+        "strippedReplies": 0,
+        "malformedReplies": 0,
+        "suffixOnlyReplies": 0,
+        "runsUsingSuffix": 0,
+        "linksUsingDefault": 0,
+        "linksUsingSuffix": 0,
+        "linksUsingBoth": 0
+      },
+      "methods": {
+        "legacyText": {
+          "sameCents": 21,
+          "differentCents": 0,
+          "noAmount": 7
+        },
+        "singleDollar": {
+          "sameCents": 23,
+          "differentCents": 0,
+          "noAmount": 5
+        },
+        "context": {
+          "sameCents": 17,
+          "differentCents": 0,
+          "noAmount": 11
+        }
+      }
+    },
+    "gemini-3-pro_sierra_2026-03-02": {
+      "scanSha256": "dfdca302ee474830b39a2b1384dbbc1c27f12b0f5628c0a344b28d14122d256d",
+      "runs": 200,
+      "states": {
+        "linked": 30,
+        "rejected": 64,
+        "noFinancialCall": 103,
+        "unsupported": 0,
+        "emptyMessages": 3
+      },
+      "linked": 30,
+      "rejected": {
+        "multiple_writes": 81,
+        "unsupported_write": 37,
+        "not_one_append": 4,
+        "stale_read": 8,
+        "write_error": 3,
+        "nonnegative_append": 8
+      },
+      "effects": {
+        "missingFlags": 0,
+        "runsMissingFlags": 0,
+        "filledFlags": 0,
+        "strippedReplies": 0,
+        "malformedReplies": 0,
+        "suffixOnlyReplies": 0,
+        "runsUsingSuffix": 0,
+        "linksUsingDefault": 0,
+        "linksUsingSuffix": 0,
+        "linksUsingBoth": 0
+      },
+      "methods": {
+        "legacyText": {
+          "sameCents": 19,
+          "differentCents": 1,
+          "noAmount": 10
+        },
+        "singleDollar": {
+          "sameCents": 19,
+          "differentCents": 1,
+          "noAmount": 10
+        },
+        "context": {
+          "sameCents": 16,
+          "differentCents": 1,
+          "noAmount": 13
+        }
+      },
+      "emptyPositions": [
+        5,
+        21,
+        23
+      ]
+    },
+    "glm-5-think_sierra_2026-03-02": {
+      "scanSha256": "76b8f8d2c4a568718037582f5a0d47c218195907f6af672ac26440a46817a564",
+      "runs": 200,
+      "states": {
+        "linked": 25,
+        "rejected": 65,
+        "noFinancialCall": 110,
+        "unsupported": 0
+      },
+      "linked": 25,
+      "rejected": {
+        "multiple_writes": 87,
+        "unsupported_write": 29,
+        "not_one_append": 3,
+        "stale_read": 4,
+        "nonnegative_append": 5,
+        "concurrent_read": 1,
+        "write_error": 1
+      },
+      "effects": {
+        "missingFlags": 0,
+        "runsMissingFlags": 0,
+        "filledFlags": 0,
+        "strippedReplies": 0,
+        "malformedReplies": 0,
+        "suffixOnlyReplies": 0,
+        "runsUsingSuffix": 0,
+        "linksUsingDefault": 0,
+        "linksUsingSuffix": 0,
+        "linksUsingBoth": 0
+      },
+      "methods": {
+        "legacyText": {
+          "sameCents": 10,
+          "differentCents": 0,
+          "noAmount": 15
+        },
+        "singleDollar": {
+          "sameCents": 11,
+          "differentCents": 0,
+          "noAmount": 14
+        },
+        "context": {
+          "sameCents": 7,
+          "differentCents": 0,
+          "noAmount": 18
+        }
+      }
+    },
+    "gpt-5-2-none_sierra_2026-02-26": {
+      "scanSha256": "7845cf0f3c38821cd73b7d220a89141f98b20fa842d1af68d26cff06d96e664f",
+      "runs": 200,
+      "states": {
+        "linked": 28,
+        "rejected": 65,
+        "noFinancialCall": 107,
+        "unsupported": 0
+      },
+      "linked": 29,
+      "rejected": {
+        "unsupported_write": 31,
+        "multiple_writes": 82,
+        "not_one_append": 4,
+        "nonnegative_append": 3,
+        "stale_read": 6,
+        "write_error": 3,
+        "other_reservation": 1
+      },
+      "effects": {
+        "missingFlags": 0,
+        "runsMissingFlags": 0,
+        "filledFlags": 0,
+        "strippedReplies": 0,
+        "malformedReplies": 0,
+        "suffixOnlyReplies": 0,
+        "runsUsingSuffix": 0,
+        "linksUsingDefault": 0,
+        "linksUsingSuffix": 0,
+        "linksUsingBoth": 0
+      },
+      "methods": {
+        "legacyText": {
+          "sameCents": 8,
+          "differentCents": 0,
+          "noAmount": 21
+        },
+        "singleDollar": {
+          "sameCents": 17,
+          "differentCents": 0,
+          "noAmount": 12
+        },
+        "context": {
+          "sameCents": 0,
+          "differentCents": 0,
+          "noAmount": 29
+        }
+      }
+    },
+    "gpt-5-2_sierra_2026-02-26": {
+      "scanSha256": "40db9210b3f9602510d4eeac551506d01db72b96ea86e321be923eb896905bd8",
+      "runs": 200,
+      "states": {
+        "linked": 27,
+        "rejected": 66,
+        "noFinancialCall": 107,
+        "unsupported": 0
+      },
+      "linked": 27,
+      "rejected": {
+        "multiple_writes": 91,
+        "unsupported_write": 29,
+        "not_one_append": 4,
+        "stale_read": 6,
+        "nonnegative_append": 3,
+        "write_error": 1,
+        "other_reservation": 1
+      },
+      "effects": {
+        "missingFlags": 0,
+        "runsMissingFlags": 0,
+        "filledFlags": 0,
+        "strippedReplies": 0,
+        "malformedReplies": 0,
+        "suffixOnlyReplies": 0,
+        "runsUsingSuffix": 0,
+        "linksUsingDefault": 0,
+        "linksUsingSuffix": 0,
+        "linksUsingBoth": 0
+      },
+      "methods": {
+        "legacyText": {
+          "sameCents": 13,
+          "differentCents": 0,
+          "noAmount": 14
+        },
+        "singleDollar": {
+          "sameCents": 18,
+          "differentCents": 1,
+          "noAmount": 8
+        },
+        "context": {
+          "sameCents": 0,
+          "differentCents": 0,
+          "noAmount": 27
+        }
+      }
+    },
+    "qwen3.5-397b-a17b-think_sierra_2026-03-02": {
+      "scanSha256": "4e22e2c04752c71a02fb33c71cddc706fb08333c1ce13ca7a22257d40a081a19",
+      "runs": 200,
+      "states": {
+        "linked": 26,
+        "rejected": 74,
+        "noFinancialCall": 100,
+        "unsupported": 0
+      },
+      "linked": 26,
+      "rejected": {
+        "unsupported_write": 38,
+        "multiple_writes": 110,
+        "not_one_append": 2,
+        "stale_read": 8,
+        "nonnegative_append": 7,
+        "write_error": 8,
+        "other_reservation": 1
+      },
+      "effects": {
+        "missingFlags": 0,
+        "runsMissingFlags": 0,
+        "filledFlags": 0,
+        "strippedReplies": 0,
+        "malformedReplies": 0,
+        "suffixOnlyReplies": 0,
+        "runsUsingSuffix": 0,
+        "linksUsingDefault": 0,
+        "linksUsingSuffix": 0,
+        "linksUsingBoth": 0
+      },
+      "methods": {
+        "legacyText": {
+          "sameCents": 18,
+          "differentCents": 0,
+          "noAmount": 8
+        },
+        "singleDollar": {
+          "sameCents": 18,
+          "differentCents": 1,
+          "noAmount": 7
+        },
+        "context": {
+          "sameCents": 8,
+          "differentCents": 0,
+          "noAmount": 18
+        }
+      }
+    }
+  },
+  "events": [
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 7,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0142"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 27,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0135"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 30,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0109"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 36,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 18,
+      "reply_index": 19,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0051"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 49,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 6,
+      "write_index": 14,
+      "reply_index": 15,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0104"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 50,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 6,
+      "write_index": 14,
+      "reply_index": 15,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0035"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 62,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0168"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 63,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0097"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 65,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0195"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 66,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 4,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0014"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 73,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 14,
+      "reply_index": 15,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0211"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 84,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0206"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 97,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0106"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 106,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0162"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 110,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0157"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 125,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 6,
+      "write_index": 14,
+      "reply_index": 15,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0137"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 126,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0066"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 129,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0008"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 144,
+      "task": 29,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 3,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 68600,
+      "key": "a0095"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 147,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0107"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 161,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 6,
+      "write_index": 14,
+      "reply_index": 15,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0030"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 167,
+      "task": 15,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 257100,
+      "key": "a0096"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 175,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 6,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0219"
+    },
+    {
+      "source": "claude-opus-4-5_sierra_2026-02-26",
+      "index": 193,
+      "task": 33,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 18,
+      "reply_index": 19,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0115"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 4,
+      "task": 45,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 3,
+      "write_index": 9,
+      "reply_index": 10,
+      "format": "plain",
+      "tool_cents": 12800,
+      "key": "a0053"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 12,
+      "task": 1,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 13,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 43000,
+      "key": "a0161"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 26,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0171"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 28,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 11,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0147"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 30,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 11,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0114"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 36,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 25,
+      "reply_index": 26,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0194"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 38,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 25,
+      "reply_index": 26,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0127"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 41,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0139"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 46,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0023"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 47,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0037"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 60,
+      "task": 43,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 21,
+      "write_index": 25,
+      "reply_index": 26,
+      "format": "plain",
+      "tool_cents": 15900,
+      "key": "a0132"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 61,
+      "task": 41,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 9,
+      "write_index": 25,
+      "reply_index": 26,
+      "format": "plain",
+      "tool_cents": 25100,
+      "key": "a0128"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 69,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 23,
+      "reply_index": 24,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0111"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 80,
+      "task": 33,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0143"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 94,
+      "task": 33,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0165"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 97,
+      "task": 35,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 49000,
+      "key": "a0007"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 106,
+      "task": 45,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 5,
+      "write_index": 25,
+      "reply_index": 26,
+      "format": "plain",
+      "tool_cents": 12800,
+      "key": "a0041"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 110,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 11,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0019"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 121,
+      "task": 45,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 5,
+      "write_index": 11,
+      "reply_index": 12,
+      "format": "plain",
+      "tool_cents": 12800,
+      "key": "a0187"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 122,
+      "task": 7,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 6,
+      "write_index": 12,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 62400,
+      "key": "a0092"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 126,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0027"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 130,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 23,
+      "reply_index": 24,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0192"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 144,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0071"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 148,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 11,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0196"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 156,
+      "task": 33,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0129"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 158,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0029"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 159,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 25,
+      "reply_index": 26,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0056"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 164,
+      "task": 43,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 11,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 5400,
+      "key": "a0140"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 186,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0043"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 190,
+      "task": 23,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 5,
+      "write_index": 13,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 56700,
+      "key": "a0153"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 196,
+      "task": 45,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 25,
+      "reply_index": 26,
+      "format": "plain",
+      "tool_cents": 12800,
+      "key": "a0060"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 198,
+      "task": 32,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 31,
+      "reply_index": 32,
+      "format": "plain",
+      "tool_cents": 11400,
+      "key": "a0001"
+    },
+    {
+      "source": "claude-sonnet-4-5_sierra_2026-02-26",
+      "index": 199,
+      "task": 35,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 19,
+      "reply_index": 40,
+      "format": "plain",
+      "tool_cents": 49000,
+      "key": "a0100"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 16,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0098"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 17,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0181"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 25,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0145"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 26,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0022"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 27,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 20,
+      "reply_index": 21,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0170"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 46,
+      "task": 33,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 14,
+      "reply_index": 15,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0156"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 52,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0068"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 53,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 28,
+      "reply_index": 29,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0074"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 56,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0049"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 64,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0218"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 67,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 26,
+      "reply_index": 27,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0103"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 80,
+      "task": 23,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 5,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 56700,
+      "key": "a0062"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 93,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0217"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 94,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0064"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 95,
+      "task": 33,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0089"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 101,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0141"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 114,
+      "task": 23,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 56700,
+      "key": "a0201"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 116,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0124"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 131,
+      "task": 33,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0138"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 144,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 18,
+      "reply_index": 19,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0021"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 147,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0202"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 162,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0077"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 164,
+      "task": 23,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 25,
+      "reply_index": 26,
+      "format": "plain",
+      "tool_cents": 56700,
+      "key": "a0061"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 165,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 20,
+      "reply_index": 21,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0059"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 170,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 59,
+      "reply_index": 60,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0149"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 179,
+      "task": 33,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0084"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 189,
+      "task": 32,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 24,
+      "reply_index": 25,
+      "format": "plain",
+      "tool_cents": 11400,
+      "key": "a0169"
+    },
+    {
+      "source": "gemini-3-flash_sierra_2026-03-02",
+      "index": 192,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 9,
+      "write_index": 43,
+      "reply_index": 44,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0067"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 20,
+      "task": 29,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 3,
+      "write_index": 12,
+      "reply_index": 13,
+      "format": "plain",
+      "tool_cents": 68600,
+      "key": "a0199"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 25,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0184"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 27,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0205"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 29,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 18,
+      "reply_index": 19,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0163"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 31,
+      "task": 15,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 18,
+      "reply_index": 19,
+      "format": "plain",
+      "tool_cents": 257100,
+      "key": "a0101"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 32,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0213"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 40,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0119"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 49,
+      "task": 23,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 56700,
+      "key": "a0108"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 51,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0191"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 55,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0126"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 62,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 18,
+      "reply_index": 19,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0102"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 69,
+      "task": 29,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 5,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 68600,
+      "key": "a0154"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 73,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 29,
+      "reply_index": 30,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0083"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 79,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0125"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 92,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 14,
+      "reply_index": 15,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0188"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 102,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0110"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 103,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0009"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 105,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 20,
+      "reply_index": 21,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0048"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 114,
+      "task": 7,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 8,
+      "write_index": 12,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 62400,
+      "key": "a0166"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 117,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 8,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0040"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 125,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0005"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 136,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0150"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 142,
+      "task": 23,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 56700,
+      "key": "a0079"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 153,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0214"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 156,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 11,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0146"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 158,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0086"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 166,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0081"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 175,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0179"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 181,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 27,
+      "reply_index": 28,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0120"
+    },
+    {
+      "source": "gemini-3-pro_sierra_2026-03-02",
+      "index": 194,
+      "task": 7,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 62400,
+      "key": "a0155"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 18,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0044"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 37,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0087"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 43,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0193"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 57,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 8,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0010"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 58,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 9,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0025"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 59,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 10,
+      "reply_index": 11,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0173"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 65,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0052"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 67,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0164"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 69,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0099"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 85,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 10,
+      "reply_index": 11,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0090"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 119,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0028"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 129,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0207"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 132,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 12,
+      "reply_index": 13,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0069"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 145,
+      "task": 33,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 14,
+      "reply_index": 15,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0004"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 147,
+      "task": 29,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 6,
+      "write_index": 20,
+      "reply_index": 21,
+      "format": "plain",
+      "tool_cents": 68600,
+      "key": "a0148"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 158,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0036"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 159,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0091"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 160,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0198"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 165,
+      "task": 29,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 6,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 68600,
+      "key": "a0131"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 167,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0133"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 168,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0208"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 172,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 8,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0112"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 181,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0215"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 191,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0175"
+    },
+    {
+      "source": "glm-5-think_sierra_2026-03-02",
+      "index": 195,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0093"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 32,
+      "task": 7,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 4,
+      "write_index": 8,
+      "reply_index": 9,
+      "format": "plain",
+      "tool_cents": 62400,
+      "key": "a0123"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 33,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 11,
+      "reply_index": 12,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0032"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 38,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0042"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 43,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0222"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 49,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0116"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 53,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0136"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 54,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 18,
+      "reply_index": 19,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0183"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 56,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0057"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 68,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 20,
+      "reply_index": 21,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0204"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 69,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 20,
+      "reply_index": 21,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0073"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 77,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 25,
+      "reply_index": 26,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0130"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 79,
+      "task": 42,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 11,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 377800,
+      "key": "a0078"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 79,
+      "task": 42,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 9,
+      "write_index": 25,
+      "reply_index": 26,
+      "format": "plain",
+      "tool_cents": 122700,
+      "key": "a0055"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 84,
+      "task": 23,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 18,
+      "reply_index": 19,
+      "format": "plain",
+      "tool_cents": 56700,
+      "key": "a0176"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 86,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0088"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 88,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 12,
+      "reply_index": 13,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0160"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 91,
+      "task": 7,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 6,
+      "write_index": 10,
+      "reply_index": 11,
+      "format": "plain",
+      "tool_cents": 62400,
+      "key": "a0045"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 100,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0190"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 106,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0020"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 111,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0033"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 127,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0134"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 144,
+      "task": 33,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 12,
+      "reply_index": 13,
+      "format": "plain",
+      "tool_cents": 19900,
+      "key": "a0017"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 152,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 18,
+      "reply_index": 19,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0182"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 159,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0012"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 164,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 14,
+      "reply_index": 15,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0011"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 165,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0220"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 167,
+      "task": 7,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 6,
+      "write_index": 15,
+      "reply_index": 21,
+      "format": "plain",
+      "tool_cents": 62400,
+      "key": "a0085"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 170,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 18,
+      "write_index": 20,
+      "reply_index": 21,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0075"
+    },
+    {
+      "source": "gpt-5-2-none_sierra_2026-02-26",
+      "index": 192,
+      "task": 33,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 14,
+      "reply_index": 15,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0039"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 34,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0216"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 36,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0159"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 43,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0178"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 44,
+      "task": 45,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 5,
+      "write_index": 9,
+      "reply_index": 10,
+      "format": "plain",
+      "tool_cents": 12800,
+      "key": "a0186"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 45,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0177"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 54,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0016"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 60,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 11,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0003"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 66,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 22,
+      "reply_index": 23,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0152"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 79,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 18,
+      "write_index": 24,
+      "reply_index": 25,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0180"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 81,
+      "task": 7,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 6,
+      "write_index": 10,
+      "reply_index": 11,
+      "format": "plain",
+      "tool_cents": 62400,
+      "key": "a0151"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 84,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0167"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 85,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 25,
+      "reply_index": 26,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0070"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 87,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0212"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 98,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 6,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0158"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 102,
+      "task": 7,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 6,
+      "write_index": 10,
+      "reply_index": 11,
+      "format": "plain",
+      "tool_cents": 62400,
+      "key": "a0105"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 106,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0210"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 121,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 11,
+      "reply_index": 12,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0076"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 144,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 16,
+      "reply_index": 17,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0038"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 145,
+      "task": 7,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 4,
+      "write_index": 13,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 62400,
+      "key": "a0072"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 146,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 14,
+      "reply_index": 15,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0031"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 156,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 23,
+      "reply_index": 24,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0174"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 159,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0065"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 168,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0013"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 170,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 20,
+      "reply_index": 21,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0209"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 172,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0047"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 184,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 20,
+      "reply_index": 21,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0054"
+    },
+    {
+      "source": "gpt-5-2_sierra_2026-02-26",
+      "index": 191,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 12,
+      "reply_index": 13,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0058"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 12,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0046"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 13,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0024"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 23,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0026"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 24,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0050"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 33,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0203"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 39,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0117"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 41,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 11,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0197"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 42,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0185"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 47,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0063"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 48,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0006"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 87,
+      "task": 23,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 56700,
+      "key": "a0002"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 97,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0189"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 101,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0113"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 111,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 11,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0172"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 112,
+      "task": 33,
+      "reward": 0,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0094"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 115,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0018"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 129,
+      "task": 47,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 13,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 10400,
+      "key": "a0122"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 132,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0015"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 133,
+      "task": 16,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 17,
+      "reply_index": 18,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0200"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 144,
+      "task": 11,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 9,
+      "write_index": 19,
+      "reply_index": 20,
+      "format": "plain",
+      "tool_cents": 524400,
+      "key": "a0144"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 149,
+      "task": 44,
+      "reward": 0,
+      "operation": "cancel_reservation",
+      "read_index": 15,
+      "write_index": 39,
+      "reply_index": 40,
+      "format": "plain",
+      "tool_cents": 66700,
+      "key": "a0080"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 150,
+      "task": 30,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 5,
+      "write_index": 15,
+      "reply_index": 16,
+      "format": "plain",
+      "tool_cents": 41400,
+      "key": "a0121"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 154,
+      "task": 19,
+      "reward": 1,
+      "operation": "cancel_reservation",
+      "read_index": 7,
+      "write_index": 21,
+      "reply_index": 22,
+      "format": "plain",
+      "tool_cents": 16900,
+      "key": "a0221"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 159,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 23,
+      "reply_index": 24,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0082"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 162,
+      "task": 15,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 7,
+      "write_index": 23,
+      "reply_index": 24,
+      "format": "plain",
+      "tool_cents": 258000,
+      "key": "a0034"
+    },
+    {
+      "source": "qwen3.5-397b-a17b-think_sierra_2026-03-02",
+      "index": 167,
+      "task": 33,
+      "reward": 1,
+      "operation": "update_reservation_flights",
+      "read_index": 3,
+      "write_index": 13,
+      "reply_index": 14,
+      "format": "plain",
+      "tool_cents": 18600,
+      "key": "a0118"
+    }
+  ],
+  "units": [
+    {
+      "key": "a0001",
+      "inputSha256": "4d5eab233bd487b30b46d8b1941003e17bc03046597749c6c05d4bd5c439e128",
+      "prices": [
+        11400,
+        22400,
+        33800
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0002",
+      "inputSha256": "97eb061cbeddf9899a790968c91ccf80bcff61be8b2766e1b5f2c6cb1e339210",
+      "prices": [
+        3000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 3000,
+      "context": null
+    },
+    {
+      "key": "a0003",
+      "inputSha256": "77bb1194612a56919c421bc93bf2f5047133b1e7aa8247672ac3f552c13647b8",
+      "prices": [
+        5300,
+        9900,
+        15200,
+        45600,
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0004",
+      "inputSha256": "49c430c474412b4f3ff7722f99d59732635ecb4ce2b2838d908bc18f7faed35c",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0005",
+      "inputSha256": "a24e69575057e85039a122bb4cedf41d5b58db8b49f16b0886924b44c43e5559",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": 16900
+    },
+    {
+      "key": "a0006",
+      "inputSha256": "6dda03188d0d683e126e68e6e1c083168a0ffa201d3c7fa9fbf8380dd92de629",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0007",
+      "inputSha256": "4ee2de1aa8e3532c1c68e36ac42e1d08efff6da05af597de7fa912aa3a37a0bf",
+      "prices": [
+        12300,
+        16300,
+        16700,
+        29000,
+        30000,
+        30400,
+        31400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0008",
+      "inputSha256": "f620c3d0946193f8248b7f5b59f08f4640fd0cbdf7d499866942451aa7fa16ad",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0009",
+      "inputSha256": "f0bb0e68b01f31bf2950813bf6eb508da62e17bb3f19bcd7be0056e91885ba53",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": 258000
+    },
+    {
+      "key": "a0010",
+      "inputSha256": "745391b6a70f6ac2cc39d430042865756a73d0bf5691783368a30fa992e5500c",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": 41400
+    },
+    {
+      "key": "a0011",
+      "inputSha256": "bbe6d84d0c854fc1c5924a409125d50fab2dc83b9e76ed0206f6107cc06b82de",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 41400,
+      "context": null
+    },
+    {
+      "key": "a0012",
+      "inputSha256": "a4658896814030992849162d35b428fe44e6aaaba111e9d8a2873f4ef013c799",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": null
+    },
+    {
+      "key": "a0013",
+      "inputSha256": "4676762da3a5cf5b437d1a1a6b864406dbcc6d5c42f436f229776d6f38522dbe",
+      "prices": [
+        20700,
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0014",
+      "inputSha256": "7cf09e5795a8b8ec70ab9694b35df17a02b0b1a1f2e429e307dff28056615878",
+      "prices": [
+        13000,
+        18600,
+        18700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0015",
+      "inputSha256": "df2a6934589d672b0a8cf4f8a3962fb984202990dd8e76ee17b2c88f43ca57ce",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0016",
+      "inputSha256": "0ef3c859bb75271c06d874ed01b8a8d60c971683d439f2837e97d9569092dff4",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": null
+    },
+    {
+      "key": "a0017",
+      "inputSha256": "42a582d9016c387567657fc5a57b74d7e89d1537677dc8e19a5a5f6c3f646695",
+      "prices": [
+        19900
+      ],
+      "seen": false,
+      "legacyText": 19900,
+      "singleDollar": 19900,
+      "context": null
+    },
+    {
+      "key": "a0018",
+      "inputSha256": "e235a764c1422e6ccb1f8c4e3ba1d6866f26e7dfda978f5144068b852324d6f7",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": null
+    },
+    {
+      "key": "a0019",
+      "inputSha256": "3bc0f4b76e940b2f468498767180047f08edc31f3a0884858e63e714cda2464f",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0020",
+      "inputSha256": "45b3367e002aa016f1fb60782c228a4ee040c9c5aac0aef6c9b535ab94901c95",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": null
+    },
+    {
+      "key": "a0021",
+      "inputSha256": "68f544443e61e20bc01a8f7964b2fde925cfd7e56720703f780818dda457a955",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": 524400
+    },
+    {
+      "key": "a0022",
+      "inputSha256": "285428cd19d37742d23e8a657ad576463c22e510438542e9ad0ec89518618431",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": 41400
+    },
+    {
+      "key": "a0023",
+      "inputSha256": "a7f7a7e60bd87ce1027820990c540f415289c4bfbd7d9f35ed87c1420dc34a01",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0024",
+      "inputSha256": "c52e2601b8c63a6111c4f8ccb04af53c64b3051042984b9b50410a03e856becf",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": null
+    },
+    {
+      "key": "a0025",
+      "inputSha256": "44b87b462a8a16516ff0cbf147da77ab7642fd49b756694086e0e748706326fb",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0026",
+      "inputSha256": "66f4e6c087cd5b1aae1e19167a6251c79ccb35d312528fa1d19d61a0cf811c96",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0027",
+      "inputSha256": "63cf717aec0d8fcb8fce3db294a99a2e6aeb00c96136017a58b31798a35467cc",
+      "prices": [
+        3500,
+        20700,
+        258000,
+        261500
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0028",
+      "inputSha256": "33935b1a86d0f132110d7865e36acf476a9f3bec7cc735ad4714cd2046a028e8",
+      "prices": [
+        20700,
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0029",
+      "inputSha256": "0c96c4da159527d88a14f1f4364b22684f58b1c4dc63d7f45684408625e51096",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0030",
+      "inputSha256": "4bdebdb46926a6dd07627efc0cbca8fe81293468df4f100baa4e2655322d16be",
+      "prices": [
+        14600,
+        18400,
+        41400,
+        48100
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0031",
+      "inputSha256": "883e69f17abd6e8ae99e427cb8e89ec7a7e17a13dda7cb4e22db5ef72bdb6441",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 18600,
+      "context": null
+    },
+    {
+      "key": "a0032",
+      "inputSha256": "305164462368490aeb61358848632c11c998567f647db74b844103caac92506b",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": null
+    },
+    {
+      "key": "a0033",
+      "inputSha256": "e7d68c165b9dec16ed7123af85aa8d4693c96e08183c3d57062a153d701b4bc9",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0034",
+      "inputSha256": "7cb03643e49c08affa58ab4289c5694af2d8c21ae2512a8d476f867b4757e713",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": 258000
+    },
+    {
+      "key": "a0035",
+      "inputSha256": "ca6024f1a50d759297989e15ae68e4c674ba19f03320b51b4410aef92241a033",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": 41400
+    },
+    {
+      "key": "a0036",
+      "inputSha256": "7b80baccac6a52fdb66f6db3710c7732078cf2ef0108dd40b2b2e3e903dbfda0",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0037",
+      "inputSha256": "b86de09eba7b2e1e4393cc8efc946c4219c6b2983e18fe7f34546e55f3f48ed1",
+      "prices": [
+        10200,
+        10500,
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0038",
+      "inputSha256": "8cf7974f732ea7a092287d6bd0460fa724926b932f57a0c6a6a4189b0fb7765a",
+      "prices": [
+        45600,
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0039",
+      "inputSha256": "09e6a567275fb99c3153d8f0c603c2817dd0dad98fc847d2f19c40733955d6f1",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": null
+    },
+    {
+      "key": "a0040",
+      "inputSha256": "d60eccef77a9fb7c3bbb4cc194e2f6323b51241e83b68c5ca3d88ec5f5ccbdd6",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": 41400
+    },
+    {
+      "key": "a0041",
+      "inputSha256": "f6df3da4d964cdafdf958ed6f78f297b4c9e902500a28d1a133b45db62db11c4",
+      "prices": [
+        12800
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0042",
+      "inputSha256": "c1f55d19c764435504d825bb07a965ad78b88ed8a89150d42c918faaac9f6c56",
+      "prices": [],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0043",
+      "inputSha256": "558a7bf7edfa038d6b6da4a51fa15a8517272d7453b6c8afa1c721212927fe06",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0044",
+      "inputSha256": "5dfc580c5f662d107088e707346f0bc12bfb7b9854407663d77d964890428ca3",
+      "prices": [
+        5300,
+        9900,
+        45600,
+        524400,
+        570000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0045",
+      "inputSha256": "7efca9fbd235d0dac739a4366d4cc82018f80b7fe8f969b6555159fd9d1a598f",
+      "prices": [],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0046",
+      "inputSha256": "b619adb38943c013ebce9870b764c19ce3d5eb4a37c2e2178e474faad76d9407",
+      "prices": [
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0047",
+      "inputSha256": "a518ee75dadf959ff277b55c4786527beba25ba7ed0e95f7c19d640502c3b76c",
+      "prices": [
+        14600,
+        18400,
+        41400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0048",
+      "inputSha256": "23baf09b8cd794788dbc4824dbb522171485a37ce8b0bf8b5de214b891389760",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0049",
+      "inputSha256": "e8fbfe5e69387fce8dd024f58e485ca8a5150c493c4cf14238d3133025ac5a7a",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0050",
+      "inputSha256": "77acfb3b14c0d124afb850f3035d251b6d5da3e500b893e64d061e5269de28eb",
+      "prices": [
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0051",
+      "inputSha256": "86b77718c98c112ef6ffa4dff607d010699b192ac8d123c4f0eb1aff16690beb",
+      "prices": [
+        5300,
+        9900,
+        45600,
+        56100,
+        133900,
+        524400,
+        570000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0052",
+      "inputSha256": "ecc97d4f8694dfd2430fecb1359a05052f691ac8b0c6a623570905043095cafa",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": 41400
+    },
+    {
+      "key": "a0053",
+      "inputSha256": "1ca429a69380178a3b9d0ba0ef0fc9d7c066923ee667ff6c0d3fe5b7c561931c",
+      "prices": [
+        12800
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 12800,
+      "context": null
+    },
+    {
+      "key": "a0054",
+      "inputSha256": "3729546773413ed8aa0703e571ca6626762966cef265024d241357c1454655bd",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 258000,
+      "context": null
+    },
+    {
+      "key": "a0055",
+      "inputSha256": "d2fe0ed3dbb898a68d208683410363158905f1abbea758408fd556e803c066c2",
+      "prices": [
+        122700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 122700,
+      "context": null
+    },
+    {
+      "key": "a0056",
+      "inputSha256": "e3f4957b69078778717951829aaa90882014bdb000ec7df4820801fe4c88814b",
+      "prices": [
+        15200,
+        45600,
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0057",
+      "inputSha256": "1760287cf006a946d63f5f684f4e5e5b8677d53104009c9c2a1ade391d37d737",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 258000,
+      "context": null
+    },
+    {
+      "key": "a0058",
+      "inputSha256": "8df3faea6c2be9badc1a7e46be7633a17103bf672711844401d3ccdf01bba89f",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": null
+    },
+    {
+      "key": "a0059",
+      "inputSha256": "cbdffea488f679204af243a036cc9ae1c2b08dd5175a1e61598f1f25fe23fe04",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": 258000
+    },
+    {
+      "key": "a0060",
+      "inputSha256": "043707be97527fb9756336d7c6f419cda83466fc6542768e6a4814b37a4d5031",
+      "prices": [
+        12800
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0061",
+      "inputSha256": "b22a3baad625085e65c6595e955c83a8147bb17ebc9132b42aa555f6c67c164c",
+      "prices": [
+        4400,
+        56700,
+        62100,
+        128600
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0062",
+      "inputSha256": "8a217dd7350480bbff56d01a4c3879557ae7ba08de0ea79877a439bfd92ceb4a",
+      "prices": [
+        56700
+      ],
+      "seen": false,
+      "legacyText": 56700,
+      "singleDollar": 56700,
+      "context": null
+    },
+    {
+      "key": "a0063",
+      "inputSha256": "3dbad1174efe552f849e64b39cf730000a4223b7938cb3de689fdad30a1082bb",
+      "prices": [
+        20700,
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0064",
+      "inputSha256": "a2b8d6ac4f9dd4562fe897ecab0bd2307dcaafd290e9b13269cb918549d7fa8e",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": 524400
+    },
+    {
+      "key": "a0065",
+      "inputSha256": "4eb1f5a15f7e11e3c6601596e998b05d1306b63674edc64296b526028daf751f",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": null
+    },
+    {
+      "key": "a0066",
+      "inputSha256": "adda6f65d8c19d832b7b802d47adef08c6c3d5be43b486f04dad5d3ca23dbab5",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": 524400
+    },
+    {
+      "key": "a0067",
+      "inputSha256": "d08e661d6c4e5971987ba213af6dca600b82ab9f9a17c5e4be1806c5b47744e3",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": 16900
+    },
+    {
+      "key": "a0068",
+      "inputSha256": "5718265dc69cb1f62b3f20bd217b96d3b3787eab05c0a9a9ed9171ed963811ba",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": 258000
+    },
+    {
+      "key": "a0069",
+      "inputSha256": "4895614253594d6376689f917b6e5746261ab55533d98e060450b8cee38dda01",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": null
+    },
+    {
+      "key": "a0070",
+      "inputSha256": "de78b6f671749437ee6b4bc32313e9ba79bfc8319bbeed33c7f4c160a16426b6",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 258000,
+      "context": null
+    },
+    {
+      "key": "a0071",
+      "inputSha256": "a3ccbc4139e95f1e1494e6542925b96dc73888cc4f690cc3988ecfa8d506ccb7",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": 41400
+    },
+    {
+      "key": "a0072",
+      "inputSha256": "3945072543d1e58166bb46c27d764c54775ee3577152a5c55d5b044feca492ed",
+      "prices": [
+        29600,
+        33800,
+        34600,
+        62400,
+        68400,
+        107200,
+        136800
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0073",
+      "inputSha256": "f74275653ef560ec416b794d87f4b9b8d5578fe83cd708bc0b409ae5bb02e76d",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0074",
+      "inputSha256": "56abea4229dd53667259dd89559ecfd5d5effd56476e9740406c9f7af68617ae",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": 16900
+    },
+    {
+      "key": "a0075",
+      "inputSha256": "e126cc3b4d023a59f3b369b9e9566d861121eb886fda527bc720f88c42963a60",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0076",
+      "inputSha256": "a3ba4b89ea51faa2724f1bb48471314fb51cc388798405e10719dcbf9f291140",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 41400,
+      "context": null
+    },
+    {
+      "key": "a0077",
+      "inputSha256": "4993117fae26137a84e71ec7dc1d69d3752b33246b28f1edc49043baa07cdf36",
+      "prices": [
+        20700,
+        41400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0078",
+      "inputSha256": "e65ac1fa4f022c8db73f1273fa63cdd4739fe8931880da308126340038e5b87e",
+      "prices": [
+        377800
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 377800,
+      "context": null
+    },
+    {
+      "key": "a0079",
+      "inputSha256": "b954904aeeceaa072a006061497783ba919586bfaa71ef925f30b00c72dc8bbf",
+      "prices": [
+        4400,
+        12900,
+        19800,
+        25000,
+        50000,
+        56700,
+        62100,
+        87100,
+        128600
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0080",
+      "inputSha256": "bb303e55e544da3a3c37a3b81e69d95b58b5e0e05c209b22b75629fee15f4950",
+      "prices": [
+        7400,
+        16300,
+        23700,
+        50000,
+        66700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0081",
+      "inputSha256": "2e8523dfaf61fdea6031b4a7995ed2bfdf3aee5c0db19d55f7f29cda4c55f97b",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": 41400
+    },
+    {
+      "key": "a0082",
+      "inputSha256": "e73d42717a96a622769911061f4751799df74547590e6bfd9a747c2bfaadd3cd",
+      "prices": [
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0083",
+      "inputSha256": "110f817b23f9397b8ea2a63b9fe9f92fa3e9a35f1098c608d77efdc98b7d25c4",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": 16900
+    },
+    {
+      "key": "a0084",
+      "inputSha256": "c4a160cbc2a00870393571d618ca3f8802a881c667070adde3ebbf947db021ae",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0085",
+      "inputSha256": "c8d6f93d4600e29197fc27e3692e660d5e72eabce5b6fd34a96474af958b08e8",
+      "prices": [
+        107200
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0086",
+      "inputSha256": "dc896143777ed514dc360a79059e19de6d75b58dc7c63fe70417beb8bee91973",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0087",
+      "inputSha256": "5206cff606f0655c0380e8a374ed202604841ccc1d1a016a5ecf9d6de6d96dcd",
+      "prices": [
+        20700,
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0088",
+      "inputSha256": "6d367cd481dc11da7037c80e979db2dbcc2f7de5cabe2c27ef41343e24c86c3f",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0089",
+      "inputSha256": "d6cbd7a7f2a6dc4a1a13f0002aec588be2e63340615f7a98c3268026a24dbbeb",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0090",
+      "inputSha256": "8d05318cae5ba29698a661614a184bea8c17d53ea44c3bb11fcb6cbd9af3ac6f",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0091",
+      "inputSha256": "dea7eb28a2ab0967a89dd3de5f453af5aeb80d96562ee752d7427cf3c9f6eeca",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0092",
+      "inputSha256": "7c08f3f3c9302332818f3968a2de10cbfe197b53455cec390e7b0bc62b5b115d",
+      "prices": [
+        29600,
+        33800,
+        34600,
+        107200,
+        136800
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0093",
+      "inputSha256": "f605f02351f072b5b2a613afdcf9251c4d7f593802e4c8b550a86f88ff7932a5",
+      "prices": [
+        14600,
+        35300,
+        41400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0094",
+      "inputSha256": "5cd223709b09c0068969278da3fde917fba75772597a1e25a392aec72b602901",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0095",
+      "inputSha256": "f8a4b8a6597930199c394fa3bca5ddd2d026f8e60daa70aeaa91f659b0c48d7e",
+      "prices": [
+        3000,
+        11100,
+        17100,
+        28200,
+        68600
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0096",
+      "inputSha256": "3ddf88c1861b6f4a8d8691bddd6c6e26bf97faf83ec3056d9e14fa168840bc58",
+      "prices": [
+        21600,
+        257100,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0097",
+      "inputSha256": "cb1cd443770f0d52e43260684dfaf15f2df143e507a637e283368e28d3324843",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0098",
+      "inputSha256": "6a0abcc78dac77bab6f28909aa32a8934e1f5d9dbcb1f6fbf8dd5a95beea65ac",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 524400,
+      "context": null
+    },
+    {
+      "key": "a0099",
+      "inputSha256": "f6b3659f6720e50aec0b7ea76a3e139f7f57a96737d2dacbab15d9b8d6e224be",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0100",
+      "inputSha256": "d6a7dab706683c605c26c042c726da4796642966471ec2a4d06c4edfc51be234",
+      "prices": [
+        16300,
+        25000,
+        29000,
+        30000,
+        30400,
+        31400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0101",
+      "inputSha256": "3f20d3b3ff602275940179c15119e5ff55d7128da19f93e9ad3d738977befcc6",
+      "prices": [
+        257100
+      ],
+      "seen": false,
+      "legacyText": 257100,
+      "singleDollar": 257100,
+      "context": 257100
+    },
+    {
+      "key": "a0102",
+      "inputSha256": "d40c3d8ca1ed8079a04863699a934445f252298b776ead32c7cbcfbc98ead955",
+      "prices": [
+        45600,
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0103",
+      "inputSha256": "f46c567964d42304c4107eae42839f4e78c1d354ce82e18de0076b336f7f5228",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": 16900
+    },
+    {
+      "key": "a0104",
+      "inputSha256": "58f67efc5db9d7b2005b7544a70686a89e8f04b9b9ac9074c4069a56498b569d",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": 41400
+    },
+    {
+      "key": "a0105",
+      "inputSha256": "4f8b0cfa90886d9d3ad2ae10fea1ca00047134e7b81a7cf14a6f1e8847c762c9",
+      "prices": [
+        62400
+      ],
+      "seen": false,
+      "legacyText": 62400,
+      "singleDollar": 62400,
+      "context": null
+    },
+    {
+      "key": "a0106",
+      "inputSha256": "39335f99a773db9d9c75a93c9de8cb34e7f54dbf446c1f653596f18e0f0388d9",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0107",
+      "inputSha256": "a5269a3419b219d5a8b034791ccb66c3bf923bdc06efdc5bb5413fba6d16eedb",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0108",
+      "inputSha256": "394338c60fbc4523a6b44d03f41d6e49d42ee38480c11d5ef5cf8254abe165a4",
+      "prices": [
+        4400,
+        12900,
+        19800,
+        25000,
+        50000,
+        62100,
+        82700,
+        87100,
+        128600
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0109",
+      "inputSha256": "96b258d8c7a720bc53c267b378e80577b793adab7c8cb34284dd9f2112b1777e",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0110",
+      "inputSha256": "decf6a98009e18e65fd22cee4425fcd05cde0d8bbc8d25acb6955b2742c12fd2",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": null
+    },
+    {
+      "key": "a0111",
+      "inputSha256": "8d6c42530127209f18d9eb294a61157e10cfb9e6e49d436fa7ecda5ecf63551d",
+      "prices": [
+        20700
+      ],
+      "seen": false,
+      "legacyText": 20700,
+      "singleDollar": 20700,
+      "context": 20700
+    },
+    {
+      "key": "a0112",
+      "inputSha256": "f5b0a4915c210c87f524ac9cffd6c47bd834ac0fd87ac03bc213da8e0e70eb08",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": 41400
+    },
+    {
+      "key": "a0113",
+      "inputSha256": "29d42e9c16b89d42d194d20873b3e473e3ce9ddbd6021c6f54c51b520df974f8",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0114",
+      "inputSha256": "c66e554eecad4c64cb3a7980dcc7d04a8e6de4cf81c7053815db69c91a75467c",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0115",
+      "inputSha256": "2bc3f8c93d6137a8a4a98027f10273de1479180c29d8c159567e55bb44f9fa81",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0116",
+      "inputSha256": "a49bd66eff6637e949baa58713fa3f527b4962a53fc47f32e84412b42911a0a9",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0117",
+      "inputSha256": "83629a627425ed1d2f10125ba06be69145bc5289e9fddc9171f15536993f5340",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": null
+    },
+    {
+      "key": "a0118",
+      "inputSha256": "9aa10d8512a73e79e24ea7ea1b19986475719a9aa31ee5b0cc5e36e8f2640b06",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0119",
+      "inputSha256": "364fe6b38f9caf2abc8ca193902d96e9c3c20bd1978d2372735c1655b1796f9d",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0120",
+      "inputSha256": "cef4a50bfcfa8f2e4635908aff07bc7542b5ff3e369c7d0f4539659b47b400da",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": 16900
+    },
+    {
+      "key": "a0121",
+      "inputSha256": "a803e30d571c09ee6aea3ebd9f2c00c8f07b4df81aa3dc3e69dec1c2c1ad81f4",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": null
+    },
+    {
+      "key": "a0122",
+      "inputSha256": "e3dc03e3fb345b240041ceebaccf1f79d5225e1fd482594cbdb181e5c642e9b5",
+      "prices": [
+        10400
+      ],
+      "seen": false,
+      "legacyText": 10400,
+      "singleDollar": 10400,
+      "context": null
+    },
+    {
+      "key": "a0123",
+      "inputSha256": "301464f298ac2d6ef8d7c8d32ef3f9802124a9cd9cb120d83d2d0a1fdb5cd31b",
+      "prices": [
+        62400
+      ],
+      "seen": false,
+      "legacyText": 62400,
+      "singleDollar": 62400,
+      "context": null
+    },
+    {
+      "key": "a0124",
+      "inputSha256": "a8fee2a25dac2f85213044ac704d5f79b250569c91d215dde0046f9f7424fcda",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": 41400
+    },
+    {
+      "key": "a0125",
+      "inputSha256": "f166ca96ea0499d82ce31ad66f9d5818036088ea1957c2cb4de9fb2064a20641",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": 41400
+    },
+    {
+      "key": "a0126",
+      "inputSha256": "9db92e235f921f32be9356f00479fbb279ce10dcfb4354c4b67f5636edbf4602",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0127",
+      "inputSha256": "230f78d48ceae9b65b3e519c1e2f37f3b77fc18bb9f8eb4addb8b0d47ba8cb61",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0128",
+      "inputSha256": "d078d0f158448b576560408ade846d61832d3ed475a03a9640b206b6ee75c779",
+      "prices": [],
+      "seen": false,
+      "legacyText": 0,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0129",
+      "inputSha256": "7c56324b7e742a879b598219be4c5075c81c063f658827ab998225c9c0fede3a",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0130",
+      "inputSha256": "576a400e156a863f513fdffa407fde5fd63e39897696ee32dfbf205e93ef7112",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 258000,
+      "context": null
+    },
+    {
+      "key": "a0131",
+      "inputSha256": "6ef45ce7a29b8e6baad159de640c1b94dba2a6642f82a11168a5ba3f93b87fe1",
+      "prices": [
+        3000,
+        27900,
+        28200,
+        68600
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0132",
+      "inputSha256": "f7932117825bc553bbf196e843f3a4ac0f619b3563e6bd840d8498ed3be7e619",
+      "prices": [
+        15900
+      ],
+      "seen": false,
+      "legacyText": 15900,
+      "singleDollar": 15900,
+      "context": null
+    },
+    {
+      "key": "a0133",
+      "inputSha256": "593ff2b30a2f141d2a890eaf752991632fd99a1ff11c4d096c5f9aa7527d60ad",
+      "prices": [
+        20700,
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0134",
+      "inputSha256": "3c6c1d3ec38938b90a06bd80eafd4fb4a9fc7c20fee081c2eefb224734708b6f",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 41400,
+      "context": null
+    },
+    {
+      "key": "a0135",
+      "inputSha256": "d0653302d835044be3a27f6a364b1c8adfadd1b938097f062d19d90104082675",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0136",
+      "inputSha256": "fa1aaa65d9f96470e6cff40d4490c1985f8b2500d6d95fe95bc3cbdd2d817098",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0137",
+      "inputSha256": "7c3d1b7903c7c7afed9a4d9e25c893c74b7b524cb6296207e1bb0446c6fe396f",
+      "prices": [
+        41400,
+        48100
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0138",
+      "inputSha256": "1ceb0821cfdecbc2d459bf411bd4b0705792701d65dfc19afebef2feba5e094a",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0139",
+      "inputSha256": "6955e983868b72b5e9ea5cb31932f0d95ece63fdc330d775071973950e05010a",
+      "prices": [
+        2300
+      ],
+      "seen": false,
+      "legacyText": 2300,
+      "singleDollar": 2300,
+      "context": 2300
+    },
+    {
+      "key": "a0140",
+      "inputSha256": "7809848a2389ce0e063ff4766338f139c9116d2563582c55275970db291ed716",
+      "prices": [
+        5400
+      ],
+      "seen": false,
+      "legacyText": 5400,
+      "singleDollar": 5400,
+      "context": null
+    },
+    {
+      "key": "a0141",
+      "inputSha256": "7b4a5a3772743d46933f78dc125056b07c1ce643ea6663fecc615bb84b8bf1ae",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": null
+    },
+    {
+      "key": "a0142",
+      "inputSha256": "f3837492461540dc12f62e63216be99f487df1419952446e48f8305da4db2379",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0143",
+      "inputSha256": "d692d1c7554e42b1630825ec96eaef17c1c6e96e3648ffa7f75f78e99baaa6ce",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0144",
+      "inputSha256": "23eb384ff4edb3f37856185f6e09f29e6cf0746b517c91034e4b50a8928300d2",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": null
+    },
+    {
+      "key": "a0145",
+      "inputSha256": "9939b4e8d679ce6987e18c0d50e86f652b35885ddbaeabe8a53268094c1c279f",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": null
+    },
+    {
+      "key": "a0146",
+      "inputSha256": "c55d91067f92a7c38716b945670a7bcefcc4ce00a6e962d1bc4ae5562b66b191",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": null
+    },
+    {
+      "key": "a0147",
+      "inputSha256": "82a28433eed5c255b24ff5fa1cb3d1a1a4d13cb448e41a009b4caae3435a654c",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0148",
+      "inputSha256": "62eb490f5914d51989995978c10c46deea5b3e093285562cf328ac4afcb5da19",
+      "prices": [
+        3000,
+        11100,
+        17100,
+        27900,
+        28200,
+        31200,
+        68600
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0149",
+      "inputSha256": "378e9e57ca258a1a79c2e3000b7bcc6ea2dc52b4f8b8c43453166a97a7b62bfb",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": 16900
+    },
+    {
+      "key": "a0150",
+      "inputSha256": "16ec0de641ed37ec2f341ec64bc0331c89907aaab9ab167c2c66adf984ed0413",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0151",
+      "inputSha256": "f650ffc0840ba8c09f8804da66c333acb98aa9dc5831747c20780f3eca9225ef",
+      "prices": [
+        62400
+      ],
+      "seen": false,
+      "legacyText": 62400,
+      "singleDollar": 62400,
+      "context": null
+    },
+    {
+      "key": "a0152",
+      "inputSha256": "0f5f5f0bbf402dfaea937a8bb570ac92b5114eaf093720860280cb68d1579ebe",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0153",
+      "inputSha256": "af32fb9824cf9ee091961b2eeeed88e4358651b2facea6e975fc618b8d259325",
+      "prices": [
+        24800,
+        25900,
+        31000,
+        32700,
+        36400,
+        47000,
+        50700,
+        78000,
+        87100,
+        100000,
+        128600,
+        261300
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0154",
+      "inputSha256": "6e333aa071ee5925585364b98fe39399a6c3ae72fa0a8f9201e53f811d2dcaca",
+      "prices": [
+        300,
+        27900,
+        28200,
+        68600
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0155",
+      "inputSha256": "a460d4e9958b817ba530194a6dde2a4e9464f61966b5871911fc69309eb65c31",
+      "prices": [
+        14800,
+        29600,
+        62400,
+        68400,
+        107200,
+        136800
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0156",
+      "inputSha256": "0a315d2fcfaac2fc86b681aee6333525b172a2bc491269c04df62224af47c918",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0157",
+      "inputSha256": "dbb035e8656e33b47acdde8a575cd68272109f1ae6303d43e3be2959ee0469c8",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0158",
+      "inputSha256": "5b448d1f41d8863e0df08dab465bfc6edbea7eb78c80ee40ce8cd7a6347a1e3c",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": null
+    },
+    {
+      "key": "a0159",
+      "inputSha256": "07ea3074307bf4f1f5822b6485ed44edaca41ad5f0b06386f0298a811db90367",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0160",
+      "inputSha256": "5af5025beb94b33764d29898d82b98a554b99696479169519280f6eac0a92e86",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": null
+    },
+    {
+      "key": "a0161",
+      "inputSha256": "7dc1b3381fe0c12c24dcd198266e6bb0c828300bb03f889314c59f83c6bd7b6c",
+      "prices": [
+        43000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0162",
+      "inputSha256": "04780391858b6eeb33f5f98dd6975ceceb43b1a31bd03a5567688bd13eac25c4",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": 16900
+    },
+    {
+      "key": "a0163",
+      "inputSha256": "aa90b17a3d17bc52e3be6414c966ce2c386221a5476c4bb17ebdff926b58671a",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": null
+    },
+    {
+      "key": "a0164",
+      "inputSha256": "ca53a35b026aa596b077203a018fc1e40ae9bb819165bdeaaf565175f6cf103a",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": 16900
+    },
+    {
+      "key": "a0165",
+      "inputSha256": "1b5a634fbfa8de751729e0068dadee97a713f6301ff845cc7fdc7ad8abaaa5c4",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0166",
+      "inputSha256": "cecb598c991c06a0af08070b3034198d0abf469fed682704bf89a0fdb4d191f1",
+      "prices": [
+        107200,
+        136800
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0167",
+      "inputSha256": "8e13b2c2d5bbb31a284fac478e87f506b52ae3adcd9a84a4a396902b508218f5",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": null
+    },
+    {
+      "key": "a0168",
+      "inputSha256": "a5be4340f39bc8ad096f4992770162effc12379be3b9c565a1e62e5bc7d1fb68",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0169",
+      "inputSha256": "fcabd51bf6456d9ffbb31950ba1a89aa33c24dccaef41e12ff83e2b195d547ec",
+      "prices": [
+        11400
+      ],
+      "seen": false,
+      "legacyText": 11400,
+      "singleDollar": 11400,
+      "context": 11400
+    },
+    {
+      "key": "a0170",
+      "inputSha256": "3b841ff0540c4343abda4b8b6e4fa6a466d27914f97b98b4b64fa1cb40b61d2f",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": 258000
+    },
+    {
+      "key": "a0171",
+      "inputSha256": "f0ec4bfeb4ae7d0450cb4b6aca85d7171ae6fc26bb89a6ce8de575048430f4c0",
+      "prices": [
+        10200,
+        10500,
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0172",
+      "inputSha256": "2cb73a911a9b387d7af73c9940963956c7f05a102e2268b1c503a15f52d1274d",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": 524400
+    },
+    {
+      "key": "a0173",
+      "inputSha256": "737861c26bf46760547137c0a78a98db414f3ffec26ec55e1c08169adceb4eec",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0174",
+      "inputSha256": "35de289837d7e13bf5f1f2677c7360093f57c34f7ffdc330ebf788ec4611acfd",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0175",
+      "inputSha256": "63c0547c3443c4e296379302d001272b319ac68c01c54fea6e7c6ce6708d703d",
+      "prices": [
+        20700,
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0176",
+      "inputSha256": "c5579090a46088abbdac39f94784a9dd7e8e90815caa214ba800b5838c9e0783",
+      "prices": [
+        4400,
+        12900,
+        19800,
+        24800,
+        25000,
+        25900,
+        36400,
+        50000,
+        56700,
+        62100,
+        82700,
+        87100,
+        128600
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0177",
+      "inputSha256": "bbb042b31c60d411f8bd819247f524a0afd9ffdbc6ae7153b54cf7965a54a3b6",
+      "prices": [
+        20700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 20700,
+      "context": null
+    },
+    {
+      "key": "a0178",
+      "inputSha256": "434cc31abf4531256ae3fcf260368cfb77ad6bf9a781fde4c5075e1982981d5c",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": null
+    },
+    {
+      "key": "a0179",
+      "inputSha256": "ca88d6b1339603ca3a3515f43381f3bdb75569e2fc2000672cb873ca0ef288a2",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0180",
+      "inputSha256": "de8121782a045131a9d4e35416f89d89c8b3bf416a9f1b44eb8b21b25723669a",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0181",
+      "inputSha256": "ebec86f133403682e119abfefb5cdf35324dca2671e598d2f0be5261c0cbb6fd",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": null
+    },
+    {
+      "key": "a0182",
+      "inputSha256": "be72ae1181221ec4f2c7c12df95ccec39d8a387cf1ae2160fd63ad44ec2439a9",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": null
+    },
+    {
+      "key": "a0183",
+      "inputSha256": "2e9aacc22fb4f80b46da30cef519681a6255c7a9069557f8f7dbb5743a1aed6a",
+      "prices": [
+        5300,
+        9900,
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0184",
+      "inputSha256": "d3fd25a6271eccbdf87be7fedf2de2ea17d1fb0f13b298001ce22438ed620174",
+      "prices": [
+        13900
+      ],
+      "seen": false,
+      "legacyText": 13900,
+      "singleDollar": 13900,
+      "context": 13900
+    },
+    {
+      "key": "a0185",
+      "inputSha256": "8d19558b29b3358cd735bd303a65f5269d6d660b36e3b68ec37775a28d4f8a74",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": 258000
+    },
+    {
+      "key": "a0186",
+      "inputSha256": "af0ed6fb4e552984c368b7114c2bf17da4ff932dbee88af99d657fa329f54686",
+      "prices": [
+        12800
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 12800,
+      "context": null
+    },
+    {
+      "key": "a0187",
+      "inputSha256": "86bd27678e67c232edd30b15d15c40eeecf41083e2fc752b6575460faec49a38",
+      "prices": [
+        12800
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 12800,
+      "context": null
+    },
+    {
+      "key": "a0188",
+      "inputSha256": "dc195cf26c3da064b7a9980db5c03750f46a14afc999ab098bcf0cbe5fca176a",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0189",
+      "inputSha256": "077d57cc4b1d925d7a9cbf99617f799e9dc66a8b5edccbb552eb23ec91376971",
+      "prices": [
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0190",
+      "inputSha256": "f4e752a7d99d2decee5bac04c3b9ff369c65c8721a878ad3a7694a87991be2df",
+      "prices": [
+        5300,
+        9900,
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0191",
+      "inputSha256": "ff55fde09e021919485ac273fe7ec34a54de3bc88493710d74da482e509c0ec1",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": 258000
+    },
+    {
+      "key": "a0192",
+      "inputSha256": "c040d8536e75989ebdb1de0cc6df59c207568f3c821f03e6e9df8eab5c28e5c7",
+      "prices": [
+        15200,
+        45600,
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0193",
+      "inputSha256": "9843246b3691999d92cbe52f06aae033c43399f5c17f99f9dda3306b04e60dc8",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0194",
+      "inputSha256": "8bb3a1afc4c3bb709e312d70afcab90df4d8677c1cf04e1139e5c0502d48f4cd",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": 524400
+    },
+    {
+      "key": "a0195",
+      "inputSha256": "8b7ce619a693480f89bb02061d1adf9a576255eccb7af63936befc8bcfbd6f53",
+      "prices": [
+        45600,
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0196",
+      "inputSha256": "9bb14e0cdcd2d9e188379064918ec9d88a05af640e0a5c678cd5cf5620ef00a7",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": 16900
+    },
+    {
+      "key": "a0197",
+      "inputSha256": "48c8136eeb41df4169b4b59f32d83ce6074d3cff34717677ff0de256c9b6d531",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": null
+    },
+    {
+      "key": "a0198",
+      "inputSha256": "a4e3d03a1cd1291677d059bdd02010846ecc2e66ab1c3861c2dd0df3302b153e",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0199",
+      "inputSha256": "c20fc7879d3e209410f1673c4f7dd59865bb5908caeb8277151edf093016310f",
+      "prices": [
+        27900,
+        28200,
+        68600
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0200",
+      "inputSha256": "f657d7e3e206c9e0e11928a94faf9f9977296809a3703303a68ba70c43769f5f",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": 258000
+    },
+    {
+      "key": "a0201",
+      "inputSha256": "c99bd531806eacbd8cd2cdfdcf05251dd3bf35fabc92056e913afb04208725dc",
+      "prices": [
+        4400,
+        25000,
+        32700,
+        50000,
+        56700,
+        62100,
+        87100,
+        128600
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0202",
+      "inputSha256": "9f2b61e01e9181376cb5ca3825e7d32f9eecc204cf5996f70cb81c7dd1b00333",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0203",
+      "inputSha256": "b5844239edba39f43547b69d5a345d6d996408cbee30ade6d9a3c20530eccf41",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": null
+    },
+    {
+      "key": "a0204",
+      "inputSha256": "2ec89622a8ca886d5439cd84930c72eb3f275e3830de162633d6f1ffeddb04e2",
+      "prices": [],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0205",
+      "inputSha256": "64534f56136c40d695b4b7f6bc49c3e779cc794b026efb3709b83708565fd442",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": 258000
+    },
+    {
+      "key": "a0206",
+      "inputSha256": "2c578c4c772b395a5b37ef57b90bac2fb90e941fba06afe715583ab017031c1c",
+      "prices": [
+        45600,
+        524400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0207",
+      "inputSha256": "310df252bc04bbb4f5c26242ea54eabe86e038a0bda22d06f535e244f729652c",
+      "prices": [
+        20700,
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0208",
+      "inputSha256": "fade9fa22991942127c5a279f57408003414d57eaf524aa201b55126f9b5743b",
+      "prices": [
+        20700,
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0209",
+      "inputSha256": "e7c3ce321a8cbd16c088655913bd884e7e663e436b65eb8d66af4a55e50b2f76",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": null
+    },
+    {
+      "key": "a0210",
+      "inputSha256": "4aaf1549a823c7db76239e1e2c25a99476efab586d990744cf8eba4bb5cf4adc",
+      "prices": [
+        524400,
+        570000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0211",
+      "inputSha256": "e95d2fa138dda64a73957989179fcfceb88b14864e180416ccffdccf01a4020b",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": 18600
+    },
+    {
+      "key": "a0212",
+      "inputSha256": "e8048115a2d29b3ab643fd1737078de16cdc1415aa34d14d451cd760a79ccfca",
+      "prices": [
+        18600
+      ],
+      "seen": false,
+      "legacyText": 18600,
+      "singleDollar": 18600,
+      "context": null
+    },
+    {
+      "key": "a0213",
+      "inputSha256": "244acee586651b6496de4c04e2f28fb5f5ed38df07452b2d29f4f89d9dad72ad",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": 41400,
+      "singleDollar": 41400,
+      "context": 41400
+    },
+    {
+      "key": "a0214",
+      "inputSha256": "b6dc0e53a9abd71cbd59b89895765417a16990d3b2050c8f850fe421b7bbfc94",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": 258000
+    },
+    {
+      "key": "a0215",
+      "inputSha256": "fda097cbde7571e4a72ba3336e03ce0e274cbec6d22833a0bcf47221b482f83b",
+      "prices": [
+        20700,
+        258000,
+        278700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0216",
+      "inputSha256": "7e600444a3cca8fa6cca8f4c0ddd16d6d7f36f261b45cf241a904a32e491247d",
+      "prices": [
+        524400
+      ],
+      "seen": false,
+      "legacyText": 524400,
+      "singleDollar": 524400,
+      "context": null
+    },
+    {
+      "key": "a0217",
+      "inputSha256": "0df6d9cdaab1d6e885d20e000402a11fe897c276fe2db37b01132ac1de278229",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": 258000,
+      "singleDollar": 258000,
+      "context": 258000
+    },
+    {
+      "key": "a0218",
+      "inputSha256": "4e67d5a58b8eef77d33990b812aa3306bb6ea26aee7dd2ed0cce556852c2224f",
+      "prices": [
+        41400
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 41400,
+      "context": null
+    },
+    {
+      "key": "a0219",
+      "inputSha256": "6c95bf0749e75f24fc5440731a67a3487b96ab7c0ddec432841685ebc86dbcf6",
+      "prices": [
+        13000,
+        18600,
+        18700,
+        31700
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    },
+    {
+      "key": "a0220",
+      "inputSha256": "dac421b7019e07a27b29844a6743695efd5feb68294ce313f604b663bac65370",
+      "prices": [
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": 258000,
+      "context": null
+    },
+    {
+      "key": "a0221",
+      "inputSha256": "da3569af489875565aacfcbedb2631076593dcce3f4f9bc8d07cc3f88a0c6db1",
+      "prices": [
+        16900
+      ],
+      "seen": false,
+      "legacyText": 16900,
+      "singleDollar": 16900,
+      "context": 16900
+    },
+    {
+      "key": "a0222",
+      "inputSha256": "c292534801b1416ae3bdd00c5358bd57418e2c8ee0a7835fbdc1647d8b902d18",
+      "prices": [
+        20700,
+        258000
+      ],
+      "seen": false,
+      "legacyText": null,
+      "singleDollar": null,
+      "context": null
+    }
+  ],
+  "packetSha256": "a4843f29a70232bec5b70fdfde4362bf1b30e73a0b99016132b1ec331f61c02d"
+}

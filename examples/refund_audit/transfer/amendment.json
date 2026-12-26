@@ -1,0 +1,27 @@
+{
+  "created": "2026-12-26T04:44:11.771873+00:00",
+  "beforeSha256": "211dd6b5bf64d69f8927a466d5f8f107d1136ccf9b4345d042b74cac5c314e44",
+  "before": {
+    "created": "2026-12-26T04:39:22.863842+00:00",
+    "previous": "4d53b84e85ca6658713c55b59fa50e22c7e2de654a6a3bd3b855d2f6519f7b3a",
+    "previousInputs": "c1ce54a6d6e9f4239d8e5185a22f940c022fbd9e6f084257601a21b7a1b87abb",
+    "scanner": "4c94dd6c7b08e13b7148885b2ed4cb766e0236cad924a969b6d17a5f9c17a323",
+    "files": {
+      "check.py": "854e97b321cc011a0770f8b5f04ae3f669ed8ede7b70ddf5de11fb42c0fbfdb9",
+      "design.md": "3f740c768b2fe29ef5e662078c43ac704bb82f1e2ccfd750ca2fda5273e32e71",
+      "measure.py": "335bbef5e6d949d2ed39da1c0e086abfdfb5da91eda054d144bfb03156d643ca",
+      "selection.json": "7b2f09e6d4f8866489631b2d16f06dd2e8a20c57bd5dd9ac81bac8ebe4a5805f"
+    }
+  },
+  "edits": [
+    [
+      "from scan import scan",
+      "from transfer.empty import preserving_empty as scan"
+    ],
+    [
+      "(\"check.py\", \"design.md\", \"measure.py\", \"selection.json\")",
+      "(\"check.py\", \"design.md\", \"measure.py\", \"selection.json\", \"empty.py\", \"amendment.json\")"
+    ]
+  ],
+  "reason": "Initial preparation failed on an empty message list, before generating any model calls or review packets. A structure-only pass found three empty arrays in Gemini 3 Pro at zero-based indices 5, 21 and 23. Preserve empty positions as a separate state with original reward and no links. Run the same unmodified scanner on all other simulations and restore original indices. No rule, selection, text, prompt or metric change."
+}

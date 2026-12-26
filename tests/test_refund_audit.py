@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1] / "examples" / "refund_audit"
     ("visible/run_visible.py", "verify"),
     ("visible/reroute.py", "verify"),
     ("visible/review.py",),
+    ("transfer/check.py", "verify"),
+    ("transfer/versions.py",),
+    ("transfer/export_transfer.py",),
     ("export.py", "--check", str(ROOT / "demo.html")),
     ("-m", "unittest", "discover", "-s", str(ROOT)),
 ])

@@ -18,8 +18,7 @@
 export EVALANCHOR_PROJECT_DIR="$PWD"
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[test]'
-python -m pip install inspect-ai==0.3.286
+python -m pip install -e '.[test,inspect]'
 npm install --prefix .cache/promptfoo promptfoo@0.125.1 --no-audit --no-fund
 export PROMPTFOO_BIN="$EVALANCHOR_PROJECT_DIR/.cache/promptfoo/node_modules/.bin/promptfoo"
 export PROMPTFOO_PYTHON="$EVALANCHOR_PROJECT_DIR/.venv/bin/python"
@@ -31,7 +30,9 @@ python -m pytest tests/test_adapters.py -q
 
 `runs/integration-demo` 必须是新目录；若已存在，请在本页所有命令中一致替换为另一个新目录。依赖安装需要网络；安装后验证程序只使用本地 fixture。脚本不自动下载 npm 包，不调用模型 API。Promptfoo 遥测在验证进程中关闭。Inspect mock token usage 显式设为零，避免仅为 mock 下载 tokenizer；零是 fixture 标记，不能当成本或 token 测量。
 
-Inspect 0.3.286 的 macOS 默认数据目录位于用户 Library；本地验收脚本只把 `appdirs` 的 data/cache 路径重定向到输出目录 `.runtime`，并关闭控制服务与实时日志。这是验证环境的文件存储适配，不修改上游执行器、模型接口或评分代码，收据也保存了该说明。
+Inspect 0.3.286 的 ACP 适配器导入 `acp.helpers`。在已观察到的 `agent-client-protocol==1.1.0` 环境中，导入在运行第一个样本前即失败。可选依赖 `inspect` 和 CI 现在都使用 [原测试环境](../requirements-tested.txt)中的 0.12.1。可在新环境运行 `python -c 'from acp import helpers'` 单独检查。
+
+Inspect 0.3.286 在 macOS 默认写入用户 Library。本地验收脚本把 `appdirs` 的 data/cache 路径重定向到输出目录 `.runtime`，并关闭控制服务与实时日志。上游执行器、模型接口和评分代码保持不变，收据也保存了该说明。
 
 ## 导出 Inspect 任务并回导
 

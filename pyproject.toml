@@ -14,7 +14,8 @@ dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]
-inspect = ["inspect-ai>=0.3,<0.4"]
+# Inspect 0.3.286 imports acp.helpers, absent in agent-client-protocol 1.1.0.
+inspect = ["inspect-ai==0.3.286", "agent-client-protocol==0.12.1"]
 local = ["transformers>=4.49,<5", "torch>=2.5", "accelerate>=1"]
 build = ["build>=1,<2", "setuptools>=75", "wheel"]
 

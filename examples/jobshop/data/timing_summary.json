@@ -1,0 +1,133 @@
+{
+  "example": {
+    "submit": {
+      "median_total_ns": 74001,
+      "median_solver_ns": 0,
+      "median_commit_ns": 30083
+    },
+    "resolve": {
+      "median_total_ns": 390167,
+      "median_solver_ns": 322082,
+      "median_commit_ns": 28625
+    },
+    "feasibility": {
+      "median_total_ns": 212583,
+      "median_solver_ns": 101832,
+      "median_commit_ns": 28877
+    },
+    "bound": {
+      "median_total_ns": 435125,
+      "median_solver_ns": 294583,
+      "median_commit_ns": 29209
+    },
+    "certificate": {
+      "median_total_ns": 371417,
+      "median_solver_ns": 224709,
+      "median_commit_ns": 30123
+    },
+    "rounds_faster": 3
+  },
+  "development": {
+    "submit": {
+      "median_total_ns": 1158701,
+      "median_solver_ns": 0,
+      "median_commit_ns": 490830
+    },
+    "resolve": {
+      "median_total_ns": 6390341,
+      "median_solver_ns": 5189123,
+      "median_commit_ns": 513631
+    },
+    "feasibility": {
+      "median_total_ns": 3733789,
+      "median_solver_ns": 1992046,
+      "median_commit_ns": 489915
+    },
+    "bound": {
+      "median_total_ns": 7012377,
+      "median_solver_ns": 4473710,
+      "median_commit_ns": 504077
+    },
+    "certificate": {
+      "median_total_ns": 6621874,
+      "median_solver_ns": 4163042,
+      "median_commit_ns": 495991
+    },
+    "rounds_faster": 2
+  },
+  "evaluation": {
+    "submit": {
+      "median_total_ns": 3481448,
+      "median_solver_ns": 0,
+      "median_commit_ns": 1468574
+    },
+    "resolve": {
+      "median_total_ns": 18528112,
+      "median_solver_ns": 14937331,
+      "median_commit_ns": 1498758
+    },
+    "feasibility": {
+      "median_total_ns": 10866472,
+      "median_solver_ns": 5691457,
+      "median_commit_ns": 1446879
+    },
+    "bound": {
+      "median_total_ns": 19650619,
+      "median_solver_ns": 12320871,
+      "median_commit_ns": 1476875
+    },
+    "certificate": {
+      "median_total_ns": 19656492,
+      "median_solver_ns": 12237380,
+      "median_commit_ns": 1494706
+    },
+    "rounds_faster": 0
+  },
+  "all": {
+    "submit": {
+      "median_total_ns": 4691842,
+      "median_solver_ns": 0,
+      "median_commit_ns": 1976910
+    },
+    "resolve": {
+      "median_total_ns": 25188283,
+      "median_solver_ns": 20394211,
+      "median_commit_ns": 2020603
+    },
+    "feasibility": {
+      "median_total_ns": 15126690,
+      "median_solver_ns": 7793510,
+      "median_commit_ns": 1967045
+    },
+    "bound": {
+      "median_total_ns": 26830572,
+      "median_solver_ns": 16920873,
+      "median_commit_ns": 2013013
+    },
+    "certificate": {
+      "median_total_ns": 26714655,
+      "median_solver_ns": 16249380,
+      "median_commit_ns": 2033248
+    },
+    "rounds_faster": 0
+  },
+  "paired_evaluation": {
+    "groups": 48,
+    "solves_saved_per_group": {
+      "observed": 4.458333333333333,
+      "bootstrap": {
+        "mean": 4.456333333333333,
+        "p025": 3.7083333333333335,
+        "p975": 5.291666666666667
+      }
+    },
+    "wall_ns_saved_per_group": {
+      "observed": -17751.104166666668,
+      "bootstrap": {
+        "mean": -17688.412,
+        "p025": -29906.645833333332,
+        "p975": -5171.0625
+      }
+    }
+  }
+}

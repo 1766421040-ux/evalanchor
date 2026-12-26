@@ -44,3 +44,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Optional scheduling example
+
+The initial three-job example and its original schedule adapt [The Job Shop Problem](https://developers.google.com/optimization/scheduling/job_shop) by Google for Developers, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The example reorganizes operation start times, adds maintenance windows and simulates concurrent calendar changes. Google example code is not included. [OR-Tools](https://github.com/google/or-tools) is a separately installed, optional Apache-2.0 dependency for the independent solver check.

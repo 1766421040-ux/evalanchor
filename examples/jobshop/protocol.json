@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "title": "Reusing a schedule after a calendar revision",
+  "scope": "Synthetic job shop. Structured calendar updates, single-process deterministic CAS simulator, exact makespan objective. No language model, factory data, payment or external writes.",
+  "groups": {
+    "example": "Google OR-Tools 3-job shop, with authored downtime. The draft and history are fixed in example.json.",
+    "development_seeds_inclusive": [1701, 1716],
+    "evaluation_seeds_inclusive": [2601, 2648],
+    "random_jobs": "For each seed create random.Random(seed) and three jobs. For each job shuffle [0,1,2] then sample independent integer durations with randint(1,6), randint(1,6), randint(3,6) in that order.",
+    "selection": "Retain every group and each event. Never resample. No fitted components or model leaderboard."
+  },
+  "state": {
+    "clock": 4,
+    "time": "Integer start times, positive durations, nonpreemptive operations, half-open intervals. History is an optimal static schedule. Freeze every operation starting strictly before clock, including in-flight work. Do not start any other operation before clock.",
+    "target": "For generated jobs choose the machine with the greatest total unfinished (not yet started) duration. Break ties by smaller machine index. For the manual example use M1.",
+    "calendar": "b=max(clock, end of all frozen operations on target). Original target outage [b,b+3). Initial draft is a proven optimum on this calendar. All revised calendars below replace the whole list. The late event adds [H,H+2) on machine (target+1)%3 where H is 20+sum(all durations).",
+    "solver_tie_break": "Use deterministic first optimum found. A feasible warm hint wins ties.",
+    "commit": "Read latest runtime snapshot after first update (if present). Each subsequent update occurs between one decision and commit. Monotone version on every update including metadata-only refresh. Atomic version and legality check on every commit, at most two attempts. Stale attempt retries with its candidate and proof; illegal current-version attempt is rejected. No advance of the simulated clock."
+  },
+  "events": {
+    "unchanged": [],
+    "refresh": ["base"],
+    "late": ["base_plus_late"],
+    "shift_start": ["start_later"],
+    "early_end": ["end_earlier"],
+    "extension": ["end_later"],
+    "cancel": ["empty"],
+    "short_then_long": ["end_earlier", "end_later"],
+    "long_then_short": ["end_later", "end_earlier"],
+    "churn": ["end_earlier", "end_later", "start_later"]
+  },
+  "window_offsets": {"base":[0,3],"start_later":[1,3],"end_earlier":[0,2],"end_later":[0,4]},
+  "policies": {
+    "submit": "Resubmit the numeric draft regardless of new constraints. Commit guard still applies.",
+    "resolve": "Call the exact solver on every observed version change. Give it the last plan as a warm hint and use root bounding.",
+    "feasibility": "Call the same solver only if the previous plan violates new constraints.",
+    "bound": "Reuse a feasible plan only if its makespan equals a fresh lower bound. Otherwise call the same solver.",
+    "certificate": "First retain a proven optimum if it remains feasible and the new outage set contains the previous set. Otherwise use the bound policy."
+  },
+  "bench": {
+    "score": "For every calendar after freezing, enumerate machine order permutations independently to prove optimal makespan. Score accepted plans by independent feasibility and makespan. Report final plan optimal count over all cases, feasibility, rejected attempts, concurrency aborts, unsafe writes, avoidable extra makespan and solver calls. Include churn in all denominators. Track timing separately.",
+    "timing": "One untimed verification sweep plus seven measured paired rounds, deterministic cyclic order by task and round. One process, one thread. Wall nanoseconds include snapshot, decisions, feasibility, proof and solver, CAS and retry. Exclude initial draft generation, offline grading, serialization, network and model. Report medians of round totals and subcomponent timings.",
+    "bootstrap": "Resample whole evaluation groups with replacement 2000 times using seed 41071. Report paired 2.5th and 97.5th percentile intervals for solver calls avoided per 10 events and round-median total wall time saved per group relative to resolve. Describe sampling variation conditional on these runs only.",
+    "decision_rule": "Compare certificate with resolve on the fixed evaluation split. Accept time-saving hypothesis for this experiment only if it has no additional unsafe writes, no fewer feasible or optimal completions, and a lower median total wall time over seven rounds. If the paired group interval includes zero report timing as uncertain even then.",
+    "known_limit": "A lower bound strictly below the candidate does not imply suboptimality. Post-hoc reference optima are never inputs to a policy."
+  }
+}

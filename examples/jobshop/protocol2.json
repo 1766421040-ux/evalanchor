@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "status": "Post-hoc implementation diagnostic proposed after observing the first timing result. Retain phase 1 intact.",
+  "group_seeds_inclusive": [3401,3528],
+  "construction": "Same generated jobs, freeze at 4, same ten event variants, same two-attempt commit guard, exact solver and hint, all seeds retained.",
+  "variants": {
+    "resolve": "Frozen baseline from phase 1 with warm root pruning.",
+    "certificate": "Frozen reuse policy from phase 1 with outer feasibility, containment then lower-bound checks, and full checks on entry to solve.",
+    "subset_only": "Keep outer feasibility and containment but leave fresh lower-bound work to the solver.",
+    "subset_first": "Test cheap containment first. Recheck feasibility outside the solver only for possible containment certificates, otherwise let the solver perform all checks."
+  },
+  "control": "Require identical plans and outcomes across all four policies at every attempt, including the stale ones. Re-grade all known feasible and exact claims with independent machine-order enumeration. Compare the controls to frozen phase 1 replay, outside the timer. Stop on any disagreement.",
+  "timing": "One untimed verification sweep then 24 paired rounds. Each event sees all 24 permutations of policy order. Single process and thread. Measure the entire per-episode replay, including calendar, policy, proof and commit. Exclude static setup, grading, episode data loading and serialization.",
+  "metric": "Compare medians of 24 round totals. Also report paired median differences across rounds per group and the mean over 128 groups. Use the same resampled group indices for all comparisons in 4000 group bootstrap samples with seed 41072. Report order statistics 100 and 3900 of 4000. An interval containing zero indicates uncertainty about a timing advantage.",
+  "scope": "No remote calls, artificial delay, model or real factory. Small synthetic problems from same generator. No broader speed claim."
+}

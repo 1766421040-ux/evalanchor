@@ -30,3 +30,7 @@ evidence/objects/
 
 .playwright-cli/
 experiments/*/campaign-binding.json
+examples/jobshop/.venv-cp/
+examples/jobshop/local-*/
+examples/jobshop/my-*/
+examples/jobshop/my-audit.json

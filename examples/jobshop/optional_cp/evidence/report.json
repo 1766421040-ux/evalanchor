@@ -1,0 +1,138 @@
+{
+  "scores": {
+    "resolve": {
+      "events": 480,
+      "feasible": 432,
+      "optimal": 432,
+      "exhausted": 48,
+      "solves": 576,
+      "illegal_writes": 0,
+      "stale": 192,
+      "bound_reuse": 0,
+      "subset_reuse": 0
+    },
+    "certificate": {
+      "events": 480,
+      "feasible": 432,
+      "optimal": 432,
+      "exhausted": 48,
+      "solves": 362,
+      "illegal_writes": 0,
+      "stale": 192,
+      "bound_reuse": 102,
+      "subset_reuse": 112
+    }
+  },
+  "conditions": {
+    "fresh": {
+      "resolve": {
+        "totals_ns": [
+          241509411,
+          240530677,
+          237247986,
+          239156426,
+          240699874,
+          243222992,
+          241187574
+        ],
+        "medians": {
+          "setup_ns": 0,
+          "model_ns": 108542514,
+          "optimizer_ns": 118803692,
+          "solver_ns": 236124370,
+          "commit_ns": 1658924,
+          "total_ns": 240699874
+        }
+      },
+      "certificate": {
+        "totals_ns": [
+          169725460,
+          171401461,
+          167093068,
+          167217586,
+          169993239,
+          170851341,
+          169924836
+        ],
+        "medians": {
+          "setup_ns": 0,
+          "model_ns": 67650644,
+          "optimizer_ns": 87362915,
+          "solver_ns": 161006039,
+          "commit_ns": 1583083,
+          "total_ns": 169924836
+        }
+      },
+      "paired": {
+        "calls_per_10_events": {
+          "observed_mean": 4.458333333333333,
+          "p025": 3.7083333333333335,
+          "p975": 5.291666666666667
+        },
+        "wall_ns_per_10_events": {
+          "observed_mean": 1454200.6041666667,
+          "p025": 1199947.125,
+          "p975": 1727493.4791666667
+        }
+      },
+      "faster_rounds": 7,
+      "relative_median_saving": 0.29403853364709276,
+      "supports_faster": true
+    },
+    "template": {
+      "resolve": {
+        "totals_ns": [
+          165407902,
+          170337714,
+          164146130,
+          164370252,
+          168747346,
+          167976517,
+          166508755
+        ],
+        "medians": {
+          "setup_ns": 7503707,
+          "model_ns": 32114476,
+          "optimizer_ns": 114868619,
+          "solver_ns": 154430522,
+          "commit_ns": 1604656,
+          "total_ns": 166508755
+        }
+      },
+      "certificate": {
+        "totals_ns": [
+          127523299,
+          125685126,
+          124932918,
+          125362780,
+          126260501,
+          125572499,
+          124549619
+        ],
+        "medians": {
+          "setup_ns": 7515215,
+          "model_ns": 19642209,
+          "optimizer_ns": 84282798,
+          "solver_ns": 109430875,
+          "commit_ns": 1533088,
+          "total_ns": 125572499
+        }
+      },
+      "paired": {
+        "calls_per_10_events": {
+          "observed_mean": 4.458333333333333,
+          "p025": 3.7083333333333335,
+          "p975": 5.291666666666667
+        },
+        "wall_ns_per_10_events": {
+          "observed_mean": 856408.875,
+          "p025": 706942.6666666666,
+          "p975": 1019440.875
+        }
+      },
+      "faster_rounds": 7,
+      "relative_median_saving": 0.24585047194665532,
+      "supports_faster": true
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Reproduce with Python 3.12. The release records the exact tested versions in requirements-tested.txt.
+ortools==9.14.6206

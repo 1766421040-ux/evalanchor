@@ -22,6 +22,16 @@ from release_policy import ROOT_FILES, DIRECTORIES, excluded, release_version
 
 ARCHIVE_PREFIX = f"evalanchor-{release_version()}"
 REQUIRED_EVIDENCE = frozenset({
+    *{f"examples/jobshop/{name}" for name in (
+        "README.md", "run.py", "cases.py", "checked.py", "jobshop.py", "oracle.py", "selftest.py",
+        "benchmark.py", "harness.py", "ablation.py", "example.json", "protocol.json", "protocol2.json",
+        "demo/index.html", "demo/preview.png", "demo/verify.py", "data/results.json", "data/timing_summary.json",
+        "optional_cp/README.md", "optional_cp/audit_selftest.py", "optional_cp/check.py", "optional_cp/cp_cost.py",
+        "optional_cp/cp_protocol.json", "optional_cp/independent.json", "optional_cp/requirements-tested.txt",
+        "optional_cp/requirements.txt", "optional_cp/evidence/outcomes.json", "optional_cp/evidence/report.json",
+        "optional_cp/evidence/timings.json", "optional_cp/evidence/manifest.json")},
+    *{f"examples/jobshop/{stage}/{item}.json" for stage in ("data", "followup")
+      for item in ("cases", "timings", "summary", "manifest")},
     "scripts/verify_v4.py", "src/evalanchor/reliability.py", "src/evalanchor/repeat_sources.py",
     "src/evalanchor/refund_evidence.py", "src/evalanchor/repeat_cli.py", "src/evalanchor/templates/reliability.html", "docs/reliability.md",
     *{f"artifacts/reliability-v0.4/{name}.json"

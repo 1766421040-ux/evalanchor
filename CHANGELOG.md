@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add a standalone job-shop example with paired commit-time revisions, exhaustive replay, optional CP-SAT validation and a browser-based schedule comparison.
+- Use the tested Inspect and ACP versions in the optional integration environment.
+
 ## 0.4.0 — 2026-12-26
 
 - Compare complete repeated-task grids from nine pinned τ²-bench text logs and two replayed OrderOps experiments. Check protocol alignment and reward components before pairing tasks.

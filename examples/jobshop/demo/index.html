@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>停机窗口变更 · 排程提交前复核</title>
+<style>
+:root{
+ --paper:#f3f5f4;--ink:#173038;--muted:#536a72;--line:#d8e1df;--green:#006757;
+ --teal:#087364;--blue:#485ca4;--plum:#925178;--warn:#9e401a;--red:#aa3428;
+ --j0:var(--teal);--j1:var(--blue);--j2:var(--plum);--mint:#e5f4ee;
+ --stripe:repeating-linear-gradient(128deg,#e4e8e8 0 3px,#c1ced1 3px 5px);
+ --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+ font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{padding:0;border:0;background:none}
+a{color:var(--green);text-underline-offset:4px}
+button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e49830;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1184px,93%);margin:0 auto}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap,.row,.brand,.seg,.switch,.chooser,.modes,.pager,.clock,.legend,.op-head,.stamp,.fig-head,.num,.case-title{display:flex;align-items:center}
+.top .wrap,.row,.chooser,.fig-head,.op-head,.case-title{justify-content:space-between;gap:14px}
+.top .wrap{min-height:58px}
+.brand{gap:11px;font-weight:670;letter-spacing:.02em;font-size:16px}
+.brand svg{width:30px;height:30px;display:block}
+.brand small{font-size:13px;font-weight:450;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
+.top a{font-size:13px;font-weight:550;text-decoration:none}
+main{padding:31px 0 23px}
+.heading{margin-bottom:23px}
+h1{font-size:clamp(25px,2.7vw,35px);line-height:1.3;letter-spacing:-.04em;font-weight:730}
+h2{font-size:17px;font-weight:660}
+h3{font-size:15px}
+.heading p{font-size:15px;color:var(--muted);margin-top:7px}
+.heading p b{font-weight:620;color:var(--ink)}
+.clock{color:var(--green);font-weight:520;font-size:13px;gap:7px;white-space:nowrap}
+.clock svg{width:15px;height:15px}
+.chooser{flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.switch{gap:8px;flex:1;min-width:0}
+.seg{gap:3px;border-radius:10px;padding:4px;background:white;border:1px solid var(--line);max-width:100%}
+.seg button,.pager button{border-radius:7px;white-space:nowrap;font-size:14px;font-weight:560;min-height:39px;padding:7px 15px}
+.seg button:not([aria-pressed=true]):hover,.pager button:hover{background:var(--paper)}
+.seg button[aria-pressed=true]{background:#123f40;color:white}
+.seg span{font-size:.91em;font-family:var(--mono);letter-spacing:-.05em;opacity:.88;margin-left:6px}
+.pager{gap:6px}
+.pager button{display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:9px;padding:0;min-width:36px;min-height:45px}
+.pager svg{width:18px;height:18px}
+.modes{gap:8px;color:var(--muted);font-size:13px}
+.modes .seg{background:#e2e9e7;border:none;padding:4px}
+.modes button{font-size:13px;min-height:36px;padding:6px 11px;color:#445a61}
+.modes button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 3px #16303818}
+.editor{border:1px solid var(--line);border-radius:12px;padding:11px 18px;margin:0 0 16px;background:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.editor select{padding:5px 20px 5px 9px;min-width:53px;font-size:16px;border-radius:6px;border:1px solid #a5b9b5;background:#fff;margin-left:4px}
+.editor p{font-size:13px;color:var(--muted)}
+.panels{display:grid;grid-template-columns:minmax(0,1.97fr) minmax(320px,1fr);gap:16px}
+.panel{border-radius:15px;background:white;border:1px solid var(--line);min-width:0}
+.gantt{padding:23px 24px 19px;display:flex;flex-direction:column}
+.fig-head{flex-wrap:wrap;gap:7px}
+.legend{gap:13px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend span,.stamp{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:13px;height:12px;border-radius:3px}
+.legend [data-job],.op[data-job]{background:var(--job)}
+[data-job="0"]{--job:var(--j0)}
+[data-job="1"]{--job:var(--j1)}
+[data-job="2"]{--job:var(--j2)}
+.hatch{background:var(--stripe);border:1px solid #b6c4c6}
+.lock{width:13px;height:13px}
+.note{color:var(--muted);font-size:13px}
+#pair-note{margin-top:4px}
+.chart{position:relative;--left:67px;margin:15px 8px 0 0;padding:0 0 3px}
+.scale,.lane,.guides{margin-left:var(--left);position:relative}
+.scale{height:31px}
+.tick{position:absolute;top:1px;transform:translateX(-50%);color:#596f75;font:12px/1.6 var(--mono)}
+.tick.at-clock{font-weight:700;border-radius:5px;padding:0 5px;background:var(--ink);color:#fff}
+.machines{position:relative}
+.guides{position:absolute;inset:0;pointer-events:none;border-right:1px solid #d5dfe0}
+.guide{position:absolute;top:0;bottom:0;border-left:1px solid #e3e8e9}
+.guide.epoch{border-color:#516b72;border-left-style:dashed}
+.history{position:absolute;left:0;top:0;bottom:0;background:#f0f4f4}
+.mach{position:relative;padding:9px 0 9px;border-top:1px solid #dbe4e4}
+.mach:last-child{border-bottom:1px solid #dbe4e4}
+.mach.focus{background:#00857805}
+.machine{position:absolute;top:50%;left:0;transform:translateY(-50%);font-size:14px;font-family:var(--mono);font-weight:bold}
+.lane{height:31px}
+.lane+.lane{margin-top:5px}
+.lane-label{position:absolute;left:-37px;width:31px;top:0;font-size:12px;color:var(--muted);line-height:31px}
+.op,.outage,.conflict{position:absolute;inset-block:0;border-radius:5px}
+.op{z-index:2;display:flex;align-items:center;justify-content:center;gap:4px;font:600 13px/1 var(--mono);letter-spacing:-.03em;color:white;box-shadow:inset 0 0 0 1px #fff9;overflow:hidden}
+.op small{font:400 11px/1.05 var(--mono);opacity:.9;letter-spacing:-.06em}
+.op:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.op[aria-pressed=true]{outline:2px solid #1b3134;outline-offset:1px;z-index:3}
+.op:focus-visible{z-index:4;outline-color:#e49830;outline-width:3px;outline-offset:1px}
+.lane.old .op{background:color-mix(in srgb,var(--job) 14%,white);color:var(--job);box-shadow:inset 0 0 0 1px var(--job)}
+.op .lock{width:11px;height:12px;flex-shrink:0}
+.outage{background:var(--stripe);border:1px solid #b7c4c8;z-index:1}
+.conflict{z-index:4;background:repeating-linear-gradient(128deg,#ac3628 0 4px,#f5b5a4 4px 6px);border:1px solid #932819;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 23%,0 23%,0 77%,100% 77%,100% 100%,0 100%)}
+.summary{margin-top:14px;background:#f1f5f4;border-radius:9px;padding:12px 15px;font-size:13px}
+.summary .op-head{flex-wrap:wrap;gap:3px}
+.summary strong{font-size:14px}
+.summary p{margin-top:4px;color:#3f565c}
+.summary .note{font-size:12px}
+.detail{padding:23px 24px 20px;display:flex;flex-direction:column}
+.case-title{gap:6px;align-items:flex-start}
+.tag{display:inline-block;border-radius:6px;font-size:13px;font-weight:640;padding:3px 9px;background:var(--mint);color:var(--green)}
+.tag[data-kind=loss]{color:#8c4818;background:#fff1d7}
+.tag[data-kind=illegal]{color:#ab3026;background:#fee6de}
+.stamp{font-family:var(--mono);font-size:14px;color:var(--muted);line-height:26px}
+.detail h2{font-size:23px;line-height:1.4;margin:12px 0 13px;font-weight:710}
+.num{gap:25px;margin-bottom:15px}
+.num .arrow{font-size:26px;color:#94a9ad}
+.num small{display:block;font-size:12px;color:var(--muted)}
+.num b{font-size:35px;line-height:1.25;letter-spacing:-.045em}
+#best{color:var(--green)}
+.num .invalid{text-decoration:line-through;color:var(--red)}
+.reason{font-size:14px;line-height:1.72;color:#344e55}
+.proof{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;font-size:14px;line-height:1.65}
+.proof b{color:var(--green)}
+.math{display:block;font:600 16px/1.6 var(--mono);color:#105c52;margin:5px 0 2px}
+#basis{font-size:13px;color:var(--muted);margin-top:3px}
+#guard{font-size:12px;color:var(--muted);margin-top:auto;padding-top:15px}
+.comparison{padding:20px 24px 17px;margin-top:16px}
+.comparison .row{flex-wrap:wrap;gap:4px}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:left;margin-top:10px}
+td,th{border-bottom:1px solid #e5ebea;text-align:left;padding:10px 12px;font-weight:430}
+th{font-size:12px;color:var(--muted)}
+td:first-child,th:first-child{padding-left:8px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr[data-active=true]{background:#edf7f2}
+td button{color:var(--green);font-weight:620}
+td button:hover{text-decoration:underline;text-underline-offset:4px}
+td .mono{font-size:13px;font-family:var(--mono);white-space:nowrap}
+td .bad{color:var(--red)}
+.source-note{margin-top:12px;font-size:13px;color:var(--muted)}
+details{margin-top:16px;padding:14px 23px}
+summary{font-weight:620}
+details p,details ol{font-size:14px;line-height:1.85;margin:10px 0 0}
+details ol{padding-left:21px}
+.check{color:var(--green);font-weight:530}
+footer.wrap{font-size:12px;color:var(--muted);padding:0 0 24px}
+.extra{padding-left:7px}
+noscript{display:block;padding:15px;text-align:center}
+#quick{display:none}
+@media (max-width:1080px){
+ .switch{flex:none}
+ .chooser{justify-content:flex-start}
+ .gantt,.detail{padding:17px}
+ .panels{grid-template-columns:minmax(0,1.85fr) minmax(293px,1fr)}
+ .op small{display:none}
+ .seg button{padding:7px 12px}
+}
+@media (max-width:850px){
+ .panels{grid-template-columns:minmax(0,1fr)}
+ #quick{display:block;color:#125950;background:#e7f6ef;border-radius:7px;font-size:14px;line-height:1.5;font-weight:650;padding:7px 9px;margin-bottom:10px}
+ .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px 24px}
+ .proof{margin-top:0;padding:0 0 0 20px;border-top:0;border-left:1px solid var(--line)}
+ #guard{grid-column:1/-1;padding:0}
+ .modes{width:100%;justify-content:space-between}
+ .switch,.seg#cases{width:100%}
+ .seg#cases button{flex:1}
+ .gantt{padding:17px 20px}
+ main{padding-top:24px}
+ .heading{margin-bottom:15px}
+ .figure-label{font-size:15px}
+ .op small{display:inline}
+}
+@media (max-width:660px){
+ .wrap{width:94%}
+ .heading p{font-size:13px}
+ .brand{font-size:15px}
+ .brand small{display:none}
+ .heading .clock{display:none}
+ .heading .row{display:block}
+ .seg#cases button{padding:5px 3px;font-size:13px}
+ .seg span{display:block;margin:3px 0 0;font-size:12px}
+ .pager{gap:4px}
+ .pager button{min-width:31px;min-height:60px}
+ .switch{gap:5px}
+ .modes .seg button{min-height:31px;padding:4px 10px}
+ .gantt{padding:14px 13px 13px}
+ .detail{display:block;padding:16px}
+ .proof{margin-top:13px;padding:12px 0 0;border-top:1px solid var(--line);border-left:0}
+ .detail h2{font-size:20px;margin:8px 0}
+ .num{margin-bottom:9px}
+ .num b{font-size:29px}
+ #guard{padding-top:10px}
+ .op small{display:none}
+ .op .lock{width:9px;height:10px;margin-right:2px}
+ .op{font-size:11px;gap:1px}
+ .chart{--left:53px;margin:9px 4px 0 0}
+ .lane-label{font-size:11px;left:-29px;width:25px}
+ .machine{font-size:12px}
+ .mach{padding:7px 0}
+ .lane,.lane-label{height:29px;line-height:29px}
+ .scale{height:26px}
+ .tick{font-size:11px}
+ .legend{font-size:12px;gap:0 10px}
+ .legend i{width:11px;height:11px}
+ #pair-note,.summary{font-size:12px}
+ .summary{padding:10px}
+ .summary strong{font-size:13px}
+ .comparison{padding:16px 12px 13px}
+ table{font-size:13px}
+ td,th{padding:8px 4px}
+ td:first-child,th:first-child{padding-left:3px}
+ td .mono{display:block}
+ .wide,.tick.odd{display:none}
+ body.deadline .early-col{display:none}
+ body.deadline .due-col{display:table-cell}
+ .top .wrap{min-height:51px}
+ details{padding:13px 14px}
+ .editor{padding:10px 12px;gap:8px}
+ .editor select{padding:4px 9px}
+ .extra{display:block;padding-left:0}
+ .source-note,.comparison .note,.editor p{font-size:12px}
+}
+@media(max-width:395px){
+ .pager{display:none}
+ .gantt{padding-inline:10px}
+ .seg#cases button{font-size:12px}
+ #quick{font-size:13px}
+ .tick{font-size:10px}
+ .chart{--left:49px}
+ .lane-label{left:-25px}
+ .op{font-size:10px}
+ td,th{font-size:12px}
+ .detail h2{font-size:19px}
+}
+@media print{
+ body{background:#fff}
+ .wrap{width:100%}
+ .panels{grid-template-columns:minmax(0,1.97fr) minmax(280px,1fr)}
+ .pager,.editor,.top a{display:none}
+ .panel{break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+  <div class="brand"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#123f40"/><path d="M6 9h9m-5 6h11m-5 6h8" stroke="#adf3cc" stroke-width="3.6" stroke-linecap="round"/></svg>排程提交前复核<small>交互实验 · 作业车间</small></div>
+  <a href="#notes" id="source-link">数据与复算说明 ↓</a>
+</div>
+</header>
+<noscript>请启用 JavaScript 运行本地枚举和排程对照。页面可离线使用。</noscript>
+<main class="wrap">
+<section class="heading">
+ <div class="row"><h1>停机窗口改了，原排程还能用吗？</h1>
+ <span class="clock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 4v4l3 2"/></svg>当前时刻固定为 4</span></div>
+ <p>时刻 4，机器 M1 原定停机 <b>[4, 7)</b>，已算好的草案将在 <b>13</b> 完工。提交前收到新通知，已开工的三道工序保持不动。</p>
+</section>
+<section class="chooser" aria-label="选择停机变更和目标">
+ <div class="switch">
+  <div id="cases" class="seg" role="group" aria-label="停机窗口">
+    <button data-case="0">推迟停机<span>[5, 7)</span></button>
+    <button data-case="1">提前复机<span>[4, 6)</span></button>
+    <button data-case="2">延长停机<span>[4, 8)</span></button>
+    <button data-case="3">自定义<span id="custom-label">[5, 9)</span></button>
+  </div>
+  <div class="pager">
+   <button id="prev" aria-label="上一个场景" title="上一个场景（←）"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m11 4-5 5 5 5"/></svg></button>
+   <button id="next" aria-label="下一个场景" title="下一个场景（→）"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button>
+  </div>
+ </div>
+ <div class="modes"><span>交付目标</span><div class="seg" role="group" aria-label="交付目标">
+   <button data-mode="0">尽早完工</button><button data-mode="1">工期 ≤ 13</button>
+ </div></div>
+</section>
+<div class="editor" id="editor" hidden>
+  <b>停机区间</b><label>起点<select id="start"></select></label><label>终点<select id="end"></select></label>
+  <p>可选起点 4–9，终点最晚为 12。改变区间后在本地重新枚举。</p>
+</div>
+<div class="panels">
+<section class="panel gantt" aria-label="甘特图对照">
+ <div id="quick" aria-hidden="true"></div>
+ <div class="fig-head"><h2 class="figure-label">原草案与最短工期方案</h2>
+ <div class="legend" aria-label="图例">
+ <span><i data-job="0"></i>J0</span><span><i data-job="1"></i>J1</span><span><i data-job="2"></i>J2</span><span><i class="hatch"></i>停机</span>
+ <span><svg class="lock" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1.2"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2"/></svg>已冻结</span>
+ </div></div>
+ <p class="note" id="pair-note"></p>
+ <div class="chart" id="chart"></div>
+ <div class="summary" aria-live="polite">
+  <div class="op-head"><strong id="focus-title"></strong><span class="note">点选工序查看细节</span></div>
+  <p id="focus-detail"></p>
+ </div>
+</section>
+<aside class="panel detail" aria-label="复核结论" aria-live="polite">
+ <div>
+  <div class="case-title"><span class="tag" id="tag"></span><span class="stamp" id="change"></span></div>
+  <h2 id="decision"></h2>
+  <div class="num"><div><small id="draft-label">草案工期</small><b id="old">13</b></div>
+   <span class="arrow" aria-hidden="true">→</span><div><small>最短工期</small><b id="best"></b></div></div>
+  <p class="reason" id="reason"></p>
+ </div>
+ <div class="proof"><b id="proof-title"></b><span class="math" id="formula"></span><p id="basis"></p></div>
+ <p id="guard"></p>
+</aside>
+</div>
+<section class="panel comparison">
+ <div class="row"><h2>三次变更，三种结果</h2><span class="note">每次都从同一份草案出发，可点选场景</span></div>
+ <table aria-label="三种停机变更的比较">
+  <thead><tr><th>新停机窗口</th><th class="wide">停机时长</th><th>原草案</th><th>最短工期</th><th class="early-col">尽早完工</th><th class="wide due-col">工期 ≤ 13</th></tr></thead>
+  <tbody id="comparison"></tbody>
+ </table>
+ <p class="source-note">前两次都少停机 1 个时间单位。推迟停机空出的 1 个单位放不下一道工序。提前复机则让两道工序都能向前移动。</p>
+</section>
+<details class="panel" id="notes">
+ <summary>数据来源、约束与最优性复算</summary>
+ <p>基础工序来自 <a href="https://developers.google.com/optimization/scheduling/job_shop" target="_blank" rel="noopener noreferrer">Google OR-Tools 作业车间示例</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）。本页重排了初始计划。停机窗口、提交时机与交付目标为模拟条件。三个预设场景采用手算草案，页面仅用 JavaScript 枚举工序次序，不调用模型或求解服务。这里没有工厂实测数据或语言模型成绩。</p>
+ <p>时间单位任意。区间 [a, b) 包含 a，不含 b。每台机器同一时刻至多加工一道工序，开工后必须连续完成。箭头表示同一作业的先后顺序，括号内是加工时长。</p>
+ <ul id="jobs"></ul>
+ <p>仿真时钟固定在 4。先结算时刻 4 完工的工序，再处理新通知。M0 上 J0 的 [0, 3) 和 J1 的 [3, 5)，以及 M1 上 J2 的 [0, 4) 都已启动，连同跨过时刻 4 的部分一起冻结。其余工序不允许在 4 之前开工。</p>
+ <ol>
+  <li>M0 已没有待排工序。M1 剩下两道，M2 剩下三道，因此只需枚举 2! × 3! = 12 种机器次序。对每种次序，合并作业先后关系和机器先后关系，排除有环的组合。</li>
+  <li>固定次序下，依次取每道工序满足前序、冻结与停机约束的最早开工时刻。若与停机窗口相交，移至复机时刻再开工。推迟前序不会使后序更早开始，所以取全部可行次序中的最小完工时间即可证明本例最优。存在并列时在各次序的最早排程中，优先展示与原草案开工时刻绝对差之和较小的方案。原草案同样最优时直接展示原草案。</li>
+  <li>对可行草案，若下界 L 与工期 C 相等，最优工期 C* 满足 L ≤ C* ≤ C，因此草案最优。若 L &lt; C，需另找更快的可行方案或精确求解才能判断。这里的重排和复用建议依据枚举结果。切换交付目标只改变建议，图中始终给出最短工期的对照方案。</li>
+ </ol>
+ <p id="check" class="check"></p>
+</details>
+<p id="fatal" role="alert" hidden></p>
+</main>
+<footer class="wrap">离线可用 · 合成停机事件与手算示例<span class="extra">使用 ← → 切换场景，或点选上方按钮。</span></footer>
+<script id="solver">
+"use strict";
+// Rows are jobs. Each tuple holds the machine and processing duration.
+const jobs=[[[0,3],[1,2],[2,2]],[[0,2],[2,1],[1,4]],[[1,4],[2,3]]];
+const history=[[0,4,6],[3,5,7],[0,8]];
+const draft=[[0,7,9],[3,5,9],[0,6]];
+const now=4, target=1, deadline=13;
+const preset=[[5,7],[4,6],[4,8]];
+const opKey=(j,i)=>j+"-"+i;
+const operations=jobs.flatMap((row,j)=>row.map(([m,d],i)=>({
+  j,i,m,d,id:opKey(j,i),frozen:history[j][i]<now
+})));
+const lookup=new Map(operations.map(op=>[op.id,op]));
+const lanes=[0,1,2].map(m=>operations.filter(o=>o.m===m));
+const pending=lanes.map(ops=>ops.filter(o=>!o.frozen));
+const startOf=(plan,op)=>plan[op.j][op.i];
+const endOf=(plan,op)=>startOf(plan,op)+op.d;
+const spanOf=(plan,op)=>[startOf(plan,op),endOf(plan,op)];
+const windowText=([a,b])=>"["+a+", "+b+")";
+const finish=plan=>Math.max(...operations.map(o=>endOf(plan,o)));
+const overlap=([a,b],[c,d])=>a<d&&c<b;
+const conflicts=(plan,window)=>lanes[target].filter(o=>overlap(spanOf(plan,o),window));
+function legal(plan,window) {
+  if(plan.length!==jobs.length || plan.some((row,j)=>row.length!==jobs[j].length)) return false;
+  for(const op of operations){
+    const s=startOf(plan,op);
+    if(!Number.isInteger(s) || (op.frozen ? s!==startOf(history,op) : s<now)) return false;
+    if(op.i>0 && endOf(plan,lookup.get(opKey(op.j,op.i-1)))>s) return false;
+  }
+  for(const lane of lanes){
+    const ordered=lane.map(op=>spanOf(plan,op)).sort((a,b)=>a[0]-b[0]);
+    if(ordered.some(([s],i)=>i>0&&ordered[i-1][1]>s)) return false;
+  }
+  return conflicts(plan,window).length===0;
+}
+function permutations(items) {
+  if(!items.length) return [[]];
+  return items.flatMap((op,i)=>permutations(items.filter((_,k)=>k!==i)).map(rest=>[op,...rest]));
+}
+const orders=pending.reduce((list,ops)=>list.flatMap(before=>permutations(ops).map(perm=>[...before,perm])),[[]]);
+function earliest(order,window) {
+  const plan=jobs.map((row,j)=>row.map((_,i)=>history[j][i]<now ? history[j][i] : null));
+  const done=ops=>ops.every(op=>startOf(plan,op)!==null);
+  const frozenEnd=lanes.map(ops=>Math.max(now,...ops.filter(o=>o.frozen).map(o=>endOf(plan,o))));
+  let remaining=order.flat().length;
+  while(remaining){
+    const last=remaining;
+    for(const lane of order){
+      for(const [k,op] of lane.entries()){
+        if(startOf(plan,op)!==null) continue;
+        const preds=[];
+        if(k>0) preds.push(lane[k-1]);
+        if(op.i>0) preds.push(lookup.get(opKey(op.j,op.i-1)));
+        if(!done(preds)) continue;
+        let s=Math.max(frozenEnd[op.m],...preds.map(p=>endOf(plan,p)));
+        if(op.m===target&&overlap([s,s+op.d],window)) s=window[1];
+        plan[op.j][op.i]=s;
+        remaining--;
+      }
+    }
+    if(last===remaining) return null; // cyclic order
+  }
+  if(!legal(plan,window)) throw Error("内部排程约束校验失败");
+  return plan;
+}
+function solve(window){
+  if(!window.every(Number.isInteger)||window[0]<4||window[0]>9||window[0]>=window[1]||window[1]>12) throw Error("停机区间超出范围");
+  const candidates=orders.map(order=>earliest(order,window)).filter(Boolean).map(plan=>({
+    plan, time:finish(plan), distance:operations.reduce((s,o)=>s+Math.abs(startOf(plan,o)-startOf(draft,o)),0)
+  }));
+  candidates.sort((a,b)=>a.time-b.time || a.distance-b.distance);
+  if(!candidates.length) throw Error("没有可行排程");
+  const best=candidates[0], feasible=legal(draft,window), old=finish(draft);
+  // Prefer a certified feasible draft on exact ties, even if it has intentional idle time.
+  if(feasible&&old===best.time) best.plan=draft;
+  const kind=!feasible?"illegal":old===best.time?"same":"loss";
+  return {window,best:best.time,plan:best.plan,feasible,old,kind,valid:candidates.length,total:orders.length};
+}
+function decisionFor(s,byDeadline){
+  if(byDeadline){
+    if(s.feasible&&s.old<=deadline) return "复用";
+    if(s.best>deadline) return "无法按时";
+  }
+  return s.kind==="same"?"复用":"重排";
+}
+function check(){
+  const expected=[13,12,14];
+  const answers=preset.map(solve);
+  if(!legal(draft,[4,7])||finish(draft)!==13||solve([4,7]).best!==13||answers.some((a,k)=>
+     a.total!==12||a.valid!==9||a.best!==expected[k]||a.kind!==["same","loss","illegal"][k]))
+    throw Error("预设场景核验失败，请检查输入。");
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const el=(name,cls,text)=>{
+  const item=document.createElement(name);
+  if(cls) item.className=cls;
+  if(text!==undefined) item.textContent=text;
+  return item;
+};
+const set=(id,msg)=>{$(id).textContent=msg;};
+const tagNames={same:"草案可行且最优",loss:"草案可行但次优",illegal:"草案不可行"};
+const gridKind={same:"仍最优",loss:"慢 1 个单位",illegal:"冲突"};
+const caseNames=["推迟停机","提前复机","延长停机"];
+const custom=[5,9];
+let selected=1, byDeadline=false, focused="0-1", current;
+function refreshDetail(id) {
+  const op=lookup.get(id);
+  if(!op) return;
+  focused=id;
+  document.querySelectorAll(".op").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.id===id)));
+  const old=spanOf(draft,op), fresh=spanOf(current.plan,op), delta=fresh[0]-old[0];
+  set("focus-title","J"+op.j+" · 第 "+(op.i+1)+" 道工序 · M"+op.m+" · 耗时 "+op.d);
+  let why=delta===0?"时间不变。":(delta>0?"推迟 ":"提前 ")+Math.abs(delta)+" 个单位。";
+  if(op.frozen) why=old[1]>now?"时刻 4 正在加工，必须保留到 "+old[1]+"。":"已完工，时间冻结。";
+  if(op.m===target&&overlap(old,current.window)) why="原工序与新停机窗口相交。"+why;
+  set("focus-detail","原案 "+windowText(old)+"，最优方案 "+windowText(fresh)+"。"+why);
+}
+function drawChart(s){
+  const maxTime=Math.max(14,s.best);
+  const position=x=>(100*x/maxTime)+"%";
+  const put=(obj,start,end)=>{
+    obj.style.left=position(start);
+    if(end!==undefined) obj.style.width=position(end-start);
+    return obj;
+  };
+  const ticks=el("div","scale"),machines=el("div","machines"),guides=el("div","guides");
+  guides.setAttribute("aria-hidden","true");
+  guides.append(put(el("div","history"),0,now));
+  for(let t=0;t<=maxTime;t++){
+    const cls=(t===now?" at-clock":"")+(t%2?" odd":"");
+    ticks.append(put(el("span","tick"+cls,t),t));
+    if(t<maxTime)guides.append(put(el("div","guide"+(t===now?" epoch":"")),t));
+  }
+  machines.append(guides);
+  for(const [m,ops] of lanes.entries()){
+    const group=el("div","mach"+(m===target?" focus":""));
+    group.append(el("div","machine","M"+m));
+    for(const [k,plan] of [draft,s.plan].entries()){
+      const label=k?"最优":"原案";
+      const row=el("div","lane "+(k?"new":"old"));
+      row.append(el("span","lane-label",label));
+      if(m===target){
+        const outage=put(el("div","outage"),...s.window);
+        outage.title="新停机窗口 "+windowText(s.window);
+        row.append(outage);
+      }
+      for(const op of [...ops].sort((a,b)=>startOf(plan,a)-startOf(plan,b))){
+        const interval=spanOf(plan,op);
+        const button=put(el("button","op"),...interval);
+        const conflict=m===target&&overlap(interval,s.window);
+        button.dataset.job=op.j;
+        button.dataset.id=op.id;
+        const name=label+" M"+m+" 作业 J"+op.j+" 第 "+(op.i+1)+" 道工序 "+windowText(interval)+
+          (op.frozen?" 已冻结":"")+(conflict?" 与停机冲突":"");
+        button.setAttribute("aria-label",name);
+        button.title=name;
+        if(op.frozen)button.append(document.querySelector(".legend .lock").cloneNode(true));
+        button.append("J"+op.j);
+        if(op.d>=3)button.append(el("small",null,interval[0]+"–"+interval[1]));
+        button.onclick=()=>refreshDetail(op.id);
+        row.append(button);
+        if(conflict){
+          const overlapStart=Math.max(interval[0],s.window[0]),overlapEnd=Math.min(interval[1],s.window[1]);
+          const layer=put(el("span","conflict"),overlapStart,overlapEnd);
+          layer.setAttribute("aria-hidden","true");
+          row.append(layer);
+        }
+      }
+      group.append(row);
+    }
+    machines.append(group);
+  }
+  $("chart").replaceChildren(ticks,machines);
+  const message=s.feasible?"浅色为原草案，实色为最优对照。":"红色斜纹标出原草案与停机的冲突。";
+  set("pair-note","两行均使用新窗口 "+windowText(s.window)+"。"+message);
+  refreshDetail(focused);
+}
+function drawDecision(s){
+  const [a,b]=s.window, gap=a-now;
+  set("tag",tagNames[s.kind]);
+  $("tag").dataset.kind=s.kind;
+  set("change","M1 "+windowText(s.window));
+  set("old",s.old);
+  set("draft-label",s.feasible?"草案工期":"草案计划值");
+  $("old").classList.toggle("invalid",!s.feasible);
+  set("best",s.best);
+  let reason,decision;
+  if(byDeadline&&s.feasible){
+    decision="可复用，满足交付期限";
+    reason=s.kind==="loss"?"现有草案已能在 13 完工。重排可以提早 "+(s.old-s.best)+" 个单位，但只要求按期交付时，这部分提前量不会改变达标结果。":"现有草案能在 13 完工，已满足交付期限。重新排程也无法再提前。";
+  }else if(!s.feasible){
+    const collisions=conflicts(draft,s.window).map(o=>{
+      const [l,r]=spanOf(draft,o);
+      return "J"+o.j+" 在 "+windowText([Math.max(l,a),Math.min(r,b)]);
+    });
+    decision=byDeadline&&s.best>deadline?"需重排，且无法按时交付":"原案冲突，必须重排";
+    reason=collisions.join("、")+" 与停机相交，原草案不能提交。"+
+       (byDeadline?(s.best>deadline?"即使重排，最早也要到 "+s.best+" 才能完成，需重新确认期限。":"最短工期满足交付期限。"):"重新安排剩余工序后，最早可以在 "+s.best+" 完工。");
+  }else if(s.kind==="loss"){
+    decision="建议重排，可提前 "+(s.old-s.best)+" 个单位";
+    reason=(a===4&&b===6)?"M1 提前 1 个单位复机。把 J0 和 J1 在 M1 上的工序都提前 1 个单位，其他机器安排不变。只检查冲突就会错过这次机会。":"原草案没有冲突，但已找到更早完工的可行方案。只检查冲突会遗漏这部分收益。";
+  }else{
+    decision="复用草案，已达最短工期";
+    reason=a===5&&b===7?"新空档 [4, 5) 只有 1 个单位。M1 剩余的工序最短也需要 2 个单位，无法在这里开工。停机时间缩短，最早完工时刻仍为 13。":"新日历没有影响原草案的可行性。所有可行的机器次序都已检查，没有方案能更早完工。";
+  }
+  set("decision",decision);
+  set("quick",decision+" · 最短工期 "+s.best);
+  set("reason",reason);
+  const canUseLoad=gap<2&&s.best===b+6;
+  set("proof-title",canUseLoad?"怎样证明已到最短工期？":"怎样排除更短工期？");
+  set("formula",canUseLoad?"L = "+b+" + 2 + 4 = "+s.best:"min C = "+s.best);
+  set("basis",canUseLoad?"M1 剩余工序分别需要 2 和 4 个单位，均须等到 "+b+" 才能开始加工。完工时刻至少为 "+s.best+"，图中方案恰好达到这个下界。":
+    "枚举了 "+s.total+" 种机器次序，其中 "+s.valid+" 种可行。逐一计算各次序下最早完工的时刻，最小值为 "+s.best+"。");
+  set("guard","复用只保留工序安排。提交时仍须原子核对日历版本及可行性，防止再次变更。");
+  set("check","本场景已枚举 "+s.total+" 种机器次序，"+s.valid+" 种可行。展示方案通过工序顺序、机器互斥、冻结与停机约束检查，完工时刻为 "+s.best+"。");
+}
+function selectCase(i){
+  selected=i;
+  focused="0-1";
+  render();
+}
+function buildTable(){
+  const body=$("comparison");
+  for(const [i,window] of preset.entries()){
+    const s=solve(window),row=el("tr"),cell=el("td");
+    const btn=el("button",null,caseNames[i]+" ");
+    btn.append(el("span","mono",windowText(window)));
+    btn.onclick=()=>{ selectCase(i);$("cases").scrollIntoView({block:"start"});document.querySelector('[data-case="'+i+'"]').focus({preventScroll:true}); };
+    cell.append(btn);
+    row.append(cell,el("td","wide",window[1]-window[0]),el("td",s.feasible?"":"bad",gridKind[s.kind]),
+      el("td",null,s.best),el("td","early-col",decisionFor(s,false)),el("td","wide due-col",decisionFor(s,true)));
+    body.append(row);
+  }
+}
+function render(){
+  try{
+    current=solve(selected===3?custom:preset[selected]);
+    document.body.classList.toggle("deadline",byDeadline);
+    $("editor").hidden=selected!==3;
+    set("custom-label",windowText(custom));
+    document.querySelectorAll("[data-case]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.case===selected)));
+    document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.mode===+byDeadline)));
+    Array.from($("comparison").children).forEach((row,i)=>row.dataset.active=String(i===selected));
+    drawDecision(current);
+    drawChart(current);
+  }catch(err){fatal(err);}
+}
+function choose(delta){selectCase((selected+4+delta)%4);}
+function fatal(err){
+  for(const section of document.querySelectorAll("main>div,main>section"))section.hidden=true;
+  $("fatal").hidden=false;
+  set("fatal","复算未完成，已停止展示结果。"+err.message);
+  console.error(err);
+}
+function options(id,min,max,value){
+  const opts=[];
+  for(let n=min;n<=max;n++) opts.push(new Option(String(n),String(n)));
+  $(id).replaceChildren(...opts);
+  $(id).value=value;
+}
+function init(){
+  check();
+  options("start",4,9,custom[0]);
+  options("end",custom[0]+1,12,custom[1]);
+  $("start").onchange=()=>{
+    custom[0]=+$("start").value;
+    custom[1]=Math.max(custom[1],custom[0]+1);
+    options("end",custom[0]+1,12,custom[1]);
+    render();
+  };
+  $("end").onchange=()=>{custom[1]=+$("end").value;render();};
+  for(const b of document.querySelectorAll("[data-case]")) b.onclick=()=>selectCase(+b.dataset.case);
+  for(const b of document.querySelectorAll("[data-mode]")) b.onclick=()=>{byDeadline=!!+b.dataset.mode;render();};
+  $("prev").onclick=()=>choose(-1);
+  $("next").onclick=()=>choose(1);
+  document.addEventListener("keydown",e=>{
+    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest("select,input,textarea"))return;
+    if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+      e.preventDefault();
+      choose(e.key==="ArrowLeft"?-1:1);
+      document.querySelector('[data-case="'+selected+'"]').focus({preventScroll:true});
+    }
+  });
+  $("source-link").onclick=()=>{$("notes").open=true;};
+  jobs.forEach((row,j)=>$("jobs").append(el("li",null,"J"+j+"　"+row.map(([m,d])=>"M"+m+"（"+d+"）").join(" → "))));
+  buildTable();
+  render();
+}
+try{init();}catch(err){fatal(err);}
+</script>
+</body>
+</html>

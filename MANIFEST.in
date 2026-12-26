@@ -2,6 +2,7 @@ include setup.py release_policy.py CHANGELOG.md LICENSE THIRD_PARTY_NOTICES.md C
 recursive-include .github *.yml
 recursive-include docs *.md *.jpg *.png *.svg *.html *.json *.pdf
 recursive-include research *.md
+include examples/jobshop/demo/index.html examples/jobshop/demo/preview.png
 recursive-include examples *.json *.py *.md *.eval *.txt
 recursive-include scripts *.py
 recursive-include artifacts *.json *.html *.csv *.md

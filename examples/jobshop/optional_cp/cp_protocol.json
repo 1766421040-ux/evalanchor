@@ -1,0 +1,21 @@
+{
+  "purpose": "Post-hoc solver cost sensitivity analysis designed after the original small branch-and-bound benchmark. No new held-out groups, no live Agent or database.",
+  "revision": 1,
+  "inputs": {
+    "protocol.json": "000e53e9191fa2c48b107666ac2e75253d74c3121675b42261602f312d524234",
+    "example.json": "f3b20f5d1256157c19f073326123afa0d42de06a782527bb9e146a0e7767d16e",
+    "data/cases.json": "e69984634127dbc0f1c56a45de1ce2b9f93dabbc3d0497383b84d5e012a18b7a",
+    "jobshop.py": "f29534ac6a798228dd2a02bd6e51c2776a26bcd0e5f77df2aa799c4e1cbc7b50",
+    "harness.py": "0e24a726f76053cbc01e5edd4b0927860269021916327474e650362c5893da82"
+  },
+  "population": "All original 48 evaluation groups (seeds 2601 through 2648), ten events per group in file order. Include exhausted retries and no-change cases. Preserve initial plans and all inputs. Use the same host, snapshots, decision code and version guard from harness.replay in both arms. Only replace its solver binding within this process.",
+  "arms": ["resolve", "certificate"],
+  "decision": "On each observed version change, resolve always invokes CP-SAT. Certificate first tests feasible carry-over of an optimum across nested feasible sets, then equality to a fresh lower bound, otherwise invokes the same CP-SAT solver. Unchanged versions require neither. Every attempt goes through the same runtime legality and version checks at commit.",
+  "solver": "OR-Tools CP-SAT 9.14.6206. Integer start times, precedence and machine NoOverlap with downtime. Fixed started jobs. Minimize makespan. Give the full previous schedule as a hint, including infeasible old plans. Bound the makespan above by the old value only when legal and preserve legal hints on ties. One worker, seed 117, 15-second cap per solve. Demand OPTIMAL and a matching objective lower bound. If proof is missing, stop and report an invalid benchmark, never filter failed rows or substitute a fallback. No artificial delay or result memoization.",
+  "primary": "fresh: construct the whole model on every solver call.",
+  "sensitivity": "template: build a static model per group per arm once per round and charge its time. Clone on each call and add calendars, non-overlap constraints and hints exactly as in fresh. No sharing of state between arms, calls or rounds. The comparison should not depend only on an avoidable modeling overhead.",
+  "timing": "Use perf_counter_ns, serial execution. One untimed complete warmup in each configuration, then 7 paired rounds. Rotate (fresh/resolve, fresh/certificate, template/resolve, template/certificate) by episode index plus round, and rotate the template setup order by group plus round. Time the host replay including snapshot creation, revisions, decision, fresh model construction or clone, CP-SAT, evidence checks inside the solver, memory-only commit checks and retries. Include template setup charges in template totals. Exclude imports, loading fixtures, generation of original drafts, post-hoc grading and serialization. No network, database transactions, tokens or GPU. Report each round, median of seven round totals and solver/commit breakdowns.",
+  "validation": "A separate untimed CP-SAT model and integer-grid checker grade every attempted plan after replay on the snapshot used. Check the actual final state, optimum, version and status. Repetitions must reproduce exact warmup decisions, plans and call counts. Require the fresh and template formulations to produce the same outcomes.",
+  "uncertainty": "For each group use the median of seven within-round paired solve-baseline minus certificate wall-time differences across its ten events. Use 2000 paired bootstrap resamples of whole groups, random.Random(41071).choices in ascending seed order. Report the 50th and 1950th sorted sample means. Do the same for solver calls avoided. Variation is conditional on these groups and timings.",
+  "interpretation": "Support for faster replay in a condition requires no added unsafe writes, no fewer feasible or optimal completions across the 480 events, lower median total wall time, and a strictly positive lower paired bootstrap endpoint. Report both conditions and retain negative results. No cross-run, cross-machine, production or independence claim."
+}

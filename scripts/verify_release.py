@@ -93,6 +93,8 @@ def main(argv=None):
         result['v2'] = verify_release_v2(args.root)
         from verify_v3 import verify_release_v3
         result['v3'] = verify_release_v3(args.root)
+        from verify_v4 import verify_release_v4
+        result['v4'] = verify_release_v4(args.root)
     result['release_verified'] = not args.v1_only
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0

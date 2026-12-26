@@ -1,18 +1,30 @@
-# EvalAnchor 0.3
+# EvalAnchor 0.4
 
 [![Verify evidence and software](https://github.com/1766421040-ux/evalanchor/actions/workflows/verify.yml/badge.svg)](https://github.com/1766421040-ux/evalanchor/actions/workflows/verify.yml)
 
-**用真实业务状态、原始工具轨迹和成本证据，判断一次客服 Agent 升级是否值得。**
+**客服 Agent 平均多答对了几次，哪些任务反而更不稳定？工具退款 414 美元，模型为什么说只退了 61 美元？**
 
-Agent 说“退款完成”，不代表钱退到了正确订单；平均分提高，也可能掩盖越权尝试或重复提交。EvalAnchor 在本地 OrderOps 订单沙盒中运行多轮 Agent，真实执行工具，再从初始状态重放全部操作，复算任务结果和行为违规，比较模型、提示词与执行预算。
+EvalAnchor 让评审者从汇总指标追到单次工具调用。本地 OrderOps 沙盒可以重放订单状态与授权过程，比较升级收益、违规尝试和费用。重复评测工作台也能导入外部历史记录，检查同一道题的多次表现，以及只关注一个指标时会漏掉哪些问题。
 
-这是面向模型评测 / Agent 工程岗位的本地项目。重点是业务建模、执行可靠性、评测有效性、成本约束和可复核决策。状态评分、配对比较、bootstrap、Pareto 和发布门禁均有成熟近邻；本项目不声称提出新的评测算法。
+[重复评测与退款复核](docs/reliability.md) · [订单数据卡](docs/orderops-data-card.md) · [实验协议](docs/v2-experiment-design.md) · [升级政策](docs/upgrade-decisions.md) · [复现说明](docs/reproducibility.md) · [相关工作](research/v2-goal-review.md)
 
-[产品目标](docs/product-goal.md) · [选题与最近邻审查](research/v2-goal-review.md) · [订单数据卡](docs/orderops-data-card.md) · [实验协议](docs/v2-experiment-design.md) · [交付与复现](docs/reproducibility.md)
+## v0.4 · 用三个问题复核 3,336 条公开轨迹
 
-![OrderOps 完整测试工作台](docs/figures/orderops-overview.png)
+先用 Python 3.12+ 在项目根目录生成离线网页，无需安装依赖或提供模型密钥。
 
-## v0.3：明确回答一次升级是否值得
+```bash
+python3 scripts/verify_v4.py --html runs/repeat.html
+```
+
+1. **单次成功和稳定完成是否一致？** 在 [τ²-bench 的 2025 年历史记录](https://github.com/sierra-research/tau2-bench/tree/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/results/final)里，航空 GPT-4.1 与 o4-mini 配置分别通过 112/200 和 118/200 次。四次全过的任务由 20/50 降到 19/50，逐题配对为新增 7 道、失去 8 道。
+2. **原评分通过，用户看到的金额也对吗？** 打开 `runs/repeat.html`，点击“查看 6 条金额差异”。任务 30 有两条原评分通过的轨迹，工具各新增 414 美元退款，回复分别写成 61 和 207 美元。规则仅覆盖航空 600 条中的 64 条，保留原分并显示原件位置。
+3. **只判断四次能否全过，可以省多少次？** 按重复编号首败即停，可略过 1,275/3,336 次，逐项保留 834 个判定，却会漏掉上面两条记录。改为航空全读、其他两域首败即停，可略过 1,038 次。切换回放模式，拖动补查预算可对比漏检风险。
+
+这些数字来自同一批已保存的日志。外部导入核验原有评分组成与工具对应关系，未重新运行模型、重建上游数据库或减少已付费用。完整的 [方法、来源与反例](docs/reliability.md) 包含原件下载命令、顺序敏感性检验和另一批 100 条记录上的覆盖限制。
+
+![重复评测工作台，展示航空任务的单次成功率与四次全过率变化](docs/figures/reliability.png)
+
+## v0.3 · 明确回答一次升级是否值得
 
 先指定当前配置和候选配置，再用可编辑政策检查总体质量、每类任务、质量退化、安全、成本与延迟。每项决定都附理由，失败可定位到成对原始轨迹。CLI 返回明确退出码，可用于 CI；网页按需加载摘要和轨迹。五个已发布实验的在线首屏实测约 52 KiB，之前仅紧凑实验数据就约 72.5 MiB；选中实验与轨迹会分别追加读取。
 
@@ -30,7 +42,9 @@ PYTHONPATH=src python3 -m evalanchor arena assess \
 
 [使用说明与四个决定例子](docs/upgrade-decisions.md) · [先审查再改进的记录](docs/review-v0.3.md) · [更新日志](CHANGELOG.md)
 
-## 先看已经保存的实验
+## 复核 OrderOps 本地实验
+
+![OrderOps 完整测试工作台](docs/figures/orderops-overview.png)
 
 macOS / Linux，Python 3.12+。以下命令全部离线，不需要 API 密钥：
 
@@ -165,6 +179,6 @@ scripts/             恢复、离线核验、框架验收与可复现打包
 
 核心运行库使用 Python 标准库；Inspect、Transformers 等是可选集成依赖。`requirements-tested.txt` 记录本机历史验证环境，不是所有平台必须安装的通用依赖锁。
 
-`python scripts/verify_release.py` 默认核验 v1、完整 v2 交付与 v0.3 的四组升级决定，缺失必需实验会失败，不会静默跳过。`python scripts/package_release.py` 生成带逐文件 SHA256 清单的源码与证据 ZIP，排除密钥、依赖、权重、数据库、冗余调用缓存和嵌套发布包。wheel 用于安装运行库，完整 ZIP 提供研究、测试与可离线重放的证据。
+`python scripts/verify_release.py` 默认核验 v1、完整 v2 交付、v0.3 的四组升级决定及 v0.4 的重复评测结果，缺失必需实验会失败，不会静默跳过。`python scripts/package_release.py` 生成带逐文件 SHA256 清单的源码与证据 ZIP，排除密钥、依赖、权重、数据库、冗余调用缓存和嵌套发布包。wheel 用于安装运行库，完整 ZIP 提供研究、测试与可离线重放的证据。
 
 v0.2 历史验证为 664 项测试与 13 项子测试；72/72 个环境任务参考策略可达。v0.3 增加升级政策、按需加载、独立分析及实际构建边界验证。CI 配置包括多 Python 版本单元测试、离线证据复核、双框架 fixture 往返及打包后安装验证。配置存在不等于远端运行成功，远端状态以 GitHub Actions 的实际记录为准。源代码和自建数据采用 MIT；上游和模型权利边界见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

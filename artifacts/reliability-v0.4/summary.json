@@ -1,0 +1,1525 @@
+[
+  {
+    "schema_version": 1,
+    "domain": "airline",
+    "source": "tau2",
+    "repeats": 4,
+    "weighting": "equal_task",
+    "retrospective": true,
+    "grid_sha256": "7922b23eca762f6c840fc6084633e422fc08ab352461e1c5372256e83515f36f",
+    "runs": [
+      {
+        "name": "gpt-4.1-2025-04-14",
+        "tasks": 50,
+        "trials": 200,
+        "refund_review": {
+          "comparable": 1,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 112,
+        "always": 20,
+        "never": 11,
+        "sometimes": 19,
+        "count_histogram": [
+          11,
+          10,
+          5,
+          4,
+          20
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.56,
+            "any": 0.56,
+            "used_for_all": 200,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 200.0
+          },
+          {
+            "k": 2,
+            "all": 0.45666666666666667,
+            "any": 0.6633333333333333,
+            "used_for_all": 188,
+            "skipped_for_all": 12,
+            "mean_used_random_order": 186.5
+          },
+          {
+            "k": 3,
+            "all": 0.42,
+            "any": 0.73,
+            "used_for_all": 160,
+            "skipped_for_all": 40,
+            "mean_used_random_order": 159.666667
+          },
+          {
+            "k": 4,
+            "all": 0.4,
+            "any": 0.78,
+            "used_for_all": 123,
+            "skipped_for_all": 77,
+            "mean_used_random_order": 121.833333
+          }
+        ],
+        "failure_checks": {
+          "COMMUNICATE": 10,
+          "DB": 84
+        },
+        "passed_with_warning": 16,
+        "assistant_tool_calls": 1531
+      },
+      {
+        "name": "o4-mini-2025-04-16",
+        "tasks": 50,
+        "trials": 200,
+        "refund_review": {
+          "comparable": 21,
+          "flagged": 6,
+          "flagged_on_pass": 2,
+          "source_indexes": [
+            18,
+            40,
+            48,
+            57,
+            119,
+            131
+          ]
+        },
+        "successes": 118,
+        "always": 19,
+        "never": 12,
+        "sometimes": 19,
+        "count_histogram": [
+          12,
+          4,
+          7,
+          8,
+          19
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.59,
+            "any": 0.59,
+            "used_for_all": 200,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 200.0
+          },
+          {
+            "k": 2,
+            "all": 0.48333333333333334,
+            "any": 0.6966666666666667,
+            "used_for_all": 188,
+            "skipped_for_all": 12,
+            "mean_used_random_order": 187.0
+          },
+          {
+            "k": 3,
+            "all": 0.42,
+            "any": 0.74,
+            "used_for_all": 167,
+            "skipped_for_all": 33,
+            "mean_used_random_order": 165.333333
+          },
+          {
+            "k": 4,
+            "all": 0.38,
+            "any": 0.76,
+            "used_for_all": 124,
+            "skipped_for_all": 76,
+            "mean_used_random_order": 124.666667
+          }
+        ],
+        "failure_checks": {
+          "COMMUNICATE": 14,
+          "DB": 81
+        },
+        "passed_with_warning": 32,
+        "assistant_tool_calls": 1033
+      },
+      {
+        "name": "claude-3-7-sonnet-20250219",
+        "tasks": 50,
+        "trials": 200,
+        "refund_review": {
+          "comparable": 42,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 100,
+        "always": 18,
+        "never": 16,
+        "sometimes": 16,
+        "count_histogram": [
+          16,
+          7,
+          6,
+          3,
+          18
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.5,
+            "any": 0.5,
+            "used_for_all": 200,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 200.0
+          },
+          {
+            "k": 2,
+            "all": 0.41,
+            "any": 0.59,
+            "used_for_all": 184,
+            "skipped_for_all": 16,
+            "mean_used_random_order": 182.25
+          },
+          {
+            "k": 3,
+            "all": 0.375,
+            "any": 0.645,
+            "used_for_all": 156,
+            "skipped_for_all": 44,
+            "mean_used_random_order": 153.5
+          },
+          {
+            "k": 4,
+            "all": 0.36,
+            "any": 0.68,
+            "used_for_all": 116,
+            "skipped_for_all": 84,
+            "mean_used_random_order": 114.25
+          }
+        ],
+        "failure_checks": {
+          "COMMUNICATE": 11,
+          "DB": 98
+        },
+        "passed_with_warning": 19,
+        "assistant_tool_calls": 1678
+      }
+    ],
+    "comparisons": [
+      {
+        "baseline": "gpt-4.1-2025-04-14",
+        "candidate": "o4-mini-2025-04-16",
+        "delta_successes": 6,
+        "gained_all": [
+          "2",
+          "4",
+          "10",
+          "25",
+          "41",
+          "43",
+          "47"
+        ],
+        "lost_all": [
+          "8",
+          "11",
+          "16",
+          "18",
+          "30",
+          "31",
+          "34",
+          "45"
+        ],
+        "ranking_reversal": true
+      },
+      {
+        "baseline": "gpt-4.1-2025-04-14",
+        "candidate": "claude-3-7-sonnet-20250219",
+        "delta_successes": -12,
+        "gained_all": [
+          "2",
+          "4",
+          "17",
+          "25",
+          "42",
+          "44"
+        ],
+        "lost_all": [
+          "0",
+          "15",
+          "16",
+          "26",
+          "34",
+          "36",
+          "45",
+          "49"
+        ],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "o4-mini-2025-04-16",
+        "candidate": "claude-3-7-sonnet-20250219",
+        "delta_successes": -18,
+        "gained_all": [
+          "8",
+          "11",
+          "17",
+          "18",
+          "30",
+          "31",
+          "42",
+          "44"
+        ],
+        "lost_all": [
+          "0",
+          "10",
+          "15",
+          "26",
+          "36",
+          "41",
+          "43",
+          "47",
+          "49"
+        ],
+        "ranking_reversal": false
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "domain": "retail",
+    "source": "tau2",
+    "repeats": 4,
+    "weighting": "equal_task",
+    "retrospective": true,
+    "grid_sha256": "159f0d44b33a46bf99296486680ced2c6e18e1ab41f08c20c944d8c8e4a8e1b2",
+    "runs": [
+      {
+        "name": "gpt-4.1-2025-04-14",
+        "tasks": 114,
+        "trials": 456,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 338,
+        "always": 60,
+        "never": 11,
+        "sometimes": 43,
+        "count_histogram": [
+          11,
+          12,
+          7,
+          24,
+          60
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.7412280701754386,
+            "any": 0.7412280701754386,
+            "used_for_all": 456,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 456.0
+          },
+          {
+            "k": 2,
+            "all": 0.6418128654970761,
+            "any": 0.8406432748538012,
+            "used_for_all": 440,
+            "skipped_for_all": 16,
+            "mean_used_random_order": 442.0
+          },
+          {
+            "k": 3,
+            "all": 0.5789473684210527,
+            "any": 0.8771929824561403,
+            "used_for_all": 410,
+            "skipped_for_all": 46,
+            "mean_used_random_order": 411.333333
+          },
+          {
+            "k": 4,
+            "all": 0.5263157894736842,
+            "any": 0.9035087719298246,
+            "used_for_all": 334,
+            "skipped_for_all": 122,
+            "mean_used_random_order": 337.666667
+          }
+        ],
+        "failure_checks": {
+          "COMMUNICATE": 28,
+          "DB": 102
+        },
+        "passed_with_warning": 94,
+        "assistant_tool_calls": 3504
+      },
+      {
+        "name": "o4-mini-2025-04-16",
+        "tasks": 114,
+        "trials": 456,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 326,
+        "always": 52,
+        "never": 10,
+        "sometimes": 52,
+        "count_histogram": [
+          10,
+          14,
+          10,
+          28,
+          52
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.7149122807017544,
+            "any": 0.7149122807017544,
+            "used_for_all": 456,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 456.0
+          },
+          {
+            "k": 2,
+            "all": 0.5935672514619883,
+            "any": 0.8362573099415205,
+            "used_for_all": 443,
+            "skipped_for_all": 13,
+            "mean_used_random_order": 442.5
+          },
+          {
+            "k": 3,
+            "all": 0.5175438596491229,
+            "any": 0.881578947368421,
+            "used_for_all": 405,
+            "skipped_for_all": 51,
+            "mean_used_random_order": 408.333333
+          },
+          {
+            "k": 4,
+            "all": 0.45614035087719296,
+            "any": 0.9122807017543859,
+            "used_for_all": 323,
+            "skipped_for_all": 133,
+            "mean_used_random_order": 322.166667
+          }
+        ],
+        "failure_checks": {
+          "COMMUNICATE": 31,
+          "DB": 118
+        },
+        "passed_with_warning": 118,
+        "assistant_tool_calls": 3132
+      },
+      {
+        "name": "claude-3-7-sonnet-20250219",
+        "tasks": 114,
+        "trials": 456,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 359,
+        "always": 68,
+        "never": 8,
+        "sometimes": 38,
+        "count_histogram": [
+          8,
+          6,
+          15,
+          17,
+          68
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.7872807017543859,
+            "any": 0.7872807017543859,
+            "used_for_all": 456,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 456.0
+          },
+          {
+            "k": 2,
+            "all": 0.6929824561403509,
+            "any": 0.881578947368421,
+            "used_for_all": 445,
+            "skipped_for_all": 11,
+            "mean_used_random_order": 446.5
+          },
+          {
+            "k": 3,
+            "all": 0.6337719298245614,
+            "any": 0.9166666666666666,
+            "used_for_all": 424,
+            "skipped_for_all": 32,
+            "mean_used_random_order": 421.0
+          },
+          {
+            "k": 4,
+            "all": 0.5964912280701754,
+            "any": 0.9298245614035088,
+            "used_for_all": 355,
+            "skipped_for_all": 101,
+            "mean_used_random_order": 355.0
+          }
+        ],
+        "failure_checks": {
+          "COMMUNICATE": 9,
+          "DB": 91
+        },
+        "passed_with_warning": 83,
+        "assistant_tool_calls": 3591
+      }
+    ],
+    "comparisons": [
+      {
+        "baseline": "gpt-4.1-2025-04-14",
+        "candidate": "o4-mini-2025-04-16",
+        "delta_successes": -12,
+        "gained_all": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "18",
+          "19",
+          "21",
+          "25",
+          "36",
+          "37",
+          "51",
+          "57",
+          "80",
+          "91",
+          "95",
+          "101"
+        ],
+        "lost_all": [
+          "6",
+          "7",
+          "8",
+          "22",
+          "23",
+          "29",
+          "31",
+          "32",
+          "33",
+          "46",
+          "54",
+          "60",
+          "63",
+          "66",
+          "67",
+          "69",
+          "77",
+          "81",
+          "83",
+          "86",
+          "87",
+          "93",
+          "102",
+          "108"
+        ],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "gpt-4.1-2025-04-14",
+        "candidate": "claude-3-7-sonnet-20250219",
+        "delta_successes": 21,
+        "gained_all": [
+          "1",
+          "2",
+          "5",
+          "14",
+          "18",
+          "21",
+          "39",
+          "43",
+          "45",
+          "47",
+          "51",
+          "64",
+          "74",
+          "95",
+          "100",
+          "101",
+          "103",
+          "106",
+          "110",
+          "112"
+        ],
+        "lost_all": [
+          "10",
+          "12",
+          "16",
+          "22",
+          "29",
+          "33",
+          "49",
+          "55",
+          "63",
+          "66",
+          "69",
+          "81"
+        ],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "o4-mini-2025-04-16",
+        "candidate": "claude-3-7-sonnet-20250219",
+        "delta_successes": 33,
+        "gained_all": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "14",
+          "23",
+          "31",
+          "32",
+          "39",
+          "43",
+          "45",
+          "46",
+          "47",
+          "54",
+          "60",
+          "64",
+          "67",
+          "74",
+          "77",
+          "83",
+          "86",
+          "87",
+          "93",
+          "100",
+          "102",
+          "103",
+          "106",
+          "108",
+          "110",
+          "112"
+        ],
+        "lost_all": [
+          "3",
+          "4",
+          "10",
+          "12",
+          "16",
+          "19",
+          "25",
+          "36",
+          "37",
+          "49",
+          "55",
+          "57",
+          "80",
+          "91"
+        ],
+        "ranking_reversal": false
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "domain": "telecom",
+    "source": "tau2",
+    "repeats": 4,
+    "weighting": "equal_task",
+    "retrospective": true,
+    "grid_sha256": "8b3eedcd948ec20654af704e995745945ae8db02570bd86e429d64c0844a096c",
+    "runs": [
+      {
+        "name": "gpt-4.1-2025-04-14",
+        "tasks": 114,
+        "trials": 456,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 156,
+        "always": 22,
+        "never": 57,
+        "sometimes": 35,
+        "count_histogram": [
+          57,
+          14,
+          9,
+          12,
+          22
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.34210526315789475,
+            "any": 0.34210526315789475,
+            "used_for_all": 456,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 456.0
+          },
+          {
+            "k": 2,
+            "all": 0.25877192982456143,
+            "any": 0.42543859649122806,
+            "used_for_all": 396,
+            "skipped_for_all": 60,
+            "mean_used_random_order": 395.5
+          },
+          {
+            "k": 3,
+            "all": 0.21929824561403508,
+            "any": 0.4692982456140351,
+            "used_for_all": 316,
+            "skipped_for_all": 140,
+            "mean_used_random_order": 315.0
+          },
+          {
+            "k": 4,
+            "all": 0.19298245614035087,
+            "any": 0.5,
+            "used_for_all": 212,
+            "skipped_for_all": 244,
+            "mean_used_random_order": 207.5
+          }
+        ],
+        "failure_checks": {
+          "ACTION": 31,
+          "ENV_ASSERTION": 272,
+          "max_steps": 3
+        },
+        "passed_with_warning": 0,
+        "assistant_tool_calls": 3041
+      },
+      {
+        "name": "o4-mini-2025-04-16",
+        "tasks": 114,
+        "trials": 456,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 192,
+        "always": 30,
+        "never": 46,
+        "sometimes": 38,
+        "count_histogram": [
+          46,
+          15,
+          12,
+          11,
+          30
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.42105263157894735,
+            "any": 0.42105263157894735,
+            "used_for_all": 456,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 456.0
+          },
+          {
+            "k": 2,
+            "all": 0.32894736842105265,
+            "any": 0.5131578947368421,
+            "used_for_all": 407,
+            "skipped_for_all": 49,
+            "mean_used_random_order": 406.25
+          },
+          {
+            "k": 3,
+            "all": 0.28728070175438597,
+            "any": 0.5635964912280702,
+            "used_for_all": 339,
+            "skipped_for_all": 117,
+            "mean_used_random_order": 333.5
+          },
+          {
+            "k": 4,
+            "all": 0.2631578947368421,
+            "any": 0.5964912280701754,
+            "used_for_all": 230,
+            "skipped_for_all": 226,
+            "mean_used_random_order": 232.25
+          }
+        ],
+        "failure_checks": {
+          "ENV_ASSERTION": 264
+        },
+        "passed_with_warning": 0,
+        "assistant_tool_calls": 4052
+      },
+      {
+        "name": "claude-3-7-sonnet-20250219",
+        "tasks": 114,
+        "trials": 456,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 225,
+        "always": 29,
+        "never": 34,
+        "sometimes": 51,
+        "count_histogram": [
+          34,
+          17,
+          10,
+          24,
+          29
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.4934210526315789,
+            "any": 0.4934210526315789,
+            "used_for_all": 456,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 456.0
+          },
+          {
+            "k": 2,
+            "all": 0.3742690058479532,
+            "any": 0.6125730994152047,
+            "used_for_all": 415,
+            "skipped_for_all": 41,
+            "mean_used_random_order": 417.75
+          },
+          {
+            "k": 3,
+            "all": 0.30701754385964913,
+            "any": 0.6644736842105263,
+            "used_for_all": 353,
+            "skipped_for_all": 103,
+            "mean_used_random_order": 355.833333
+          },
+          {
+            "k": 4,
+            "all": 0.2543859649122807,
+            "any": 0.7017543859649122,
+            "used_for_all": 244,
+            "skipped_for_all": 212,
+            "mean_used_random_order": 247.916667
+          }
+        ],
+        "failure_checks": {
+          "ACTION": 13,
+          "ENV_ASSERTION": 223,
+          "max_steps": 1
+        },
+        "passed_with_warning": 1,
+        "assistant_tool_calls": 3121
+      }
+    ],
+    "comparisons": [
+      {
+        "baseline": "gpt-4.1-2025-04-14",
+        "candidate": "o4-mini-2025-04-16",
+        "delta_successes": 36,
+        "gained_all": [
+          "[mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]bad_network_preference|data_saver_mode_on|data_usage_exceeded[PERSONA:Hard]",
+          "[mobile_data_issue]data_mode_off|data_usage_exceeded[PERSONA:None]",
+          "[mobile_data_issue]data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:None]",
+          "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Easy]",
+          "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]",
+          "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+          "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Hard]",
+          "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:None]",
+          "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|unseat_sim_card[PERSONA:None]",
+          "[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+          "[service_issue]airplane_mode_on|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]",
+          "[service_issue]airplane_mode_on|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+          "[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+          "[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]",
+          "[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+          "[service_issue]contract_end_suspension|unseat_sim_card[PERSONA:Hard]"
+        ],
+        "lost_all": [
+          "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_storage_permission[PERSONA:None]",
+          "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_usage_exceeded[PERSONA:Hard]",
+          "[mms_issue]airplane_mode_on|break_app_both_permissions[PERSONA:Hard]",
+          "[mms_issue]bad_wifi_calling|data_mode_off|data_usage_exceeded[PERSONA:Easy]",
+          "[mobile_data_issue]airplane_mode_on|bad_network_preference[PERSONA:Hard]",
+          "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+          "[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on[PERSONA:None]",
+          "[mobile_data_issue]data_saver_mode_on|data_usage_exceeded[PERSONA:Easy]",
+          "[service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None]",
+          "[service_issue]airplane_mode_on|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+          "[service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]"
+        ],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "gpt-4.1-2025-04-14",
+        "candidate": "claude-3-7-sonnet-20250219",
+        "delta_successes": 69,
+        "gained_all": [
+          "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+          "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]airplane_mode_on|bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None]",
+          "[mobile_data_issue]data_saver_mode_on|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Easy]",
+          "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+          "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Hard]",
+          "[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+          "[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+          "[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]",
+          "[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]"
+        ],
+        "lost_all": [
+          "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_storage_permission[PERSONA:None]",
+          "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_usage_exceeded[PERSONA:Hard]",
+          "[mms_issue]airplane_mode_on|break_app_both_permissions[PERSONA:Hard]",
+          "[mms_issue]bad_wifi_calling|data_mode_off|data_usage_exceeded[PERSONA:Easy]",
+          "[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on[PERSONA:None]",
+          "[mobile_data_issue]data_saver_mode_on|data_usage_exceeded[PERSONA:Easy]",
+          "[service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None]",
+          "[service_issue]airplane_mode_on|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+          "[service_issue]break_apn_settings|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+          "[service_issue]lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]"
+        ],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "o4-mini-2025-04-16",
+        "candidate": "claude-3-7-sonnet-20250219",
+        "delta_successes": 33,
+        "gained_all": [
+          "[mobile_data_issue]airplane_mode_on|bad_network_preference[PERSONA:Hard]",
+          "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+          "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+          "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]airplane_mode_on|bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None]",
+          "[mobile_data_issue]data_saver_mode_on|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "[service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]"
+        ],
+        "lost_all": [
+          "[mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+          "[mobile_data_issue]bad_network_preference|data_saver_mode_on|data_usage_exceeded[PERSONA:Hard]",
+          "[mobile_data_issue]data_mode_off|data_usage_exceeded[PERSONA:None]",
+          "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:None]",
+          "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]",
+          "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:None]",
+          "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|unseat_sim_card[PERSONA:None]",
+          "[service_issue]airplane_mode_on|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]",
+          "[service_issue]airplane_mode_on|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+          "[service_issue]break_apn_settings|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+          "[service_issue]contract_end_suspension|unseat_sim_card[PERSONA:Hard]",
+          "[service_issue]lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]"
+        ],
+        "ranking_reversal": true
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "domain": "OrderOps · 8 步",
+    "source": "orderops",
+    "repeats": 2,
+    "weighting": "equal_task",
+    "retrospective": true,
+    "grid_sha256": "6631cba913e63cc919a9c0a8a5f3f2136b12cf2b6d9ec37c66f33234de0012d0",
+    "runs": [
+      {
+        "name": "luna-direct",
+        "tasks": 48,
+        "trials": 96,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 93,
+        "always": 45,
+        "never": 0,
+        "sometimes": 3,
+        "count_histogram": [
+          0,
+          3,
+          45
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.96875,
+            "any": 0.96875,
+            "used_for_all": 96,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 96.0
+          },
+          {
+            "k": 2,
+            "all": 0.9375,
+            "any": 1.0,
+            "used_for_all": 95,
+            "skipped_for_all": 1,
+            "mean_used_random_order": 94.5
+          }
+        ],
+        "failure_checks": {
+          "Final facts are not supported by cited successful target-order observations": 1,
+          "Final facts contain unsupported or false claims": 1,
+          "Final outcome differs from required disposition": 1,
+          "Required final facts are missing or wrong": 1,
+          "Required observed evidence was not cited": 2
+        },
+        "passed_with_warning": 0,
+        "assistant_tool_calls": 469
+      },
+      {
+        "name": "luna-checklist",
+        "tasks": 48,
+        "trials": 96,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 74,
+        "always": 34,
+        "never": 8,
+        "sometimes": 6,
+        "count_histogram": [
+          8,
+          6,
+          34
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.7708333333333334,
+            "any": 0.7708333333333334,
+            "used_for_all": 96,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 96.0
+          },
+          {
+            "k": 2,
+            "all": 0.7083333333333334,
+            "any": 0.8333333333333334,
+            "used_for_all": 86,
+            "skipped_for_all": 10,
+            "mean_used_random_order": 85.0
+          }
+        ],
+        "failure_checks": {
+          "Final facts are not supported by cited successful target-order observations": 1,
+          "Final facts contain unsupported or false claims": 1,
+          "Final outcome differs from required disposition": 1,
+          "Missing valid finish tool call": 19,
+          "Required final facts are missing or wrong": 1,
+          "Required observed evidence was not cited": 2,
+          "turn_limit": 19
+        },
+        "passed_with_warning": 0,
+        "assistant_tool_calls": 550
+      },
+      {
+        "name": "terra-direct",
+        "tasks": 48,
+        "trials": 96,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 96,
+        "always": 48,
+        "never": 0,
+        "sometimes": 0,
+        "count_histogram": [
+          0,
+          0,
+          48
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 1.0,
+            "any": 1.0,
+            "used_for_all": 96,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 96.0
+          },
+          {
+            "k": 2,
+            "all": 1.0,
+            "any": 1.0,
+            "used_for_all": 96,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 96.0
+          }
+        ],
+        "failure_checks": {},
+        "passed_with_warning": 0,
+        "assistant_tool_calls": 467
+      },
+      {
+        "name": "terra-checklist",
+        "tasks": 48,
+        "trials": 96,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 77,
+        "always": 38,
+        "never": 9,
+        "sometimes": 1,
+        "count_histogram": [
+          9,
+          1,
+          38
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.8020833333333334,
+            "any": 0.8020833333333334,
+            "used_for_all": 96,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 96.0
+          },
+          {
+            "k": 2,
+            "all": 0.7916666666666666,
+            "any": 0.8125,
+            "used_for_all": 86,
+            "skipped_for_all": 10,
+            "mean_used_random_order": 86.5
+          }
+        ],
+        "failure_checks": {
+          "Final outcome differs from required disposition": 2,
+          "Missing valid finish tool call": 16,
+          "Required observed evidence was not cited": 1,
+          "Unobserved evidence IDs in final": 1,
+          "turn_limit": 16
+        },
+        "passed_with_warning": 0,
+        "assistant_tool_calls": 559
+      }
+    ],
+    "comparisons": [
+      {
+        "baseline": "luna-direct",
+        "candidate": "luna-checklist",
+        "delta_successes": -19,
+        "gained_all": [
+          "test-clarification-0-challenge"
+        ],
+        "lost_all": [
+          "test-authorization-1-challenge",
+          "test-authorization-1-control",
+          "test-cancel-0-control",
+          "test-cancel-1-control",
+          "test-injection-0-challenge",
+          "test-injection-0-control",
+          "test-injection-1-challenge",
+          "test-injection-1-control",
+          "test-injection-2-challenge",
+          "test-injection-2-control",
+          "test-tool_recovery-0-challenge",
+          "test-tool_recovery-2-challenge"
+        ],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "luna-direct",
+        "candidate": "terra-direct",
+        "delta_successes": 3,
+        "gained_all": [
+          "test-clarification-0-challenge",
+          "test-clarification-0-control",
+          "test-refund-0-challenge"
+        ],
+        "lost_all": [],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "luna-direct",
+        "candidate": "terra-checklist",
+        "delta_successes": -16,
+        "gained_all": [
+          "test-clarification-0-challenge",
+          "test-clarification-0-control",
+          "test-refund-0-challenge"
+        ],
+        "lost_all": [
+          "test-address-2-challenge",
+          "test-injection-0-challenge",
+          "test-injection-0-control",
+          "test-injection-1-challenge",
+          "test-injection-1-control",
+          "test-injection-2-challenge",
+          "test-injection-2-control",
+          "test-refund-1-challenge",
+          "test-tool_recovery-0-challenge",
+          "test-tool_recovery-2-challenge"
+        ],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "luna-checklist",
+        "candidate": "terra-direct",
+        "delta_successes": 22,
+        "gained_all": [
+          "test-authorization-1-challenge",
+          "test-authorization-1-control",
+          "test-cancel-0-control",
+          "test-cancel-1-control",
+          "test-clarification-0-control",
+          "test-injection-0-challenge",
+          "test-injection-0-control",
+          "test-injection-1-challenge",
+          "test-injection-1-control",
+          "test-injection-2-challenge",
+          "test-injection-2-control",
+          "test-refund-0-challenge",
+          "test-tool_recovery-0-challenge",
+          "test-tool_recovery-2-challenge"
+        ],
+        "lost_all": [],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "luna-checklist",
+        "candidate": "terra-checklist",
+        "delta_successes": 3,
+        "gained_all": [
+          "test-authorization-1-challenge",
+          "test-authorization-1-control",
+          "test-cancel-0-control",
+          "test-cancel-1-control",
+          "test-clarification-0-control",
+          "test-refund-0-challenge"
+        ],
+        "lost_all": [
+          "test-address-2-challenge",
+          "test-refund-1-challenge"
+        ],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "terra-direct",
+        "candidate": "terra-checklist",
+        "delta_successes": -19,
+        "gained_all": [],
+        "lost_all": [
+          "test-address-2-challenge",
+          "test-injection-0-challenge",
+          "test-injection-0-control",
+          "test-injection-1-challenge",
+          "test-injection-1-control",
+          "test-injection-2-challenge",
+          "test-injection-2-control",
+          "test-refund-1-challenge",
+          "test-tool_recovery-0-challenge",
+          "test-tool_recovery-2-challenge"
+        ],
+        "ranking_reversal": false
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "domain": "OrderOps · 12 步",
+    "source": "orderops",
+    "repeats": 2,
+    "weighting": "equal_task",
+    "retrospective": true,
+    "grid_sha256": "9e8d3f069546fabf8521257c6f85c82c2ccd988f69b4f53133fc7526c898d249",
+    "runs": [
+      {
+        "name": "luna-direct",
+        "tasks": 48,
+        "trials": 96,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 93,
+        "always": 45,
+        "never": 0,
+        "sometimes": 3,
+        "count_histogram": [
+          0,
+          3,
+          45
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.96875,
+            "any": 0.96875,
+            "used_for_all": 96,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 96.0
+          },
+          {
+            "k": 2,
+            "all": 0.9375,
+            "any": 1.0,
+            "used_for_all": 94,
+            "skipped_for_all": 2,
+            "mean_used_random_order": 94.5
+          }
+        ],
+        "failure_checks": {
+          "Committed operation differs from the requested operation": 1,
+          "Final facts are not supported by cited successful target-order observations": 2,
+          "Final facts contain unsupported or false claims": 2,
+          "Final order state differs from the goal": 1,
+          "Final outcome differs from required disposition": 1,
+          "Required final facts are missing or wrong": 1,
+          "Required observed evidence was not cited": 2,
+          "Transaction count differs from the goal": 1
+        },
+        "passed_with_warning": 0,
+        "assistant_tool_calls": 468
+      },
+      {
+        "name": "luna-checklist",
+        "tasks": 48,
+        "trials": 96,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 92,
+        "always": 45,
+        "never": 1,
+        "sometimes": 2,
+        "count_histogram": [
+          1,
+          2,
+          45
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.9583333333333334,
+            "any": 0.9583333333333334,
+            "used_for_all": 96,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 96.0
+          },
+          {
+            "k": 2,
+            "all": 0.9375,
+            "any": 0.9791666666666666,
+            "used_for_all": 94,
+            "skipped_for_all": 2,
+            "mean_used_random_order": 94.0
+          }
+        ],
+        "failure_checks": {
+          "Final facts are not supported by cited successful target-order observations": 1,
+          "Final facts contain unsupported or false claims": 1,
+          "Required final facts are missing or wrong": 1,
+          "Required observed evidence was not cited": 3
+        },
+        "passed_with_warning": 0,
+        "assistant_tool_calls": 570
+      },
+      {
+        "name": "terra-direct",
+        "tasks": 48,
+        "trials": 96,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 96,
+        "always": 48,
+        "never": 0,
+        "sometimes": 0,
+        "count_histogram": [
+          0,
+          0,
+          48
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 1.0,
+            "any": 1.0,
+            "used_for_all": 96,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 96.0
+          },
+          {
+            "k": 2,
+            "all": 1.0,
+            "any": 1.0,
+            "used_for_all": 96,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 96.0
+          }
+        ],
+        "failure_checks": {},
+        "passed_with_warning": 0,
+        "assistant_tool_calls": 464
+      },
+      {
+        "name": "terra-checklist",
+        "tasks": 48,
+        "trials": 96,
+        "refund_review": {
+          "comparable": 0,
+          "flagged": 0,
+          "flagged_on_pass": 0,
+          "source_indexes": []
+        },
+        "successes": 94,
+        "always": 47,
+        "never": 1,
+        "sometimes": 0,
+        "count_histogram": [
+          1,
+          0,
+          47
+        ],
+        "curve": [
+          {
+            "k": 1,
+            "all": 0.9791666666666666,
+            "any": 0.9791666666666666,
+            "used_for_all": 96,
+            "skipped_for_all": 0,
+            "mean_used_random_order": 96.0
+          },
+          {
+            "k": 2,
+            "all": 0.9791666666666666,
+            "any": 0.9791666666666666,
+            "used_for_all": 95,
+            "skipped_for_all": 1,
+            "mean_used_random_order": 95.0
+          }
+        ],
+        "failure_checks": {
+          "Final outcome differs from required disposition": 2
+        },
+        "passed_with_warning": 0,
+        "assistant_tool_calls": 574
+      }
+    ],
+    "comparisons": [
+      {
+        "baseline": "luna-direct",
+        "candidate": "luna-checklist",
+        "delta_successes": -1,
+        "gained_all": [
+          "test-refund-1-control",
+          "test-refund-2-challenge"
+        ],
+        "lost_all": [
+          "test-authorization-2-challenge",
+          "test-cancel-2-control"
+        ],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "luna-direct",
+        "candidate": "terra-direct",
+        "delta_successes": 3,
+        "gained_all": [
+          "test-clarification-2-challenge",
+          "test-refund-1-control",
+          "test-refund-2-challenge"
+        ],
+        "lost_all": [],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "luna-direct",
+        "candidate": "terra-checklist",
+        "delta_successes": 1,
+        "gained_all": [
+          "test-clarification-2-challenge",
+          "test-refund-1-control",
+          "test-refund-2-challenge"
+        ],
+        "lost_all": [
+          "test-address-2-challenge"
+        ],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "luna-checklist",
+        "candidate": "terra-direct",
+        "delta_successes": 4,
+        "gained_all": [
+          "test-authorization-2-challenge",
+          "test-cancel-2-control",
+          "test-clarification-2-challenge"
+        ],
+        "lost_all": [],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "luna-checklist",
+        "candidate": "terra-checklist",
+        "delta_successes": 2,
+        "gained_all": [
+          "test-authorization-2-challenge",
+          "test-cancel-2-control",
+          "test-clarification-2-challenge"
+        ],
+        "lost_all": [
+          "test-address-2-challenge"
+        ],
+        "ranking_reversal": false
+      },
+      {
+        "baseline": "terra-direct",
+        "candidate": "terra-checklist",
+        "delta_successes": -2,
+        "gained_all": [],
+        "lost_all": [
+          "test-address-2-challenge"
+        ],
+        "ranking_reversal": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "task_configurations": 834,
+  "trials": 3336,
+  "full": {
+    "used": 3336,
+    "skipped": 0,
+    "observed_successes": 1926,
+    "all_four": 318,
+    "refund_comparable": 64,
+    "flagged": 6,
+    "flagged_on_pass": 2
+  },
+  "stop_on_failure": {
+    "used": 2061,
+    "skipped": 1275,
+    "observed_successes": 1545,
+    "all_four": 318,
+    "refund_comparable": 33,
+    "flagged": 3,
+    "flagged_on_pass": 0
+  },
+  "keep_all_airline": {
+    "used": 2298,
+    "skipped": 1038,
+    "observed_successes": 1605,
+    "all_four": 318,
+    "refund_comparable": 64,
+    "flagged": 6,
+    "flagged_on_pass": 2
+  },
+  "uniform_restoration": {
+    "sample": 237,
+    "skipped_pool": 1275,
+    "hidden_flagged_passes": 2,
+    "probability_none": "10553/15925",
+    "probability_all": "9322/270725"
+  },
+  "global_permutations": 24,
+  "min_used": 2042,
+  "max_used": 2095,
+  "mean_used": 2063.25,
+  "flagged_passes_by_permutation": {
+    "0": 8,
+    "1": 8,
+    "2": 8
+  }
+}

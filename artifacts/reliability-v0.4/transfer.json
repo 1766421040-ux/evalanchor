@@ -1,0 +1,37 @@
+{
+  "dataset": "changdae/tau2-uq-artifacts",
+  "revision": "30101eb91ab7d8c6e52b2d41c7fc6bd7c17c3180",
+  "scope": "Independent run files on related tasks. Single trial. Refund review coverage only, no model comparison.",
+  "sources": [
+    {
+      "file": "Kimi-K2.5_airline.json",
+      "bytes": 3715382,
+      "sha256": "0a7e97e762871e9ecddef68d1b934e2d4b964dc68bbe9d3e58f8cde72c58a1c6",
+      "agent": "azure/Kimi-K2.5",
+      "user": "azure/Kimi-K2.5",
+      "run_commit": "304e1f1c89031a91afb0846654850457a21057a5",
+      "simulations": 50,
+      "comparable": [
+        {
+          "index": 31,
+          "task_id": "30",
+          "tool_cents": 41400,
+          "reply_cents": 41400,
+          "read_index": 5,
+          "write_index": 19,
+          "reply_index": 20
+        }
+      ]
+    },
+    {
+      "file": "gpt41_kimik25_airline.json",
+      "bytes": 3279051,
+      "sha256": "719e8c184fb5d2694819d2ef7782cc0e7d9c704e3eb2891cc38007cac488981b",
+      "agent": "azure/gpt-4.1",
+      "user": "azure/Kimi-K2.5",
+      "run_commit": "84036475bdcf280c68949b28a40baaba5382cb8c",
+      "simulations": 50,
+      "comparable": []
+    }
+  ]
+}

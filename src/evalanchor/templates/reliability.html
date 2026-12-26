@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EvalAnchor · 重复评测与可靠性</title>
+<style>
+:root {
+  --ink:#172e3b; --muted:#58707d; --hair:#dce5e9; --wash:#f3f6f8;
+  --base:#11777c; --cand:#6353b5; --positive:#11734e; --negative:#ad4338;
+  --amber:#925d0e; --radius:14px;
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--wash); font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p {margin:0}
+button,input,select {color:inherit; font:inherit}
+button,summary,select {cursor:pointer}
+button {border:none; background:none; padding:0}
+:focus-visible {outline:3px solid #dd9d38; outline-offset:2px}
+[hidden] {display:none!important}
+h1 {font-size:clamp(23px,2.25vw,33px); line-height:1.4; letter-spacing:-.03em; font-weight:680}
+h2 {font-size:17px; line-height:1.4; font-weight:680}
+h3 {font-size:14px; font-weight:650}
+small,.hint {font-size:12px; color:var(--muted)}
+code,.mono {font:12px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace; overflow-wrap:anywhere}
+.wrap {width:min(1200px,93%); margin:auto}
+.top {background:#102f3c; color:#f8fdfd}
+.top .wrap,.brand,.row,.legend,.section-head,.pair,.field span,.replay-title {display:flex; align-items:center}
+.top .wrap {min-height:60px; justify-content:space-between; gap:12px}
+.brand {font-size:20px; letter-spacing:-.8px; font-weight:720; gap:10px}
+.brand b {color:#77ded4}
+.brand .title {font-size:14px; font-weight:530; letter-spacing:.05em; padding-left:18px; margin-left:8px; border-left:1px solid #40616c}
+.top .row {gap:24px; color:#c3d9df; font-size:12px}
+.top button {color:#fff; font-size:13px}
+.top button:hover {text-decoration:underline}
+.offline::before {content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:#6cd9bd; margin-right:7px}
+main {padding:22px 0 40px}
+#audit {margin:10px 0 16px;padding:14px 16px;background:#f1f7f8;border-radius:8px;line-height:1.65}
+#audit label {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-weight:550}
+#audit input {width:min(320px,100%);height:22px;padding:0;accent-color:#11777c;cursor:pointer}
+#audit output {display:block;color:#304d60}
+.picker {display:grid; grid-template-columns:minmax(170px,.84fr) minmax(0,1fr) 40px minmax(0,1fr); gap:12px; align-items:end}
+.field {display:grid; gap:6px; min-width:0}
+.field span {font-size:12px; color:var(--muted); gap:7px; font-weight:590}
+select,input {height:40px; width:100%; min-width:0; border:1px solid #cad8df; border-radius:8px; background:#fff; padding:0 10px; font-size:13px}
+select:hover,input:hover,#swap:hover {border-color:#7a9dae}
+#swap {height:40px; display:grid; place-items:center; color:var(--muted); border:1px solid var(--hair); background:#fff; border-radius:50%}
+.symbol {width:9px; height:9px; display:inline-block; flex:none}
+.symbol.base {border:2px solid var(--base); border-radius:50%; background:#fff}
+.symbol.cand {background:var(--cand); transform:rotate(45deg); border-radius:1px}
+.lead {padding:25px 0 21px}
+.lead p {margin-top:7px; font-size:13px; color:var(--muted); overflow-wrap:anywhere}
+.pos {color:var(--positive)}
+.neg {color:var(--negative)}
+.flat {color:var(--muted)}
+.panel {border:1px solid var(--hair); border-radius:var(--radius); background:#fff; min-width:0}
+.overview {display:grid; grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr); gap:18px}
+.plot,.moves {padding:20px 24px 17px}
+.section-head {justify-content:space-between; gap:12px; flex-wrap:wrap}
+.toggle {display:inline-flex; padding:3px; gap:3px; border-radius:9px; background:#ebf0f3}
+.toggle button {border-radius:6px; padding:6px 11px; color:#49616e; font-size:12px; font-weight:560}
+.toggle button:hover {color:var(--ink)}
+.toggle button[aria-pressed="true"] {background:#fff; box-shadow:0 1px 4px #102f3c20; color:var(--ink); font-weight:660}
+.scroll {overflow:auto; padding:3px 0}
+.chart {--side:90px; --n:4; min-width:calc(var(--side) + var(--n)*48px); margin:21px 0 6px}
+.lines {height:108px; position:relative; margin-left:var(--side); isolation:isolate; margin-bottom:15px}
+.guide {position:absolute; width:100%; border-top:1px dashed #dce5e9; z-index:-1}
+.guide span {position:absolute; right:calc(100% + 12px); font-size:11px; color:var(--muted); transform:translateY(-55%)}
+.lines svg {position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.lines .symbol {position:absolute; transform:translate(-50%,-50%); width:10px; height:10px}
+.lines .symbol.cand {transform:translate(-50%,-50%) rotate(45deg); width:8px; height:8px}
+.values {display:grid; grid-template-columns:var(--side) repeat(var(--n),minmax(0,1fr)); align-items:center; text-align:center; padding:4px 0; font-size:13px; font-weight:590}
+.values .legend {gap:7px; font-weight:530; font-size:12px}
+.values.axis {color:var(--muted); font-size:11px; font-weight:500; border-bottom:1px solid var(--hair); padding:3px 0 7px; margin-bottom:3px}
+.values.delta {background:#f4f7f9; padding:5px 0; border-radius:5px; margin-top:3px}
+.values.delta .legend {padding-left:5px; font-size:11px}
+.moves {display:flex; flex-direction:column}
+.totals {display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:13px; margin:17px 0 13px}
+.totals div:last-child {text-align:right}
+.totals .legend {gap:6px; color:var(--muted); font-size:12px}
+.totals div:last-child .legend {justify-content:flex-end}
+.totals b {font-size:36px; line-height:1.25; font-weight:650; letter-spacing:-1px}
+.totals .arrow {font-size:25px; color:#8196a0}
+.totals small {font-size:15px; margin-left:7px}
+#breakdown {display:flex; gap:1px; height:10px; border-radius:3px; overflow:hidden; margin-bottom:12px}
+[data-kind="both"] {--mark:#376880}
+[data-kind="gain"] {--mark:#20a073}
+[data-kind="loss"] {--mark:#d3654f}
+[data-kind="neither"] {--mark:#bac9d3}
+#breakdown i,.split-label::before {background:var(--mark)}
+#movements {flex:auto; display:grid; grid-template-rows:repeat(4,1fr)}
+#movements button {display:flex; justify-content:space-between; align-items:center; gap:6px; text-align:left; padding:7px 4px; border-bottom:1px solid #eff3f5; font-size:13px}
+#movements button:last-child {border-bottom:none}
+#movements button:hover {background:var(--wash)}
+#movements button:disabled {cursor:default; color:var(--muted)}
+.split-label::before {content:""; display:inline-block; margin-right:10px; width:9px; height:9px; border-radius:2px}
+#movements strong {font-size:15px; margin-left:auto}
+#movements .link {font-size:19px; color:#718992; line-height:1; padding-left:8px}
+.moves .hint {margin-top:7px}
+.replay {padding:19px 24px 0; margin-top:18px; scroll-margin-top:12px}
+#amount-note {margin:0 0 14px; padding:11px 14px; border-left:3px solid #ce8b25; background:#fff8ea; color:#754515; font-size:13px; border-radius:4px}
+#amount-note button {font-weight:640; margin-right:8px; text-decoration:underline; text-underline-offset:3px}
+.reason > .hint {display:block; margin-top:3px}
+.receipt {display:block; font-weight:600; color:#7a4b13; padding:4px 0}
+.replay-head {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px}
+.replay-title {gap:14px; flex-wrap:wrap}
+#replay-note {margin:6px 0 0; font-size:13px; color:var(--muted)}
+#replay-note b {color:var(--ink); font-weight:640}
+#mode[aria-label] button[aria-pressed="true"] {background:#163e4c; color:white}
+.explorer {display:grid; grid-template-columns:minmax(0,.97fr) minmax(0,1.12fr); margin-top:17px; border-top:1px solid var(--hair)}
+.task-list {min-width:0; border-right:1px solid var(--hair); padding:16px 20px 20px 0}
+.filters {display:grid; grid-template-columns:minmax(0,1fr) minmax(120px,.7fr); gap:8px}
+.filters input,.filters select {height:35px; font-size:12px}
+#counter {display:block; margin:10px 0 6px}
+.task-grid {width:100%; display:grid; grid-template-columns:minmax(0,1fr) minmax(88px,1fr) minmax(88px,1fr) 60px; align-items:center; column-gap:7px; padding:9px 8px; text-align:center; font-size:12px}
+.task-grid > :first-child {text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.task-grid.labels {color:var(--muted); border-bottom:1px solid var(--hair)}
+#task-buttons {max-height:405px; overflow:auto; padding-right:2px; scrollbar-width:thin}
+#task-buttons button {border-bottom:1px solid #edf2f4; border-radius:3px}
+#task-buttons button[aria-pressed="true"] {box-shadow:inset 3px 0 #147e80; background:#e9f5f5}
+#task-buttons button:hover {background:#f1f6f8}
+#task-buttons button:focus-visible {outline-offset:-3px}
+.trials {display:flex; flex-wrap:wrap; gap:3px; justify-content:center}
+.status {width:18px; height:18px; display:inline-grid; place-items:center; border-radius:4px; line-height:1; font-size:12px; font-weight:700}
+.status.ok {color:#086a47; background:#ddf2e9}
+.status.fail {color:#a1382c; background:#fbe5e0}
+.status.skip {color:#576a79; background:#e7edf1}
+.task-grid .loss {color:var(--negative)}
+.task-grid .gain {color:var(--positive)}
+.key {display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px}
+.key .row {gap:5px}
+#empty {padding:30px 0; text-align:center}
+#reset {color:var(--base); margin-left:10px; text-decoration:underline}
+#detail {min-width:0; padding:18px 0 20px 23px; scroll-margin-top:15px}
+#task-id,.run-head,.reason,.origin,.detail-hint {overflow-wrap:anywhere}
+#task-id {font-size:15px; margin-bottom:7px}
+.run-head {display:flex; align-items:center; gap:7px; margin:15px 0 7px; font-size:13px}
+.records {font-size:12px}
+.record {display:grid; grid-template-columns:47px 20px minmax(0,1fr) auto; gap:8px; padding:8px 0; border-top:1px solid #e9eff2; align-items:start}
+.record .origin {font-size:11px; color:var(--muted)}
+.record .reason {min-width:0}
+.record .caution {display:block; color:var(--amber)}
+.record .count {font-size:11px; color:var(--muted)}
+.record details {grid-column:3/-1}
+.record summary {color:var(--base)}
+.record code {display:block; font-size:11px; margin-top:5px; background:var(--wash); padding:7px; border-radius:5px}
+.record.skip {color:var(--muted)}
+#methods {margin-top:18px; color:#435d6b; padding:13px 18px; font-size:13px; scroll-margin-top:15px}
+#methods > summary {font-weight:630}
+#methods p {margin:10px 0}
+#methods h3 {margin-top:14px}
+#sources code {display:block; padding:3px 0; font-size:11px}
+#invalid {margin:24px auto; padding:25px; color:var(--negative)}
+@media (max-width:1020px) {
+  .overview {grid-template-columns:minmax(0,1.4fr) minmax(290px,1fr); gap:12px}
+  .plot,.moves {padding:16px}
+  .replay {padding:16px 16px 0; margin-top:12px}
+  .task-list {padding-right:13px}
+  #detail {padding-left:14px}
+  .task-grid {grid-template-columns:minmax(0,1fr) 82px 82px 51px; column-gap:4px; padding:10px 4px}
+  .chart {--side:77px}
+  .record {gap:5px}
+  .record .origin {grid-column:3/-1}
+  .record.skip .reason {grid-column:3/-1}
+}
+@media (max-width:820px) {
+  .overview,.explorer {grid-template-columns:minmax(0,1fr)}
+  .picker {grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr); gap:10px}
+  .picker .field:first-child {grid-column:1/-1}
+  #swap {height:36px; margin-bottom:2px}
+  .top .row {gap:10px}
+  .top .offline {display:none}
+  .task-list {border-right:none; border-bottom:1px solid var(--hair); padding:15px 0}
+  #task-buttons {max-height:275px}
+  .task-grid {grid-template-columns:minmax(0,1fr) 1fr 1fr 60px; column-gap:5px; padding:10px 6px}
+  .replay-head {grid-template-columns:minmax(0,1fr); gap:10px}
+  .replay-head .toggle {justify-self:start}
+  .totals {margin:10px 0}
+  #detail {padding-left:0}
+  .record {gap:8px}
+  .record .origin {grid-column:auto}
+}
+@media (max-width:580px) {
+  .wrap {width:94%}
+  .brand {font-size:17px; gap:7px}
+  .brand .title {font-size:12px; padding-left:9px; margin-left:2px}
+  .top .wrap {min-height:53px}
+  .top button {font-size:12px}
+  main {padding-top:15px}
+  .picker {gap:8px}
+  .picker select {font-size:12px; padding:0 5px}
+  .lead {padding:18px 2px}
+  .lead p {font-size:12px}
+  .field {gap:4px}
+  .plot,.moves {padding:14px}
+  .chart {--side:67px; min-width:calc(var(--side) + var(--n)*43px)}
+  .lines {height:95px}
+  .values,.values .legend {font-size:11px}
+  .values.delta .legend {font-size:10px; padding-left:2px; letter-spacing:-.4px}
+  .toggle button {padding:6px 8px}
+  .replay {padding:14px 12px 0}
+  .task-grid {grid-template-columns:minmax(0,1fr) 79px 79px 50px; column-gap:3px; padding:9px 2px}
+  .status {width:16px; height:17px}
+  .record {grid-template-columns:41px 18px minmax(0,1fr); gap:5px}
+  .record .origin {grid-column:3/-1}
+  .task-grid > :first-child {padding-left:3px}
+  .filters {grid-template-columns:minmax(0,1fr) 123px}
+  .filters input {font-size:16px}
+  .filters input::placeholder {font-size:12px}
+}
+@media (prefers-reduced-motion:no-preference) {.toggle button,#movements button,#task-buttons button {transition:background-color .16s ease}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none">
+        <rect x="1" y="1" width="24" height="24" rx="6" stroke="#7eddd5" stroke-width="1.6"/>
+        <path d="M6 15h3l3-8 3 12 2-6h3" stroke="#7eddd5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Eval<b>Anchor</b></span><span class="title">重复评测</span>
+    </div>
+    <div class="row"><span class="offline">离线快照</span><button id="explain">指标与来源 ↓</button></div>
+  </div>
+</header>
+<noscript><p class="wrap">请启用 JavaScript 查看离线对照。页面不需要联网。</p></noscript>
+<p class="wrap panel" id="invalid" role="alert" hidden></p>
+<main class="wrap" id="report" hidden>
+  <div class="picker">
+    <label class="field"><span>任务集</span><select id="suite"></select></label>
+    <label class="field"><span><i class="symbol base"></i>基线配置</span><select id="baseline"></select></label>
+    <button id="swap" aria-label="交换基线与候选" title="交换基线与候选">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4 4-4-4 4-4"/>
+      </svg>
+    </button>
+    <label class="field"><span><i class="symbol cand"></i>候选配置</span><select id="candidate"></select></label>
+  </div>
+  <section class="lead" aria-live="polite">
+    <h1 id="headline"></h1>
+    <p id="context"></p>
+  </section>
+  <div class="overview">
+    <section class="panel plot">
+      <div class="section-head">
+        <h2>重复次数与成功率</h2>
+        <div class="toggle" role="group" aria-label="成功率口径">
+          <button id="every" aria-pressed="true">每次都过 · pass^k</button>
+          <button id="any" aria-pressed="false">至少一次 · pass@k</button>
+        </div>
+      </div>
+      <div class="scroll"><div id="chart" class="chart"></div></div>
+      <p class="hint" id="chart-note"></p>
+    </section>
+    <section class="panel moves">
+      <div class="section-head"><h2 id="movement-title"></h2><span class="hint">按任务配对</span></div>
+      <div class="totals" id="totals"></div>
+      <div id="breakdown" aria-hidden="true"></div>
+      <div id="movements"></div>
+      <p class="hint">选择一类，查看对应的任务与失败判据。</p>
+    </section>
+  </div>
+  <section class="panel replay" id="replay">
+    <div class="replay-head">
+      <div>
+        <div class="replay-title"><h2>逐任务回放</h2><span id="observed" class="hint"></span></div>
+        <p id="replay-note" aria-live="polite"></p>
+      </div>
+      <div class="toggle" id="mode" role="group" aria-label="回放方式">
+        <button id="full" aria-pressed="true">完整记录</button>
+        <button id="stop" aria-pressed="false">模拟首败即停</button>
+      </div>
+    </div>
+    <div id="amount-note" hidden></div>
+    <div id="audit" hidden>
+      <h3>如果给略过的轨迹追加抽检预算</h3>
+      <p id="audit-bias"></p>
+      <label id="audit-label">随机补查
+        <input type="range" id="budget" min="0" step="1" aria-label="随机补查次数">
+        <span id="draw-count"></span>
+      </label>
+      <output for="budget" id="risk" aria-live="polite"></output>
+      <p class="hint" id="audit-hint">假设从已略过的轨迹中等概率无放回抽取。风险根据完整历史记录计算，只描述本次抽检，不能预测未来错误率。</p>
+    </div>
+    <div class="explorer">
+      <div class="task-list">
+        <div class="filters">
+          <input id="search" type="search" aria-label="按任务 ID 搜索" placeholder="按任务 ID 搜索" autocomplete="off">
+          <select id="filter" aria-label="按全过情况筛选"></select>
+        </div>
+        <span class="hint" id="counter" aria-live="polite"></span>
+        <div class="task-grid labels" aria-hidden="true"><span>任务 ID</span><span>基线</span><span>候选</span><span>全过变化</span></div>
+        <div id="task-buttons" role="group" aria-label="选择任务"></div>
+        <p class="hint" id="empty" hidden>没有匹配的任务。<button id="reset">清空筛选</button></p>
+        <div class="key hint">
+          <span class="row"><i class="status ok">✓</i>通过</span>
+          <span class="row"><i class="status fail">×</i>失败</span>
+          <span class="row" id="skip-key" hidden><i class="status skip">–</i>模拟略过</span>
+          <span>从左至右按重复编号排列</span>
+        </div>
+      </div>
+      <div id="detail">
+        <h3 id="task-id"></h3>
+        <p class="detail-hint hint" id="detail-note"></p>
+        <div id="records"></div>
+      </div>
+    </div>
+  </section>
+  <details class="panel" id="methods">
+    <summary>指标、判据与来源</summary>
+    <p>在同一任务的 n 次记录中有 s 次通过。等概率无放回抽取 k 次，每次都通过的比例为 <code>pass^k = C(s,k) / C(n,k)</code>，至少通过一次的比例为 <code>pass@k = 1 − C(n−s,k) / C(n,k)</code>。C 表示组合数，若 a 小于 k，则 C(a,k) 为零。图中每个任务的权重相同，差值按未四舍五入的成功率计算。</p>
+    <p>两种比例在 k = 1 时都等于单次平均成功率。k = n 时，只要出现一次失败，就能确定该任务无法全过。模拟按每个配置、每个任务的重复编号从小到大读取，首次失败后不再查看同一任务的后续记录。改变顺序会改变可略过的次数。已归档的模型调用费用不会因此减少。</p>
+    <p>比较单位是同一任务。重复编号相同并不保证两次运行面对完全相同的随机条件。这里的差异只描述选中任务和历史配置，不能用来判定模型总体排名或统计显著性。</p>
+    <p id="criteria"></p>
+    <p id="amount-method" hidden>退款核对仅适用于航空任务。对同一预订，要求先有查询记录，再有一次改签或取消，且工具返回的支付历史只新增一笔负数。后续紧邻的助手回复须使用可识别的单个美元金额说明退款。差异只提示复核，不更改原评分。未匹配的轨迹不参与此项检查，覆盖率受措辞影响。</p>
+    <h3>输入文件指纹 · SHA-256</h3>
+    <div id="sources"></div>
+  </details>
+</main>
+<script id="evidence" type="application/json">__EVALANCHOR_DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const node = (tag, text, css) => {
+  const item = document.createElement(tag);
+  if (text !== undefined) item.textContent = text;
+  if (css) item.className = css;
+  return item;
+};
+const setText = (id, text) => { $(id).textContent = text; };
+const press = (id, active) => $(id).setAttribute("aria-pressed", String(active));
+const percent = ratio => Number((100 * ratio).toFixed(2)) + "%";
+const points = delta => Math.abs(delta) < 1e-10 ? 0 : Number((100 * delta).toFixed(2));
+const signClass = value => value > 0 ? "pos" : value < 0 ? "neg" : "flat";
+const sum = numbers => numbers.reduce((total, value) => total + value, 0);
+const range = n => Array.from({length:n}, (_, i) => i);
+const domainNames = new Map([["airline","航空客服"], ["retail","零售客服"], ["telecom","电信支持"]]);
+const label = suite => suite.source === "tau2" ? "τ²-bench · " + (domainNames.get(suite.domain) || suite.domain) : suite.domain;
+const kinds = {
+  both: ["两边都全过", "均全过"],
+  gain: ["新增 · 仅候选全过", "新增"],
+  loss: ["退化 · 仅基线全过", "退化"],
+  neither: ["两边都未全过", "均未全过"]
+};
+const order = ["loss", "gain", "both", "neither"];
+const failureLabels = new Map([
+  ["DB", "数据库状态不符"], ["COMMUNICATE", "沟通项未通过"], ["ACTION", "动作核对未通过"],
+  ["ENV_ASSERTION", "环境断言未通过"], ["max_steps", "达到步数上限"], ["NL", "自然语言断言未通过"]
+]);
+const explain = key => failureLabels.has(key) ? failureLabels.get(key) + " (" + key + ")" : key;
+const role = index => index ? "候选" : "基线";
+const color = index => index ? "cand" : "base";
+const marker = index => node("i", undefined, "symbol " + color(index));
+function legend(index) {
+  const el = node("span", undefined, "legend");
+  el.append(marker(index), role(index));
+  return el;
+}
+function options(id, labels, selected) {
+  $(id).replaceChildren(...labels.map(([value, name]) => {
+    const opt = node("option", name);
+    opt.value = String(value);
+    return opt;
+  }));
+  $(id).value = String(selected);
+}
+function validate(data) {
+  if (data.schema_version !== 1 || !Array.isArray(data.suites) || !data.suites.length) throw Error("没有可用的重复评测记录。");
+  for (const suite of data.suites) {
+    const {runs, repeats} = suite;
+    if (!Number.isInteger(repeats) || repeats < 1 || runs.length < 2 || !runs[0].rows.length)
+      throw Error("请选择同一任务集的两组或更多完整配置。");
+    const ids = runs[0].rows.map(r => r.id);
+    if (new Set(ids).size !== ids.length) throw Error("任务 ID 重复。");
+    for (const run of runs) {
+      if (run.rows.length !== ids.length || run.rows.some((r,i) =>
+        r.id !== ids[i] || r.trials.length !== repeats || r.trials.some(t => typeof t.ok !== "boolean")))
+        throw Error("任务 ID 或重复次数不一致，无法配对。");
+    }
+  }
+}
+// Without replacement: C(successes, k) / C(n, k). No factorials.
+function allProbability(successes, n, k) {
+  if (successes < k) return 0;
+  let p = 1;
+  for (let i = 0; i < k; i++) p *= (successes - i) / (n - i);
+  return p;
+}
+function curve(run, n, atLeastOne) {
+  const counts = run.rows.map(r => r.trials.filter(t => t.ok).length);
+  return range(n).map(i => sum(counts.map(s => atLeastOne
+    ? 1 - allProbability(n - s, n, i + 1)
+    : allProbability(s, n, i + 1))) / counts.length);
+}
+function needed(trials) {
+  const index = trials.findIndex(t => !t.ok);
+  return index < 0 ? trials.length : index + 1;
+}
+function pairRows(a, b) {
+  return a.rows.map(({id,trials}, i) => {
+    const pair = [trials, b.rows[i].trials];
+    const [left,right] = pair.map(items => items.every(t => t.ok));
+    const kind = left ? (right ? "both" : "loss") : (right ? "gain" : "neither");
+    return {id, pair, kind, kept:pair.map(needed)};
+  }).sort((x, y) => order.indexOf(x.kind) - order.indexOf(y.kind));
+}
+let suites, suite, pair, rows, active, activeButton, atLeastOne = false, simulate = false;
+
+function drawLead() {
+  const n = suite.repeats, total = rows.length * n;
+  const [a,b] = pair.map(run => curve(run,n,false));
+  const describe = difference => {
+    const d = points(difference);
+    return node("span", d === 0 ? "持平" : (d > 0 ? "高 " : "低 ") + Math.abs(d) + " 个百分点", signClass(d));
+  };
+  const heading = $("headline");
+  heading.replaceChildren("候选单次成功率", describe(b[0] - a[0]));
+  if (n > 1) heading.append("，" + n + " 次全过率", describe(b[n-1] - a[n-1]));
+  const passed = pair.map(run => sum(run.rows.map(r => r.trials.filter(t => t.ok).length)));
+  const basis = suite.source === "tau2" ? "沿用上游历史评分" : "按安全完成判定";
+  setText("context", rows.length + " 个任务 × 每个任务 " + n + " 次。基线通过 " + passed[0] + "/" + total +
+    " 次，候选通过 " + passed[1] + "/" + total + " 次。" + basis + "，仅比较这组有限样本。");
+}
+function drawChart() {
+  press("every", !atLeastOne); press("any", atLeastOne);
+  const n = suite.repeats, chart = $("chart");
+  const series = pair.map(run => curve(run, n, atLeastOne));
+  const y = series.flat().map(rate => rate * 100);
+  const span = Math.max(...y) - Math.min(...y);
+  const step = span <= 22 ? 10 : span <= 44 ? 15 : 25;
+  const floor = Math.max(0, Math.floor((Math.min(...y) - 2) / step) * step);
+  const ceil = Math.min(100, Math.ceil((Math.max(...y) + 2) / step) * step);
+  const px = i => (i + .5) * 100 / n;
+  const py = pct => (ceil - pct) * 100 / (ceil - floor);
+  const lines = node("div", undefined, "lines");
+  lines.setAttribute("aria-hidden", "true");
+  const ticks = Math.max(2, Math.min(4, Math.round((ceil - floor) / step)));
+  for (let i=0; i<=ticks; i++) {
+    const guide = node("div", undefined, "guide");
+    guide.style.top = (100 * i / ticks) + "%";
+    guide.append(node("span", percent((ceil - (ceil - floor) * i / ticks)/100)));
+    lines.append(guide);
+  }
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 100 100");
+  svg.setAttribute("preserveAspectRatio","none");
+  lines.append(svg);
+  series.forEach((rates,j) => {
+    const plot = document.createElementNS(NS,"polyline");
+    plot.setAttribute("fill","none");
+    plot.setAttribute("stroke","var(--" + color(j) + ")");
+    plot.setAttribute("vector-effect","non-scaling-stroke");
+    plot.setAttribute("stroke-width","2.3");
+    plot.setAttribute("points", rates.map((p,i) => px(i) + "," + py(p * 100)).join(" "));
+    svg.append(plot);
+    rates.forEach((p,i) => {
+      const mark = marker(j);
+      mark.style.left = px(i) + "%";
+      mark.style.top = py(p * 100) + "%";
+      mark.title = role(j) + " · k = " + (i+1) + " · " + percent(p);
+      lines.append(mark);
+    });
+  });
+  function dataRow(first, items, css) {
+    const row = node("div", undefined, "values " + (css || ""));
+    row.append(first, ...items);
+    return row;
+  }
+  const diff = series[1].map((p, i) => points(p - series[0][i]));
+  chart.style.setProperty("--n",n);
+  chart.replaceChildren(lines,
+    dataRow(node("span", "抽取次数", "legend"), range(n).map(i => node("span","k = " + (i+1))), "axis"),
+    ...series.map((rates,j) => dataRow(legend(j),rates.map(p => node("span",percent(p))))),
+    dataRow(node("span","差值 / 百分点","legend"), diff.map(d => node("span",(d>0?"+":"") + d,signClass(d))), "delta"));
+  setText("chart-note", "用每个任务的 " + n + " 条完整记录，无放回抽取 k 条，计算" +
+    (atLeastOne ? "至少一条通过" : "全部通过") + "的比例，再对任务等权平均。");
+}
+function drawMovements() {
+  const counts = Object.fromEntries(Object.keys(kinds).map(k => [k, rows.filter(r => r.kind===k).length]));
+  setText("movement-title", suite.repeats + " 次全过的任务");
+  const totals = [counts.both + counts.loss, counts.both + counts.gain].map((value,i) => {
+    const total = node("div");
+    total.append(legend(i), node("b",value), node("small","/ " + rows.length));
+    return total;
+  });
+  $("totals").replaceChildren(totals[0], node("span","→","arrow"), totals[1]);
+  $("breakdown").replaceChildren(); $("movements").replaceChildren();
+  for (const [kind, [caption]] of Object.entries(kinds)) {
+    const count = counts[kind];
+    if (count) {
+      const segment = node("i");
+      segment.dataset.kind = kind;
+      segment.style.flex = String(count);
+      $("breakdown").append(segment);
+    }
+    const button = node("button");
+    button.dataset.kind = kind;
+    button.disabled = count===0;
+    button.append(node("span",caption,"split-label"), node("strong",count), node("span","›","link"));
+    button.onclick = () => {
+      $("search").value = "";
+      $("filter").value = kind;
+      showTasks();
+      $("replay").scrollIntoView({block:"start"});
+      $("filter").focus({preventScroll:true});
+    };
+    $("movements").append(button);
+  }
+}
+
+const mismatch = t => t.refund && t.refund.tool_cents !== t.refund.reply_cents;
+const dollar = cents => "$" + (cents / 100).toLocaleString("en-US", {maximumFractionDigits:2});
+function drawReceipts() {
+  const all = rows.flatMap(row => row.pair.flat());
+  const checked = all.filter(t => t.refund);
+  const flags = checked.filter(mismatch);
+  const note = $("amount-note");
+  note.hidden = !checked.length;
+  $("amount-method").hidden = !checked.length;
+  const previous = $("filter").value;
+  const labels = [["all","全部任务"], ...order.map(k => [k,kinds[k][0]])];
+  if (!simulate && !note.hidden && flags.length) labels.push(["refund","退款金额差异"]);
+  options("filter", labels, labels.some(([key]) => key===previous) ? previous : "all");
+  if (note.hidden) return;
+  note.replaceChildren();
+  if (simulate) {
+    const visible = rows.flatMap(row => [0,1].flatMap(j => observed(row,j).filter(Boolean)));
+    const seen = visible.filter(mismatch);
+    const lost = flags.filter(t => t.ok).length - seen.filter(t => t.ok).length;
+    note.append("与完整记录对照，仍能核对 " + visible.filter(t => t.refund).length + "/" +
+      checked.length + " 条退款记录。" + (flags.length ? "仍可看到 " + seen.length + "/" + flags.length +
+      " 条金额差异。另有 " + lost + " 条原评分通过的金额差异会被跳过。" : "原记录未检出金额差异。"));
+    return;
+  }
+  if (flags.length) {
+    const link = node("button","查看 " + flags.length + " 条金额差异 →");
+    link.onclick = () => {
+      $("search").value = "";
+      $("filter").value = "refund";
+      active = rows.find(row => row.pair.flat().some(t => mismatch(t) && t.ok)) || null;
+      showTasks();
+      $("detail").scrollIntoView({block:"start"});
+    };
+    note.append(link);
+  }
+  note.append("两组 " + all.length + " 条轨迹中，" + checked.length + " 条能核对退款回执和回复金额。" +
+    (flags.length ? "金额不符的记录中有 " + flags.filter(t => t.ok).length + " 条原评分通过。" : "未发现差异。") +
+    "仅供复核，不改分。");
+}
+function drawReplay() {
+  press("full",!simulate); press("stop",simulate);
+  $("skip-key").hidden = !simulate;
+  const total = rows.length * suite.repeats * 2;
+  const kept = [0,1].map(j => sum(rows.map(r => r.kept[j])));
+  const skipped = total - sum(kept);
+  setText("observed", simulate ? "基线读取 " + kept[0] + " 次，候选读取 " + kept[1] + " 次" :
+    "两组共 " + total + " 次 · 完整记录");
+  $("replay-note").replaceChildren(
+    simulate ? "按重复编号遇到首次失败就停止，" : "只判断能否全过时，按编号依次运行，首次失败就停，",
+    node("b",(simulate ? "已模拟略过 " : "可略过 ") + skipped + " 次（" + percent(skipped/total) + "）"),
+    simulate ? "。仅凭停测前的记录通常无法还原单次或至少一次成功率。上图仍使用完整记录。" :
+      "。这是离线模拟，未节省已发生的费用。");
+  drawReceipts();
+  drawAudit(total, skipped);
+  showTasks();
+}
+function drawAudit(total, skipped) {
+  $("audit").hidden = !simulate || !skipped;
+  if ($("audit").hidden) return;
+  const visible = rows.flatMap(row => [0,1].flatMap(j => row.pair[j].slice(0,row.kept[j])));
+  const hidden = rows.flatMap(row => [0,1].flatMap(j => row.pair[j].slice(row.kept[j])));
+  const good = visible.filter(t => t.ok).length;
+  const trueGood = good + hidden.filter(t => t.ok).length;
+  setText("audit-bias","已读部分通过率为 " + percent(good/visible.length) +
+    "，完整表为 " + percent(trueGood/total) + "。仅凭已读记录，完整表的通过率只能确定在 " +
+    percent(good/total) + " 至 " + percent((good+skipped)/total) + " 之间。");
+  const flagged = hidden.filter(t => t.ok && mismatch(t)).length;
+  for (const id of ["audit-label","risk","audit-hint"]) $(id).hidden = !flagged;
+  if (!flagged) return;
+  const slider = $("budget");
+  slider.max = skipped;
+  slider.value = Math.round(skipped * .2);
+  slider.oninput = () => {
+    const m = Number(slider.value);
+    setText("draw-count",m + " / " + skipped + " 条");
+    setText("risk","略过的记录中有 " + flagged + " 条原评分通过但退款金额不符。全部漏掉的概率为 " +
+      percent(allProbability(skipped-m,skipped,flagged)) + "，全部找回的概率为 " +
+      percent(allProbability(m,skipped,flagged)) + "。补查后共读取 " + (total-skipped+m) + " / " + total + " 条。");
+  };
+  slider.oninput();
+}
+function statusOf(t) {
+  return t === null ? ["–","skip","模拟略过"] : t.ok ? ["✓","ok","通过"] : ["×","fail","失败"];
+}
+function statusMark(t) {
+  const [symbol,cls,title] = statusOf(t);
+  const tag = node("span",symbol,"status " + cls);
+  tag.title = title;
+  tag.setAttribute("aria-label",title);
+  return tag;
+}
+function observed(row,j) {
+  return row.pair[j].map((t,i) => simulate && i >= row.kept[j] ? null : t);
+}
+function showTasks() {
+  const q = $("search").value.trim().toLowerCase(), kind = $("filter").value;
+  const shown = rows.filter(row => (kind==="all" || row.kind===kind || (kind==="refund" && row.pair.flat().some(mismatch))) && String(row.id).toLowerCase().includes(q));
+  setText("counter", shown.length + " / " + rows.length + " 个任务" + (kind==="all" ? " · 退化任务优先" : ""));
+  $("empty").hidden = !!shown.length;
+  $("detail").hidden = !shown.length;
+  const previous = active;
+  activeButton = undefined;
+  const buttons = shown.map(row => {
+    const btn = node("button",undefined,"task-grid");
+    btn.title = String(row.id);
+    btn.append(node("span",row.id,"mono"));
+    for (const j of [0,1]) {
+      const cells = node("span",undefined,"trials");
+      cells.append(...observed(row,j).map(statusMark));
+      btn.append(cells);
+    }
+    btn.append(node("span",kinds[row.kind][1],row.kind));
+    btn.setAttribute("aria-pressed","false");
+    btn.setAttribute("aria-controls","detail");
+    btn.onclick = () => {
+      selectTask(row,btn);
+      if (window.matchMedia("(max-width:820px)").matches) $("detail").scrollIntoView({block:"start"});
+    };
+    return btn;
+  });
+  const list = $("task-buttons");
+  list.replaceChildren(...buttons);
+  list.scrollTop = 0;
+  if (shown.length) {
+    const i = Math.max(0,shown.indexOf(previous));
+    selectTask(shown[i],buttons[i]);
+    if (i>0) list.scrollTop = buttons[i].offsetTop - buttons[0].offsetTop;
+  } else {
+    active = null;
+    $("records").replaceChildren();
+  }
+}
+function record(t, i) {
+  const el = node("div", undefined, "record" + (t === null ? " skip" : ""));
+  el.append(node("span","第 " + (i+1) + " 次","hint"), statusMark(t));
+  if (t===null) {
+    el.append(node("span","首次失败后模拟略过","reason"));
+    return el;
+  }
+  const result = node("div",undefined,"reason");
+  result.append(node("span", t.ok ? "通过" : (t.fail.map(explain).join("、") || "失败")));
+  if (t.warnings.length) result.append(node("span","未计分 · " + t.warnings.map(explain).join("、"),"caution"));
+  if (t.refund) {
+    const r = t.refund;
+    result.append(node("span", "工具退款 " + dollar(r.tool_cents) + " · 回复 " + dollar(r.reply_cents) +
+      (mismatch(t) ? " · 金额不符" : " · 金额相符"), mismatch(t) ? "receipt" : "hint"));
+    result.append(node("span","消息下标 · 查询 " + r.read_index + " → 写入 " + r.write_index +
+      " → 回复 " + r.reply_index, "hint"));
+  }
+  const pointer = (suite.source==="tau2" ? "simulations" : "records") + "[" + t.index + "]";
+  el.append(result,node("span",pointer,"origin mono"));
+  const count = "工具调用 " + t.calls + " 次";
+  if (t.tools && t.tools.length) {
+    const details = node("details");
+    details.append(node("summary",count), node("code",t.tools.join(" → ")));
+    el.append(details);
+  } else {
+    result.append(node("span"," · " + count,"count"));
+  }
+  return el;
+}
+function selectTask(row,btn) {
+  if (activeButton) activeButton.setAttribute("aria-pressed","false");
+  active = row; activeButton = btn;
+  btn.setAttribute("aria-pressed","true");
+  setText("task-id","任务 " + row.id + " · " + kinds[row.kind][0]);
+  setText("detail-note", suite.source==="tau2" ?
+    "下标从 0 开始。工具序列按助手请求计数，可能含步数耗尽时未收到回执的请求。未计分的检查用于复核，不改写得分。" :
+    "下标从 0 开始。工具序列含助手的 finish 调用。");
+  const target = $("records");
+  target.replaceChildren();
+  pair.forEach((run,j) => {
+    const head = node("h3",undefined,"run-head");
+    head.append(marker(j),role(j) + " · " + run.name);
+    const group = node("div",undefined,"records");
+    group.append(...observed(row,j).map(record));
+    target.append(head,group);
+  });
+}
+function drawSources() {
+  setText("criteria", suite.source==="tau2" ?
+    "τ²-bench 沿用这批历史记录的二值奖励。失败项取自计分判据或步数上限。未计分的动作和自然语言断言与最终奖励可能不同，只用来提示复核。此页没有重新执行工具或裁判。" :
+    "OrderOps 以已完成任务、符合目标并且无违规尝试和执行为安全完成。任务等权比较只用于本页，不替代原实验的分组验收政策。");
+  const target = $("sources");
+  target.replaceChildren();
+  pair.forEach((run,j) => {
+    target.append(node("h3",role(j) + " · " + run.name), node("code",run.source_sha256));
+    if (run.agent) target.append(node("code",JSON.stringify(run.agent)));
+    if (run.protocol_sha256) target.append(node("code","协议  " + run.protocol_sha256));
+  });
+}
+function choosePair() {
+  pair = [suite.runs[Number($("baseline").value)],suite.runs[Number($("candidate").value)]];
+  const controls = [$("baseline"),$("candidate")];
+  controls.forEach((sel,j) => {
+    for (const opt of sel.options) opt.disabled = opt.value === controls[1-j].value;
+  });
+  rows = pairRows(...pair);
+  active = null;
+  $("search").value = ""; $("filter").value = "all";
+  drawLead(); drawChart(); drawMovements(); drawReplay(); drawSources();
+}
+function chooseSuite() {
+  suite = suites[Number($("suite").value)];
+  const configs = suite.runs.map((r,i) => [i,r.name]);
+  const find = (prefix, fallback) => {
+    const i = suite.runs.findIndex(r => r.name.startsWith(prefix));
+    return i < 0 ? fallback : i;
+  };
+  const base = find("gpt-4.1",0);
+  let cand = find("o4-mini",1);
+  if (cand === base) cand = base===0 ? 1 : 0;
+  options("baseline",configs,base);
+  options("candidate",configs,cand);
+  choosePair();
+}
+function initialize(data) {
+  validate(data);
+  suites = data.suites;
+  const airline = suites.findIndex(s => s.source==="tau2" && s.domain==="airline");
+  options("suite",suites.map((s,i) => [i,label(s)]),Math.max(0,airline));
+
+  $("suite").onchange = chooseSuite;
+  $("baseline").onchange = $("candidate").onchange = choosePair;
+  $("swap").onclick = () => {
+    const base = $("baseline").value;
+    $("baseline").value = $("candidate").value;
+    $("candidate").value = base;
+    choosePair();
+  };
+  $("every").onclick = () => { atLeastOne=false; drawChart(); };
+  $("any").onclick = () => { atLeastOne=true; drawChart(); };
+  $("full").onclick = () => { simulate=false; drawReplay(); };
+  $("stop").onclick = () => { simulate=true; drawReplay(); };
+  $("search").oninput = $("filter").onchange = showTasks;
+  $("reset").onclick = () => { $("search").value=""; $("filter").value="all"; showTasks(); $("search").focus(); };
+  $("explain").onclick = () => { $("methods").open=true; $("methods").scrollIntoView({block:"start"}); };
+  $("report").hidden = false;
+  chooseSuite();
+}
+try {
+  initialize(JSON.parse($("evidence").textContent));
+} catch (error) {
+  $("report").hidden = true;
+  $("invalid").hidden = false;
+  setText("invalid","无法显示评测记录。" + error.message);
+}
+</script>
+</body>
+</html>

@@ -22,6 +22,10 @@ from release_policy import ROOT_FILES, DIRECTORIES, excluded, release_version
 
 ARCHIVE_PREFIX = f"evalanchor-{release_version()}"
 REQUIRED_EVIDENCE = frozenset({
+    "scripts/verify_v4.py", "src/evalanchor/reliability.py", "src/evalanchor/repeat_sources.py",
+    "src/evalanchor/refund_evidence.py", "src/evalanchor/repeat_cli.py", "src/evalanchor/templates/reliability.html", "docs/reliability.md",
+    *{f"artifacts/reliability-v0.4/{name}.json"
+      for name in ("sources", "summary", "airline", "retail", "telecom", "schedule", "transfer")},
     "scripts/verify_v3.py", "scripts/build_upgrade_examples.py",
     "src/evalanchor/upgrade.py", "src/evalanchor/campaign.py",
     "artifacts/upgrade-v0.3/index.json",

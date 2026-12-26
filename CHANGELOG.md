@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-26
+
+- Compare complete repeated-task grids from nine pinned τ²-bench text logs and two replayed OrderOps experiments. Check protocol alignment and reward components before pairing tasks.
+- Compute finite-table pass^k bounds, exact prefix stopping, permutation sensitivity and the risk of missing a flagged trial at a fixed audit budget.
+- Trace six refund discrepancies to their source positions, preserve historical rewards and measure the narrow extractor's coverage on a separate archive.
+- Export a self-contained interactive report. Recompute compact projections offline or fetch pinned original files for an independent reimport.
+
 ## 0.3.0 — 2026-11-07
 
 - Add explicit, replay-audited baseline/candidate upgrade policies with quality or cost objectives, family floors, resource limits, version eligibility, exact regressions and machine-readable exit codes.

@@ -1,0 +1,7 @@
+# Can a correct total hide a swap?
+
+Supplement specified during generation, after reading both sets of reference values. All 277 order-level amounts with shared support agree with the ledger. They cannot show whether an extraction method detects a misallocation. There is one differing *group total* and we keep it in the original analysis.
+
+As a separate controlled check, use only groups with a jointly confirmed amount for **every** booking, each matching its original ledger entry, and at least two different values. All 80 such groups contain an unequal pair. Order the entries by original tool-call position; take the lexicographically first pair of positions with different values. Exchange those two amounts **only in a copy of the comparison vector**.
+
+The original text, model outputs, alignment, ID order and recorded scores stay fixed. This is not an observed agent error, a modified transcript, a new model run or an end-to-end fault in the simulator. It probes only the comparison after extraction. A sum or multiset is invariant by construction. Report the number of groups in which the item comparison (1) flags anything and (2) identifies both changed bookings with correct text values, does not report any other booking, and was clear on the original item vector. Keep false alarms before the swap, abstentions and missed swaps visible. The test does not address missing IDs or incomplete references.

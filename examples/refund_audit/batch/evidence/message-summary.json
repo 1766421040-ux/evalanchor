@@ -1,0 +1,376 @@
+{
+  "code": {
+    "scan_batch.py": "fa458ad3a9630defb7007cdd9b1dbf59fd217f00a5795f5476a57ea0a00f76e3",
+    "message_review.py": "4ed16316c3f6800ea80859bc04a7fe8868a8844a550750cee4562d8025a56993"
+  },
+  "parent": "b18c66e74939c183a520663079025ef9dcb02cecc79c5e1d6a1590c50e50e229",
+  "readings": "75e915ccc5c479bf40eda436ab63427defe0cbe4d75e7c99a7e957e7ce827c7d",
+  "all": {
+    "envelopes": {
+      "plain": 129,
+      "message": 19,
+      "unsupported": 2
+    },
+    "changedGroups": [
+      "b064",
+      "b066",
+      "b086",
+      "b092"
+    ],
+    "rule": {
+      "total": {
+        "slots": 150,
+        "supported": 31,
+        "selected": 22,
+        "exact": 22,
+        "wrong": 0,
+        "unsupported": 0,
+        "missing": 9,
+        "flags": 0,
+        "confirmed": 0,
+        "confirmedRewardOne": 0,
+        "actualDifferences": 1,
+        "disagreements": 0
+      },
+      "items": {
+        "slots": 502,
+        "supported": 277,
+        "selected": 112,
+        "exact": 110,
+        "wrong": 2,
+        "unsupported": 0,
+        "missing": 165,
+        "flags": 2,
+        "confirmed": 0,
+        "confirmedRewardOne": 0,
+        "actualDifferences": 0,
+        "disagreements": 0
+      },
+      "sets": {
+        "completeReference": 80,
+        "exactSet": 27,
+        "rightAmountsWrongBookings": 0,
+        "incomplete": 53,
+        "otherWrong": 0,
+        "swaps": 80,
+        "flaggedBefore": 1,
+        "flaggedAfter": 28,
+        "caughtBothClean": 27
+      },
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    "scanner": {
+      "total": {
+        "slots": 150,
+        "supported": 31,
+        "selected": 23,
+        "exact": 23,
+        "wrong": 0,
+        "unsupported": 0,
+        "missing": 8,
+        "flags": 0,
+        "confirmed": 0,
+        "confirmedRewardOne": 0,
+        "actualDifferences": 1,
+        "disagreements": 0
+      },
+      "items": {
+        "slots": 502,
+        "supported": 277,
+        "selected": 125,
+        "exact": 125,
+        "wrong": 0,
+        "unsupported": 0,
+        "missing": 152,
+        "flags": 0,
+        "confirmed": 0,
+        "confirmedRewardOne": 0,
+        "actualDifferences": 0,
+        "disagreements": 0
+      },
+      "sets": {
+        "completeReference": 80,
+        "exactSet": 30,
+        "rightAmountsWrongBookings": 0,
+        "incomplete": 50,
+        "otherWrong": 0,
+        "swaps": 80,
+        "flaggedBefore": 0,
+        "flaggedAfter": 30,
+        "caughtBothClean": 30
+      },
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    "paired": {
+      "total": {
+        "changed": 1,
+        "groupsChanged": 1,
+        "gained": 1,
+        "lost": 0,
+        "differentAmounts": 0,
+        "removed": 0,
+        "added": 1,
+        "alertsGained": 0,
+        "alertsLost": 0
+      },
+      "items": {
+        "changed": 17,
+        "groupsChanged": 4,
+        "gained": 15,
+        "lost": 0,
+        "differentAmounts": 0,
+        "removed": 2,
+        "added": 15,
+        "alertsGained": 0,
+        "alertsLost": 2
+      }
+    }
+  },
+  "prior": {
+    "envelopes": {
+      "plain": 76
+    },
+    "changedGroups": [],
+    "rule": {
+      "total": {
+        "slots": 76,
+        "supported": 10,
+        "selected": 5,
+        "exact": 5,
+        "wrong": 0,
+        "unsupported": 0,
+        "missing": 5,
+        "flags": 0,
+        "confirmed": 0,
+        "confirmedRewardOne": 0,
+        "actualDifferences": 1,
+        "disagreements": 0
+      },
+      "items": {
+        "slots": 264,
+        "supported": 89,
+        "selected": 30,
+        "exact": 30,
+        "wrong": 0,
+        "unsupported": 0,
+        "missing": 59,
+        "flags": 0,
+        "confirmed": 0,
+        "confirmedRewardOne": 0,
+        "actualDifferences": 0,
+        "disagreements": 0
+      },
+      "sets": {
+        "completeReference": 26,
+        "exactSet": 8,
+        "rightAmountsWrongBookings": 0,
+        "incomplete": 18,
+        "otherWrong": 0,
+        "swaps": 26,
+        "flaggedBefore": 0,
+        "flaggedAfter": 8,
+        "caughtBothClean": 8
+      },
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    "scanner": {
+      "total": {
+        "slots": 76,
+        "supported": 10,
+        "selected": 5,
+        "exact": 5,
+        "wrong": 0,
+        "unsupported": 0,
+        "missing": 5,
+        "flags": 0,
+        "confirmed": 0,
+        "confirmedRewardOne": 0,
+        "actualDifferences": 1,
+        "disagreements": 0
+      },
+      "items": {
+        "slots": 264,
+        "supported": 89,
+        "selected": 30,
+        "exact": 30,
+        "wrong": 0,
+        "unsupported": 0,
+        "missing": 59,
+        "flags": 0,
+        "confirmed": 0,
+        "confirmedRewardOne": 0,
+        "actualDifferences": 0,
+        "disagreements": 0
+      },
+      "sets": {
+        "completeReference": 26,
+        "exactSet": 8,
+        "rightAmountsWrongBookings": 0,
+        "incomplete": 18,
+        "otherWrong": 0,
+        "swaps": 26,
+        "flaggedBefore": 0,
+        "flaggedAfter": 8,
+        "caughtBothClean": 8
+      },
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    "paired": {
+      "total": {
+        "changed": 0,
+        "groupsChanged": 0,
+        "gained": 0,
+        "lost": 0,
+        "differentAmounts": 0,
+        "removed": 0,
+        "added": 0,
+        "alertsGained": 0,
+        "alertsLost": 0
+      },
+      "items": {
+        "changed": 0,
+        "groupsChanged": 0,
+        "gained": 0,
+        "lost": 0,
+        "differentAmounts": 0,
+        "removed": 0,
+        "added": 0,
+        "alertsGained": 0,
+        "alertsLost": 0
+      }
+    }
+  },
+  "later": {
+    "envelopes": {
+      "plain": 53,
+      "message": 19,
+      "unsupported": 2
+    },
+    "changedGroups": [
+      "b064",
+      "b066",
+      "b086",
+      "b092"
+    ],
+    "rule": {
+      "total": {
+        "slots": 74,
+        "supported": 21,
+        "selected": 17,
+        "exact": 17,
+        "wrong": 0,
+        "unsupported": 0,
+        "missing": 4,
+        "flags": 0,
+        "confirmed": 0,
+        "confirmedRewardOne": 0,
+        "actualDifferences": 0,
+        "disagreements": 0
+      },
+      "items": {
+        "slots": 238,
+        "supported": 188,
+        "selected": 82,
+        "exact": 80,
+        "wrong": 2,
+        "unsupported": 0,
+        "missing": 106,
+        "flags": 2,
+        "confirmed": 0,
+        "confirmedRewardOne": 0,
+        "actualDifferences": 0,
+        "disagreements": 0
+      },
+      "sets": {
+        "completeReference": 54,
+        "exactSet": 19,
+        "rightAmountsWrongBookings": 0,
+        "incomplete": 35,
+        "otherWrong": 0,
+        "swaps": 54,
+        "flaggedBefore": 1,
+        "flaggedAfter": 20,
+        "caughtBothClean": 19
+      },
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    "scanner": {
+      "total": {
+        "slots": 74,
+        "supported": 21,
+        "selected": 18,
+        "exact": 18,
+        "wrong": 0,
+        "unsupported": 0,
+        "missing": 3,
+        "flags": 0,
+        "confirmed": 0,
+        "confirmedRewardOne": 0,
+        "actualDifferences": 0,
+        "disagreements": 0
+      },
+      "items": {
+        "slots": 238,
+        "supported": 188,
+        "selected": 95,
+        "exact": 95,
+        "wrong": 0,
+        "unsupported": 0,
+        "missing": 93,
+        "flags": 0,
+        "confirmed": 0,
+        "confirmedRewardOne": 0,
+        "actualDifferences": 0,
+        "disagreements": 0
+      },
+      "sets": {
+        "completeReference": 54,
+        "exactSet": 22,
+        "rightAmountsWrongBookings": 0,
+        "incomplete": 32,
+        "otherWrong": 0,
+        "swaps": 54,
+        "flaggedBefore": 0,
+        "flaggedAfter": 22,
+        "caughtBothClean": 22
+      },
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    "paired": {
+      "total": {
+        "changed": 1,
+        "groupsChanged": 1,
+        "gained": 1,
+        "lost": 0,
+        "differentAmounts": 0,
+        "removed": 0,
+        "added": 1,
+        "alertsGained": 0,
+        "alertsLost": 0
+      },
+      "items": {
+        "changed": 17,
+        "groupsChanged": 4,
+        "gained": 15,
+        "lost": 0,
+        "differentAmounts": 0,
+        "removed": 2,
+        "added": 15,
+        "alertsGained": 0,
+        "alertsLost": 2
+      }
+    }
+  }
+}

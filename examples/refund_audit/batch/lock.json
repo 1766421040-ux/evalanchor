@@ -1,0 +1,13 @@
+{
+  "created": "2026-12-26T05:00:25.373943+00:00",
+  "base": "1ed15a275491c9a77c85c3376942698480b7edbf188e1de1915fe57afa6f9c27",
+  "sources": "93fa3d5db4a664bbcf2394ff3ac8f3067a11d635c555d517e612202d97649638",
+  "files": {
+    "design.md": "719fe8983f4df6ba24a87559a15fe6b6c34607d195b405da7ffc9cc487332b56",
+    "rubric.md": "09b9fd338b8ac9d6c9f8fc12d38fa0db1199d7d729c76c81c1bc3a6181b0696e",
+    "ledger.py": "cb2a20c69c80dfe3da34ff8d197038102d3f1d32ae532c38ad4838a12e70e236",
+    "dataset.py": "29bc4cb339bb9ea795bd6de4f4c8d320257f7f6477d6841e3a78d31cdbaa2e5e",
+    "inference.py": "9e8e2deafedde3697e14fd04d235757d25f20fc2559303e0bdf26e302c81e7ef",
+    "interface.py": "44efdad957e34d21a109d64efe1161c7b3499538242cbcfdbbe491409e1570d5"
+  }
+}

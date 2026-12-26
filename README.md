@@ -8,6 +8,8 @@ EvalAnchor 让评审者从汇总指标追到单次工具调用。本地 OrderOps
 
 [重复评测与退款复核](docs/reliability.md) · [订单数据卡](docs/orderops-data-card.md) · [实验协议](docs/v2-experiment-design.md) · [升级政策](docs/upgrade-decisions.md) · [复现说明](docs/reproducibility.md) · [相关工作](research/v2-goal-review.md)
 
+**下载后在浏览器打开**　[工具退款和客服答复](examples/refund_audit/transfer/demo.html?raw=1) · [多笔金额与订单归属](examples/refund_audit/batch/demo.html?raw=1) · [哪张排程可以提交](examples/jobshop/demo/index.html?raw=1) · [通知与程序执行](examples/jobshop/notices/transfer/demo.html?raw=1)
+
 ## v0.4 · 用三个问题复核 3,336 条公开轨迹
 
 先用 Python 3.12+ 在项目根目录生成离线网页，无需安装依赖或提供模型密钥。
@@ -31,6 +33,14 @@ python3 scripts/verify_v4.py --html runs/repeat.html
 [最终答复实验](examples/refund_audit/visible/README.md)用本地模型对照规则，检验混入推理段、缺少工具状态时结果如何改变。可直接[离线扫描自己的 τ² 航空日志](examples/refund_audit/scan.md)，原文件不改动，输出只保留位置、金额与诊断计数等字段。
 
 [跨版本复核](examples/refund_audit/transfer/README.md)沿用相同规则，八份后续文件共绑定 222 条答复。工具冲销了 169 美元，客服说退了 139 美元，上游仍给满分。这样的金额差异共找到 3 条。规则单独已经能找出这 3 条。引入模型后多读对 143 个金额，同时多报出 4 条缺乏文字依据的差异。
+
+### 让模型写出订单号，为什么多读对 47 笔？
+
+[多笔退款实验](examples/refund_audit/batch/README.md)把同一批日志中的 150 条多笔答复对应到 502 笔退款。两次 AI 复核共同确认了其中 277 个单笔金额。固定本地 Qwen3-14B 和答复，按位置填金额读对 228 笔，改为同时写出订单号后读对 275 笔。新增的 47 笔全来自原先整条格式失败的答复。在原格式通过的 118 条里，单笔读数逐项相同。
+
+下载[交互页](examples/refund_audit/batch/demo.html?raw=1)，看 b070 的订单 1、3。客服把两笔合写为 12,012 美元。即使写上订单号，抽取器仍会把这笔小计重复填两次。运行 `python3 examples/refund_audit/batch/diagnostics.py` 可以查看转人工复核会少自动确认几笔正确金额。
+
+同样的订单号常在不同日志中重复。为检查抽取器能否跟着文字改，在 [80 条答复副本](examples/refund_audit/batch/binding.md)里分别互换两个订单号，候选列表、价格数字和回执不动。重新推理后，带号接口有 78 组前后都全对。按位置填则前后均为 63 组，只有 59 组两次都对。合成改写和原始客服错误分开统计。
 
 ## 可选实验 · 已经算好的排程，提交前日历又变了
 

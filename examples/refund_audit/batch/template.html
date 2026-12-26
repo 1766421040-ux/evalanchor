@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>EvalAnchor · 多笔退款逐单复核</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#142f38; --muted:#4c646b; --line:#d6e3df; --soft:#f3f8f6;
+  --green:#006955; --mint:#e6f5ef; --red:#ab3921; --rose:#fff1eb;
+  --amber:#875217; --sand:#fff4dd;
+  color:var(--ink); background:#f2f7f5;
+  font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box; min-width:0}
+body,h1,h2,h3,p,figure {margin:0}
+body {overflow-wrap:anywhere}
+[hidden] {display:none!important}
+a {color:var(--green); text-underline-offset:4px}
+a:hover {text-decoration-thickness:2px}
+h1 {font-size:clamp(22px,3.1vw,33px); line-height:1.35; letter-spacing:-.5px; text-wrap:balance}
+h2 {font-size:20px; line-height:1.45}
+h3 {font-size:15px}
+p,.note,small {color:var(--muted)}
+.note,small {font-size:13px}
+code {font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+button,select,summary {cursor:pointer}
+button,select {
+  font:inherit; font-size:14px; line-height:1.45; color:var(--ink); background:white;
+  border:1px solid #b9cec7; border-radius:8px; padding:7px 10px; min-height:37px; max-width:100%;
+}
+button {font-weight:650}
+button:disabled,select:disabled {opacity:.48; cursor:default}
+button:hover:not(:disabled) {color:var(--green); border-color:var(--green); background:var(--mint)}
+.primary,button[aria-pressed="true"]:not(.link) {background:var(--green); color:white; border-color:var(--green)}
+.primary:hover:not(:disabled),button[aria-pressed="true"]:not(.link):hover {background:#005541; color:white}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible {
+  outline:3px solid #18837b; outline-offset:3px
+}
+.frame {max-width:1188px; padding:0 28px; margin:0 auto}
+.line,.cluster {display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.line {justify-content:space-between}
+header {background:white; border-bottom:1px solid var(--line)}
+header .line {min-height:54px}
+.brand {font-weight:740; font-size:18px; color:var(--green); letter-spacing:-.4px}
+.brand span {font-size:14px; border-left:1px solid #aac5be; margin-left:13px; padding-left:13px; color:var(--ink); font-weight:650; letter-spacing:0}
+nav {display:flex; gap:21px; font-size:14px}
+nav a {text-decoration:none}
+nav a:hover {text-decoration:underline}
+.intro {padding:22px 0 15px}
+.intro p {margin-top:5px}
+#overview {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 25px; align-items:center}
+.scale {display:flex; gap:9px; align-items:center; flex-wrap:wrap}
+.scale label,label.field {font-size:13px; color:var(--muted); font-weight:640}
+.scale select {font-weight:650}
+#scope {max-width:min(100%,255px)}
+#population {font-size:14px; font-weight:600}
+.shifts {display:flex; align-items:baseline; column-gap:14px; row-gap:3px; flex-wrap:wrap; color:var(--muted); font-size:14px}
+.shifts strong {font-size:17px; color:var(--green); margin-left:5px}
+.shifts b {color:var(--ink); font-weight:650}
+.card {border:1px solid var(--line); border-radius:15px; background:white; padding:18px 21px; margin-top:15px; scroll-margin-top:10px}
+.actions {gap:7px}
+.actions button {font-size:13px; min-height:33px; padding:5px 10px; color:var(--green)}
+.controls {display:grid; grid-template-columns:1.12fr .95fr auto .92fr; align-items:end; gap:11px; margin:13px 0 14px}
+.field {display:grid; gap:3px}
+.field select {width:100%; font-weight:500}
+.pager {display:flex; align-items:center; justify-content:center; gap:7px}
+.pager span {font-size:14px; text-align:center; min-width:64px}
+.pager button {padding:4px 10px; font-size:17px}
+#empty {padding:13px; background:var(--soft); border-radius:9px}
+#empty button {margin-left:7px}
+#orders {display:flex; align-items:center; column-gap:20px; row-gap:4px; flex-wrap:wrap; font-size:13px; color:var(--muted)}
+.trace strong {color:var(--ink); font-size:14px; font-weight:650; margin-left:7px}
+.arrow {color:#64867b; padding:0 5px; font-weight:400}
+table {border-spacing:0; width:100%; font-size:14px; text-align:right; margin:10px 0}
+caption {text-align:left}
+th,td {padding:9px 12px; border-bottom:1px solid var(--line)}
+th:first-child,td:first-child {text-align:left}
+thead th {font-size:13px; color:var(--muted); background:var(--soft); font-weight:640}
+thead th:first-child {border-top-left-radius:8px}
+thead th:last-child {border-top-right-radius:8px}
+tbody th {font-weight:630; font-size:14px}
+.amounts {table-layout:fixed}
+.amounts td {font-size:16px; font-weight:580}
+.amounts th:first-child {width:12%}
+.amounts tr:last-child th,.amounts tr:last-child td {font-weight:720; border-bottom:0; background:var(--soft)}
+.amounts .active,.amounts tr:last-child .active,#metrics tr.active {background:var(--mint)}
+.amounts thead th.active {color:var(--green)}
+.amounts .empty {font-weight:440; color:#64787e}
+.amounts .warn,.amounts tr:last-child .warn {background:var(--rose); color:var(--red)}
+.amounts .uncertain,.amounts tr:last-child .uncertain {color:var(--amber)}
+.flag {font-family:inherit; font-size:12px; font-weight:600; line-height:1.3; display:inline-block; margin-right:6px}
+.cash {display:inline-block; max-width:100%}
+#verdict {font-size:15px; color:var(--ink); font-weight:570; padding:10px 13px; border-left:3px solid var(--green); background:var(--mint)}
+#verdict.caution {border-color:var(--red); background:var(--rose)}
+#legend {margin-top:8px}
+.source {margin-top:10px; column-gap:14px; row-gap:5px}
+.source a {font-weight:650}
+summary {font-size:13px; font-weight:650; color:var(--green)}
+details {margin-top:9px; font-size:14px}
+details[open] summary {margin-bottom:6px}
+details p+p {margin-top:5px}
+.loc {text-align:left; font-size:13px}
+.loc th,.loc td {padding:5px 8px}
+#file-url {display:block; color:var(--muted); user-select:all}
+.tag {display:inline-block; font-size:12px; line-height:1.65; padding:2px 8px; font-weight:650; color:var(--amber); background:var(--sand); border-radius:6px}
+#swap .layout {display:grid; grid-template-columns:.95fr 1.5fr; gap:10px 28px; align-items:center; margin-top:11px}
+#swap .quote {color:var(--ink); font-weight:600; background:var(--soft); border-radius:9px; padding:12px 14px}
+#swap .request {margin:12px 0}
+#swap .request strong {letter-spacing:.25px}
+#toy-result {margin-top:7px; font-weight:600; color:var(--ink)}
+:is(#toy,#renamed) th:first-child {width:19%}
+:is(#toy,#renamed) {margin:0}
+:is(#toy,#renamed) td {font-size:15px}
+:is(#toy,#renamed) th,:is(#toy,#renamed) td {padding:8px 7px}
+:is(#toy,#renamed) .flag {margin-right:4px}
+#swap p.note {margin-top:9px}
+.tabs {gap:4px}
+.tabs button {font-size:13px; padding:5px 12px; min-height:33px}
+#field-count {margin-top:7px}
+#metrics td,#metrics th {padding:8px 9px}
+#metrics tr:last-child>* {border-bottom:0}
+#metrics th:first-child {width:25%}
+button.link {background:transparent; color:var(--green); text-decoration:underline; text-underline-offset:4px; padding:0; border:none; min-height:28px; font-size:14px; text-align:left}
+#metrics .active button.link {font-weight:760}
+#metrics .active button.link:after {content:"当前"; margin-left:7px; text-decoration:none; display:inline-block; background:white; font-size:11px; padding:1px 5px; border-radius:5px}
+#aggregate p+p {margin-top:6px}
+#changed {color:var(--ink); font-size:14px}
+#boundaries {border-top:1px solid var(--line); padding-top:11px; margin-top:13px}
+#boundaries h3 {margin-bottom:4px}
+footer {padding:16px 0 30px}
+.sr {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+@media(max-width:1060px) {
+  #overview {grid-template-columns:1fr; gap:7px}
+  .amounts th,.amounts td {padding:9px 7px}
+  .amounts td {font-size:15px}
+  .amounts .flag {margin-right:4px; font-size:11px}
+  .frame {padding:0 19px}
+  .card {padding:16px 18px}
+  #swap .layout {gap:12px 15px; grid-template-columns:.83fr 1.4fr}
+  :is(#toy,#renamed) td {font-size:14px}
+}
+@media(max-width:935px) {
+  .controls {grid-template-columns:1fr 1fr; gap:7px 10px}
+  .pager {grid-column:2; grid-row:2; justify-content:flex-start}
+  .controls .field:last-child {grid-column:1; grid-row:2}
+  .amounts th:first-child {width:11%}
+  .amounts td {font-size:14px}
+  .amounts .flag {display:block; margin:0}
+  #swap .layout {grid-template-columns:1fr}
+  #swap .request {margin:9px 0}
+  :is(#toy,#renamed) .flag {display:inline-block; margin-right:5px}
+  #metrics td,#metrics th {padding:7px 5px}
+  #metrics .active button.link:after {display:none}
+}
+@media(max-width:760px) {
+  :root {font-size:14px}
+  .frame {padding:0 13px}
+  .card {padding:14px; margin-top:13px}
+  h2 {font-size:18px}
+  .brand {font-size:16px}
+  .brand span {font-size:13px; margin-left:9px; padding-left:9px}
+  nav {font-size:13px; gap:12px}
+  .intro {padding:16px 0 12px}
+  .shifts {font-size:13px; column-gap:9px}
+  .shifts strong {font-size:15px}
+  #population {font-size:13px}
+  #orders {display:grid; gap:3px}
+  #verdict {font-size:14px; padding:9px 10px}
+  #breakdown,#metrics,#toy,#renamed,#breakdown tbody,#metrics tbody,:is(#toy,#renamed) tbody {display:block}
+  #breakdown thead,#metrics thead,:is(#toy,#renamed) thead {position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0)}
+  #breakdown tr,#metrics tr,:is(#toy,#renamed) tr {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:7px 0}
+  #breakdown th,#breakdown td,:is(#toy,#renamed) th,:is(#toy,#renamed) td,#metrics th,#metrics td {border:0; width:auto; padding:6px 7px; text-align:left; font-size:14px}
+  #breakdown tbody th,:is(#toy,#renamed) tbody th {display:flex; align-items:center}
+  #breakdown td:before,:is(#toy,#renamed) td:before,#metrics td:before {content:attr(data-label); display:block; color:var(--muted); font-weight:520; font-size:12px}
+  #breakdown td:nth-child(n+4),:is(#toy,#renamed) td:nth-child(n+3) {border-top:1px solid var(--line)}
+  .amounts .flag,:is(#toy,#renamed) .flag {margin:0; display:block; font-size:12px}
+  .amounts .cash {vertical-align:middle}
+  :is(#toy,#renamed) tr {grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(#toy,#renamed) th:first-child,#metrics th:first-child {width:auto}
+  #metrics th:first-child {grid-column:1/-1; border-bottom:1px solid var(--line); background:var(--soft)}
+  #metrics .active button.link:after {display:inline-block}
+  #metrics tr.active th {background:var(--mint)}
+  .loc th,.loc td {padding:6px 3px; font-size:12px}
+}
+@media(max-width:545px) {
+  header .line {min-height:46px}
+  nav a:first-child {display:none}
+  .line {gap:8px}
+  .shifts {column-gap:11px}
+  .shifts b {width:100%}
+  .actions {width:100%}
+  .actions button {flex:1; font-size:12px; padding:6px}
+  .controls {grid-template-columns:1fr auto; margin:10px 0 12px; gap:7px}
+  .controls .field:first-child,.controls .field:last-child {grid-column:1/-1; grid-row:auto}
+  .pager {grid-column:2; grid-row:2; gap:4px}
+  .pager span {min-width:52px; font-size:12px}
+  .pager button {padding:5px 9px}
+  .scale {gap:6px}
+  #scope {flex:1; max-width:100%}
+  #population {width:100%}
+  #swap .quote {font-size:14px}
+  .trace strong {font-size:13px}
+  .request button {width:100%}
+}
+@media(max-width:405px) {
+  h1 span {display:block}
+  .frame {padding:0 10px}
+  .card {padding:12px 10px}
+  .brand {font-size:15px}
+  .brand span {font-size:12px; margin-left:7px; padding-left:7px}
+  nav {font-size:12px; gap:9px}
+  #breakdown th,#breakdown td,#metrics td {padding:6px 4px; font-size:13px}
+  .controls {grid-template-columns:1fr}
+  .pager {grid-column:1; grid-row:4; justify-content:center; gap:12px}
+  .pager button {padding:5px 19px}
+  .actions button {font-size:12px; padding:5px 3px}
+  .actions {gap:5px}
+  #breakdown td:before,#metrics td:before {font-size:11px}
+  .shifts {font-size:12px}
+  .shifts strong {margin-left:3px; font-size:14px}
+}
+@media(max-width:350px) {
+  nav a:nth-child(2) {display:none}
+  .shifts {display:grid; grid-template-columns:1fr 1fr; column-gap:6px}
+  .shifts b {grid-column:1/-1}
+  .shifts strong {display:block; margin-left:0}
+}
+@media print {
+  body {background:white}
+  nav,.actions,.pager,#swap-btn {display:none}
+  .frame {padding:0}
+  .card {break-inside:avoid}
+  tr {break-inside:avoid}
+}
+
+#rename-count, #rename-outcome {font-weight:650; margin:12px 0;} #rename-detail .line {flex-wrap:wrap;} #rename-detail .field {max-width:100%;} #renamed {margin:12px 0;}
+</style>
+</head>
+<body>
+<header>
+  <div class="frame line">
+    <div class="brand">EvalAnchor<span>多笔退款复核</span></div>
+    <nav aria-label="页面导航"><a href="#case">逐单核对</a><a href="#swap">交换演示</a><a href="#aggregate">方法对比</a></nav>
+  </div>
+</header>
+<main class="frame">
+  <noscript>请在浏览器中启用 JavaScript，查看内嵌的复核记录。</noscript>
+  <section class="intro">
+    <h1>合计读对了，<span>每笔退款也能对上订单吗？</span></h1>
+    <p>固定客服答复，把给模型的订单列表倒过来。按订单号对齐后，金额不同或只有一次读到金额，都算读数变化。</p>
+  </section>
+  <section id="overview" aria-label="所选批次的统计">
+    <div class="scale">
+      <label for="scope">样本范围</label><select id="scope"></select>
+      <span id="population"></span>
+    </div>
+    <div class="shifts" aria-live="polite">
+      <b>倒序后读数变化</b>
+      <span>按位置填<strong id="pos-shift"></strong></span>
+      <span>带订单号填<strong id="key-shift"></strong></span>
+    </div>
+  </section>
+
+  <section id="case" class="card" aria-labelledby="case-title">
+    <div class="line">
+      <h2 id="case-title">逐单核对</h2>
+      <div class="cluster actions">
+        <button id="jump-change" type="button">定位倒序误读</button>
+        <button id="jump-total" type="button" hidden>核对 b132 的合计</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="field" for="filter">筛选答复<select id="filter"></select></label>
+      <label class="field" for="pick">记录 · 任务 · 笔数<select id="pick"></select></label>
+      <div class="pager" role="group" aria-label="浏览筛选结果">
+        <button id="prev" type="button" aria-label="上一条答复">←</button><span id="position"></span>
+        <button id="next" type="button" aria-label="下一条答复">→</button>
+      </div>
+      <label class="field" for="method">重点查看的方法<select id="method"></select></label>
+    </div>
+    <div id="empty" hidden><span id="empty-note"></span><button id="reset" type="button">查看全部答复</button></div>
+    <div id="detail">
+      <div id="orders"></div>
+      <table id="breakdown" class="amounts">
+        <caption class="sr">订单金额与单独读取的合计，按工具调用顺序核对，单位为美元</caption>
+        <thead></thead><tbody></tbody>
+      </table>
+      <p id="verdict" aria-live="polite" aria-atomic="true"></p>
+      <p class="note" id="shared-note" hidden>原答复把订单 1 和 3 的退款合写为 12,012 美元。两次文字复核都没有给它们各自填金额。这两项不能靠账本或分摊补全。</p>
+      <p class="note" id="queue" hidden></p>
+      <p class="note" id="legend">订单按工具调用顺序编号。文字参考只保留两次 AI 复核都明确读到的同一金额。横线表示缺少读数或共同参考。答复中的合计须明确写出，只有工具回执列按逐笔金额求和。</p>
+      <div class="line note source"><span id="coordinates"></span><a id="source-link" target="_blank" rel="noopener noreferrer">打开上游文件 ↗</a></div>
+      <p class="note" id="frame-note" hidden>若预览窗口禁止打开新页面，可在下方展开来源，复制原文件链接。</p>
+      <details id="proof">
+        <summary>查看来源、操作位置和模型用量</summary>
+        <p id="source-name"></p>
+        <code id="file-url"></code>
+        <table class="loc">
+          <caption class="sr">每笔退款的操作及消息下标</caption>
+          <thead><tr><th scope="col">订单</th><th scope="col">操作</th><th scope="col">查询</th><th scope="col">写入</th><th scope="col">答复提及</th></tr></thead><tbody id="proofs"></tbody>
+        </table>
+        <p class="note" id="usage"></p>
+        <p class="note" id="guard"></p>
+      </details>
+    </div>
+  </section>
+
+  <section id="swap" class="card" aria-labelledby="swap-title">
+    <div class="cluster"><h2 id="swap-title">交换两笔，看看合计能漏掉什么</h2><span class="tag">虚构示例 · 不计入实验</span></div>
+    <div class="layout">
+      <div>
+        <p id="toy-reply" class="quote"></p>
+        <div class="line request">
+          <span>给定顺序　<strong id="toy-order"></strong></span>
+          <button type="button" id="swap-btn" class="primary">交换两笔</button>
+        </div>
+        <p id="toy-result" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <table id="toy" class="amounts">
+        <caption class="sr">虚构示例中按位置和按订单号两种填法的比较</caption>
+        <thead></thead><tbody></tbody>
+      </table>
+    </div>
+    <p class="note">“照抄原顺序”按答复中金额出现的先后填入给定列表。“按订单号匹配”先记下订单号和对应金额，再按号查找。两种读法都照抄答复中的合计。演示没有调用模型。</p>
+  </section>
+
+  <section id="renaming" class="card" aria-labelledby="rename-title">
+    <div class="cluster"><h2 id="rename-title">只换答复里的订单号，模型会跟着改吗？</h2><span class="tag">改写副本 · 本地模型重读</span></div>
+    <p class="note">保留请求顺序和回执，把答复里最早两笔金额不同的订单号互换，其他内容不动。目标按同样方式交换。只检查原文中每笔都有共同参考的答复，合计不计入整组对错。</p>
+    <p id="rename-count"></p>
+    <div id="rename-detail">
+      <div class="line">
+        <div class="cluster">
+          <label class="field">答复副本<select id="rename-pick"></select></label>
+          <label class="field">抽取方式<select id="rename-mode"><option value="K">K · 带订单号</option><option value="P">P · 按位置</option></select></label>
+        </div>
+        <div class="cluster tabs" role="group" aria-label="答复中的订单号">
+          <button id="rename-drop" type="button" hidden>看退化样本</button>
+          <button id="name-original" type="button" aria-pressed="false">原答复</button>
+          <button id="name-changed" type="button" aria-pressed="true">互换后</button>
+        </div>
+      </div>
+      <p class="note" id="rename-note"></p>
+      <table id="renamed" class="amounts">
+        <caption class="sr">改写前后的目标金额和模型实际读数</caption><thead></thead><tbody></tbody>
+      </table>
+      <div class="line"><p id="rename-outcome" aria-live="polite"></p><button id="rename-original" type="button">去上方看原记录 ↑</button></div>
+      <p class="note">目标变动由程序生成。模型只看到选中的文字和订单号。改写的答复可能与先前对话不一致，不能算成上游模型犯的错误。</p>
+    </div>
+  </section>
+
+  <section id="aggregate" class="card" aria-labelledby="compare-title">
+    <div class="line">
+      <h2 id="compare-title">在所选批次上比较方法</h2>
+      <div class="cluster tabs" role="group" aria-label="比较字段">
+        <button id="items" type="button" aria-pressed="true">逐笔金额</button>
+        <button id="totals" type="button" aria-pressed="false">答复合计</button>
+      </div>
+    </div>
+    <p class="note" id="field-count" aria-live="polite"></p>
+    <table id="metrics">
+      <caption class="sr">各方法在所选字段上的读取结果和差异数量</caption>
+      <thead></thead><tbody></tbody>
+    </table>
+    <p class="note" id="count-guide">有共同参考时，读数相同算读对，无读数算漏读，金额不同算错额。无共同参考时，读出金额也不判对错。读数与回执不同即报差异，其中读对的才算有支持。最后一列统计相对 P 新读对和不再读对的字段数。</p>
+    <p id="changed"></p>
+    <p class="note" id="attribution"></p>
+    <p id="complete" class="note"></p>
+    <details id="methods-info">
+      <summary>各方法怎样读取答复</summary>
+      <p>P 按工具调用顺序列出订单，R 倒序列出。两者都要求模型按所给位置返回金额。M 用订单号在答复中首次出现的顺序，未提及的排在末尾。</p>
+      <p>K 和 KR 分别沿用 P 和 R 的列表，要求模型同时写出订单号和金额。程序按订单号匹配。与按位置填相比，输出格式和长度也随之改变。</p>
+      <p>补充实验 Q、QK 使用查询回执的先后顺序，分别按位置、按订单号填。C 先按答复提及顺序排好订单，再按位置填。原文没有提及的订单，M 沿用原顺序，C 按订单号的字符顺序排列。两种方法都会把结果还原到原来的订单。</p>
+      <p>一致法逐字段比较 P 与 R，只保留相同读数，计两次调用。规则法依据订单号、币种和退款语境取值。单美元符号法只在答复中有一个美元符号时尝试读取合计。</p>
+      <p>“还原正文”是看过错例后的补充修复。遇到 JSON 对象，只接受单个 message 字符串字段，先恢复换行再交给同一套规则。原规则与各模型仍读原输入。</p>
+      <p>本地四位量化 Qwen3-14B 只看到答复和候选订单号。格式不合规时整条弃答，金额须在原文出现，逐笔读数还要求原文提到对应订单号。回执不参与选数。</p>
+    </details>
+    <div id="boundaries">
+      <h3>样本范围与解释</h3>
+      <p class="note" id="selection"></p>
+      <p class="note" id="order-limit"></p>
+      <p class="note">这是对单笔退款实验所用公开航空模拟文件的扩展。多个答复可能对应同一任务，不能把它们当作独立任务。复核只判断金额如何归属，不能据此判断退款操作是否合理，或推算线上损失。</p>
+    </div>
+  </section>
+  <footer class="note">页面仅保存派生数字和复核位置，不含原始答复。全部金额以美元显示，比较时使用整数美分。</footer>
+</main>
+<script id="data" type="application/json">__BATCH_EVIDENCE__</script>
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const put = (id, value) => { $(id).textContent = value; };
+  const node = (tag, text, css) => {
+    const x = document.createElement(tag);
+    if (text != null) x.textContent = text;
+    if (css) x.className = css;
+    return x;
+  };
+  const {files, rows} = JSON.parse($("data").textContent);
+  const source = new Map(files.map(f => [f.source, f]));
+  const number = n => n.toLocaleString("en-US");
+  const pair = (a, b) => number(a) + " / " + number(b);
+  const dollars = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
+  const money = value => value == null ? "—" : dollars.format(value / 100);
+  const methods = {
+    P:      ["P · 按位置填",       "P 按位置",    "P 顺序"],
+    R:      ["R · 倒序按位置填",   "R 倒序按位置","R 倒序"],
+    K:      ["K · 带订单号填",     "K 带号",      "K 带号"],
+    KR:     ["KR · 倒序带订单号填","KR 倒序带号", "KR 倒序带号"],
+    M:      ["M · 按提及顺序填",   "M 按提及顺序","M 提及顺序"],
+    Q:      ["Q · 查单顺序填",     "Q 查单顺序",  "Q 查单顺序"],
+    QK:     ["QK · 查单顺序带号",  "QK 查单带号", "QK 查单带号"],
+    C:      ["C · 先整理再填",     "C 固定顺序",  "C 固定顺序"],
+    agree:  ["P 与 R 一致才取值",  "P 与 R 一致", "P 与 R 一致"],
+    rule:   ["原始退款语境规则",   "原规则",      "原规则"],
+    scanner:["先还原正文的规则",   "还原正文",    "还原正文"],
+    single: ["单美元符号 · 仅合计","单符号合计",  "仅取合计"]
+  };
+  const keys = Object.keys(methods);
+  const ops = {cancel_reservation:"取消预订", update_reservation_flights:"变更航班", update_reservation_baggages:"变更行李"};
+  const ledger = new Map();
+  const orders = new Map();
+  for (const r of rows) {
+    const cents = r.proofs.map(p => p.cents);
+    ledger.set(r, [cents.reduce((a, b) => a + b, 0), ...cents]);
+    orders.set(r, cents.map((_, i) => i + 1));
+  }
+  const fields = r => [0, ...orders.get(r)];
+  const exact = (r, m, i) => r.reference[i] != null && r.answers[m][i] === r.reference[i];
+  const wrong = (r, m, i) => r.reference[i] != null && r.answers[m][i] != null && !exact(r, m, i);
+  const alert = (r, m, i) => r.answers[m][i] != null && r.answers[m][i] !== ledger.get(r)[i];
+  const discrepancy = (r, i) => r.reference[i] != null && r.reference[i] !== ledger.get(r)[i];
+  const mismatch = r => fields(r).some(i => discrepancy(r, i));
+  const changed = (r, a, b) => orders.get(r).filter(i => r.answers[a][i] !== r.answers[b][i]);
+  const recovered = r => orders.get(r).find(i => exact(r, "P", i) && wrong(r, "R", i) && exact(r, "KR", i));
+  const totalOnly = (r, m) => exact(r, m, 0) && orders.get(r).some(i => wrong(r, m, i));
+  const tests = {
+    sum: totalOnly,
+    flagged: (r, m) => fields(r).some(i => alert(r, m, i)),
+    unsupported: (r, m) => fields(r).some(i => r.reference[i] == null && r.answers[m][i] != null),
+    invalid: (r, m) => r.badFormat[m] === true
+  };
+  const filters = {
+    all:       ["全部答复", () => true],
+    recovered: ["P 读对、R 错额、KR 读对", r => recovered(r) != null],
+    shifted:   ["P 与 R 逐笔读数变化", r => changed(r, "P", "R").length > 0],
+    keyed:     ["K 与 KR 逐笔读数变化", r => changed(r, "K", "KR").length > 0],
+    lookup:    ["查单和退款顺序不同", r => r.lookup.some((v,i) => v !== i+1)],
+    lookupShift: ["查单顺序改变了逐笔读数", r => changed(r,"P","Q").length > 0],
+    sum:       ["合计读对但有单笔错额", r => keys.some(m => tests.sum(r, m))],
+    wrapper:   ["还原正文后规则读数变化", r => fields(r).some(i=>r.answers.rule[i]!==r.answers.scanner[i])],
+    mismatch:  ["文字参考与回执不同", mismatch],
+    full:      ["原分 1 且参考与回执不同", r => r.reward === 1 && mismatch(r)],
+    flagged:   ["任一方法报告差异", r => keys.some(m => tests.flagged(r, m))],
+    unsupported:["有读数但无共同支持", r => keys.some(m => tests.unsupported(r, m))],
+    invalid:   ["模型返回格式有误", r => keys.some(m => tests.invalid(r, m))]
+  };
+  const totalExample = rows.find(r => r.key === "b132");
+  const batches = new Map([
+    ["all", ["全部批次", files]],
+    ["prior", ["前批", files.filter(f => f.period === "prior")]],
+    ["later", ["后批", files.filter(f => f.period === "later")]]
+  ]);
+  for (const [id, [name, list]] of batches) {
+    $("scope").add(new Option(name + " · " + list.length + " 份", id));
+  }
+  const fileGroup = node("optgroup");
+  fileGroup.label = "按单份提交查看";
+  files.forEach((f, i) => {
+    const id = "file-" + i;
+    const label = (f.period === "prior" ? "前批 " : "后批 ") + (i + 1) + " · " + f.source.split("_sierra_")[0];
+    batches.set(id, [label, [f]]);
+    fileGroup.append(new Option(label, id));
+  });
+  $("scope").append(fileGroup);
+  for (const m of keys) $("method").add(new Option(methods[m][0], m));
+  let scope = "all", subset = [], view = [], position = 0, filter = "all";
+  let active = "KR", totalMode = false;
+  const current = () => view[position];
+  const count = (list, fn) => list.reduce((sum, r) => sum + fn(r), 0);
+  const titleOf = m => ["rule", "scanner", "single", "agree"].includes(m) ? methods[m][1] : m;
+
+  function heading(table, names) {
+    const line = node("tr");
+    for (const [label, method] of names) {
+      const cell = node("th", label);
+      cell.scope = "col";
+      if (method === active) cell.classList.add("active");
+      if (method) cell.dataset.method = method;
+      line.append(cell);
+    }
+    $(table).tHead.replaceChildren(line);
+  }
+
+  function rowTitle(text) {
+    const cell = node("th", text);
+    cell.scope = "row";
+    return cell;
+  }
+
+  function amount(label, value, flag, css, method) {
+    const cell = node("td");
+    cell.dataset.label = label;
+    cell.dataset.cents = value == null ? "" : String(value);
+    if (method) cell.dataset.method = method;
+    if (method === active) cell.classList.add("active");
+    if (value == null) cell.classList.add("empty");
+    if (css) cell.classList.add(css);
+    if (flag) cell.append(node("span", flag, "flag"));
+    cell.append(node("span", money(value), "cash"));
+    return cell;
+  }
+
+  function trace(text, ids) {
+    const container = node("span", text, "trace");
+    const sequence = node("strong", ids.length ? "" : "未提及");
+    ids.forEach((id, i) => {
+      if (i) sequence.append(node("span", "→", "arrow"));
+      sequence.append(String(id));
+    });
+    container.append(sequence);
+    return container;
+  }
+
+  function comparison(r) {
+    if (filter === "wrapper") return ["rule", "scanner", ["rule","scanner"].includes(active) ? "P" : active];
+    if (filter === "keyed") return ["K", "KR", ["K", "KR"].includes(active) ? "R" : active];
+    if (filter === "lookup" || filter === "lookupShift")
+      return ["P", "Q", ["P", "Q"].includes(active) ? "C" : active];
+    const shown = ["P", "R", ["P", "R"].includes(active) ? "KR" : active];
+    if (tests[filter] && !shown.some(m => tests[filter](r, m))) {
+      const witness = keys.find(m => tests[filter](r, m));
+      shown[active === "P" || active === "R" ? 2 : 1] = witness;
+    }
+    return shown;
+  }
+
+  function showOrders(r, shown) {
+    const ids = orders.get(r);
+    const visible = m => shown.includes(m) || (shown.includes("agree") && ["P", "R"].includes(m));
+    const canonical = trace("调用顺序 " + ["P", "K"].filter(visible).join("、"), ids);
+    const reversed = trace("倒序 " + ["R", "KR"].filter(visible).join("、"), [...ids].reverse());
+    const named = r.mention.filter(i => r.named[i - 1]);
+    const mentioned = trace("答复中出现", named);
+    const absent = ids.filter(i => !r.named[i - 1]);
+    if (named.length && absent.length) mentioned.append("（未提及 " + absent.join("、") + "）");
+    $("orders").replaceChildren(canonical);
+    if (visible("R") || visible("KR")) $("orders").append(reversed);
+    if (visible("Q") || visible("QK")) $("orders").append(trace("查单顺序 " + ["Q", "QK"].filter(visible).join("、"), r.lookup));
+    $("orders").append(mentioned);
+    if (visible("C")) $("orders").append(trace("给 C 的顺序", r.canonical));
+    if (shown.includes("M")) $("orders").append(trace("给 M 的顺序", r.mention));
+  }
+
+  function breakdown(r, shown) {
+    heading("breakdown", [["订单"], ["工具回执"], ["文字参考"], ...shown.map(m => [methods[m][1], m])]);
+    const lines = [...orders.get(r), 0].map(i => {
+      const line = node("tr");
+      line.dataset.index = i;
+      line.append(rowTitle(i ? "订单 " + i : "合计"));
+      line.append(amount("工具回执", ledger.get(r)[i]));
+      const diff = discrepancy(r, i);
+      line.append(amount("文字参考", r.reference[i], diff ? "有差异" : "", diff ? "warn" : ""));
+      for (const m of shown) {
+        const value = r.answers[m][i];
+        const state = wrong(r, m, i) ? ["错额", "warn"] :
+          r.reference[i] == null && value != null ? ["无共同支持", "uncertain"] :
+          r.reference[i] != null && value == null && !(m === "single" && i) ? ["漏读", ""] : ["", ""];
+        line.append(amount(methods[m][2], value, state[0], state[1], m));
+      }
+      return line;
+    });
+    $("breakdown").tBodies[0].replaceChildren(...lines);
+  }
+
+  function describe(r, method, i) {
+    const value = r.answers[method][i];
+    if (value == null) return r.reference[i] == null ? "未取值" : "漏读";
+    if (r.reference[i] == null) return "读出 " + money(value) + "，缺少共同参考";
+    return exact(r, method, i) ? "读对" : "读成 " + money(value);
+  }
+
+  function explain(r, shown) {
+    const idx = recovered(r);
+    const diff = fields(r).find(i => discrepancy(r, i));
+    const [a, b] = filter === "keyed" ? ["K", "KR"] : ["P", "R"];
+    const target = changed(r, a, b)[0];
+    const label = i => i ? "订单 " + i + " " : "合计";
+    const reference = i => label(i) + (r.reference[i] == null ? "没有共同参考" : "的文字参考为 " + money(r.reference[i]));
+    const name = titleOf(active);
+    const witness = tests[filter] && [active, ...shown].find(m => tests[filter](r, m));
+    let line = "", caution = false;
+    if (filter === "wrapper") {
+      const j = fields(r).find(i=>r.answers.rule[i]!==r.answers.scanner[i]);
+      line = reference(j) + "。原规则" + describe(r,"rule",j) + "，先解析 JSON 正文后" +
+        describe(r,"scanner",j) + "。这是看到错例后修改规则的回归检查。";
+    } else if (filter === "lookup" || filter === "lookupShift") {
+      const j = changed(r, "P", "Q")[0];
+      line = j == null ? "查单和退款操作的先后次序不同。P 与 Q 的单笔读数完全相同。" :
+        reference(j) + "。P " + describe(r, "P", j) + "，改按查单回执的顺序，Q " + describe(r, "Q", j) + "。";
+      if (j != null && shown.includes("C")) line += "先按答复整理订单，C " + describe(r, "C", j) + "。";
+    } else if (filter === "sum") {
+      const i = orders.get(r).find(j => wrong(r, witness, j));
+      line = titleOf(witness) + " 读对了合计 " + money(r.reference[0]) + "，却把订单 " +
+        i + " 的 " + money(r.reference[i]) + " 读成 " + money(r.answers[witness][i]) + "。";
+      caution = true;
+    } else if (filter === "invalid") {
+      line = titleOf(witness) + " 的输出格式不合规，合计和逐笔金额都未采用。";
+      caution = true;
+    } else if (filter === "unsupported") {
+      const i = fields(r).find(j => r.reference[j] == null && r.answers[witness][j] != null);
+      line = titleOf(witness) + " 在" + label(i) + "读出 " + money(r.answers[witness][i]) +
+        "。两次复核没有共同确认这个字段的金额，无法判定读数对错。";
+    } else if (filter === "flagged") {
+      const i = fields(r).find(j => alert(r, witness, j));
+      line = label(i) + "的回执为 " + money(ledger.get(r)[i]) + "，" + titleOf(witness) +
+        " 读出 " + money(r.answers[witness][i]) + "。";
+      line += exact(r, witness, i) ? "文字参考支持这条差异。" : reference(i) + "，无法支持这条差异。";
+      caution = true;
+    } else if (diff != null && (r === totalExample || filter === "mismatch" || filter === "full" ||
+        (idx == null && filter !== "shifted" && filter !== "keyed"))) {
+      const paid = ledger.get(r)[diff], stated = r.reference[diff];
+      const prefix = diff ? "订单 " + diff + " 的回执为 " : r.proofs.length + " 笔回执合计 ";
+      line = prefix + money(paid) + "，文字参考为 " + money(stated) + "，比回执" +
+        (stated < paid ? "少 " : "多 ") + money(Math.abs(paid - stated)) + "。";
+      if (!(active === "single" && diff)) line += name + " " + describe(r, active, diff) + "。";
+      caution = true;
+    } else if (idx != null && filter !== "keyed") {
+      const peer = orders.get(r).find(i => i !== idx && exact(r, "P", i) &&
+        r.answers.R[i] === r.reference[idx] && r.answers.R[idx] === r.reference[i]);
+      if (peer != null) {
+        line = "P 读对了订单 " + idx + " 和 " + peer + "。倒序后，R 把这两笔金额对调了。";
+        if (shown.includes("KR")) line += exact(r, "KR", peer) ?
+          "同样倒序，KR 带上订单号后两笔都读对了。" : "KR 读对了订单 " + idx + "。";
+      } else {
+        line = reference(idx) + "。P 读对，R 倒序后读成 " + money(r.answers.R[idx]) + "。";
+        if (shown.includes("KR")) line += "同样倒序，KR 带上订单号后读对。";
+      }
+      if (exact(r, "R", 0)) line += "R 的合计与文字参考一致。";
+    } else if (target != null) {
+      const read = m => r.answers[m][target] == null ? "未取值" : "读出 " + money(r.answers[m][target]);
+      line = reference(target) + "。此处 " + a + " " + read(a) + "，" + b + " " + read(b) + "。";
+    } else {
+      const supported = orders.get(r).filter(i => r.reference[i] != null);
+      if (active !== "single") line = supported.length ? name + " 在 " + supported.length + " 笔有参考的退款中读对 " +
+        supported.filter(i => exact(r, active, i)).length + " 笔。" : "两次复核没有共同确认任何单笔金额。";
+      line += reference(0) + "，" + name + " " + describe(r, active, 0) + "。";
+    }
+    put("verdict", line);
+    $("verdict").classList.toggle("caution", caution);
+  }
+
+  function provenance(r) {
+    const f = source.get(r.source);
+    put("coordinates", r.key + " · 任务 " + r.task + " · 原分 " + (r.reward ?? "未记录") +
+      " · 运行 [" + r.index + "] · 答复 [" + r.reply + "] · 下标从 0 开始");
+    const link = $("source-link");
+    link.hidden = true;
+    link.removeAttribute("href");
+    try {
+      const url = new URL(f.url);
+      if (url.protocol === "https:" && !url.username && !url.password) {
+        link.href = url.href;
+        link.hidden = false;
+      }
+    } catch (_) {}
+    const kind = {plain:"普通文本",message:"JSON 正文",unsupported:"未支持的封装"};
+    put("source-name", (f.period === "prior" ? "前批" : "后批") + " · " + r.source + " · " + kind[r.body]);
+    put("file-url", f.url);
+    $("proofs").replaceChildren(...r.proofs.map((p, i) => {
+      const line = node("tr");
+      line.append(rowTitle(i + 1), node("td", ops[p.operation] || p.operation), node("td", "[" + p.read + "]"),
+        node("td", "[" + p.write + "]"), node("td", r.named[i] ? "是" : "否"));
+      return line;
+    }));
+    const calls = active === "agree" ? ["P", "R"] : ["rule", "scanner", "single"].includes(active) ? [] : [active];
+    const tokens = i => count(calls, m => r.tokens[m][i]);
+    put("usage", calls.length ? titleOf(active) + " 按本条单独运行计 " + calls.length + " 次模型调用，输入 " +
+      number(tokens(0)) + "、输出 " + number(tokens(1)) + " 个 token。相同请求在实验中可以复用。" : "当前方法无需模型调用。");
+    const invalid = Object.keys(r.badFormat).filter(m => r.badFormat[m]);
+    put("guard", invalid.length ? invalid.join("、") + " 输出格式有误，整条弃答。" :
+      "本条各模型输出均通过格式检查。格式合规不保证金额或订单归属正确。");
+  }
+
+  function show() {
+    const r = current();
+    $("empty").hidden = Boolean(r);
+    $("detail").hidden = !r;
+    $("pick").disabled = !r;
+    $("prev").disabled = position === 0 || !r;
+    $("next").disabled = position + 1 >= view.length;
+    $("pick").selectedIndex = r ? position : 0;
+    put("position", pair(r ? position + 1 : 0, view.length));
+    if (!r) {
+      put("empty-note", subset.length ? "本批没有符合筛选条件的答复。" : "所选范围没有纳入逐单核对的答复。");
+      $("reset").hidden = !rows.length;
+      put("reset", subset.length ? "清除筛选" : "返回全部批次");
+      return;
+    }
+    const shown = comparison(r);
+    showOrders(r, shown);
+    breakdown(r, shown);
+    explain(r, shown);
+    provenance(r);
+    $("shared-note").hidden = r.key !== "b070";
+    const [total, ...values] = r.answers[active];
+    const sum = values.reduce((s,n)=>s+(n??0),0);
+    const blanks = values.filter(v=>v==null).length;
+    const review = total != null && (blanks ? sum+blanks > total : sum !== total);
+    $("queue").hidden = !review;
+    if (review) put("queue", "正金额检查 · " + titleOf(active) + " 已读明细相加为 " +
+      money(sum) + "，" + (blanks ? "其余 "+blanks+" 笔每笔至少退 1 美分，" : "") +
+      "与合计 " + money(total) + " 矛盾。可将整组交给人工，原分不变。");
+  }
+
+  function selectRecord(sought) {
+    position = Math.max(0, view.indexOf(sought));
+    show();
+  }
+
+  function selectFilter(next, keep = current()) {
+    filter = next;
+    $("filter").value = filter;
+    view = subset.filter(filters[filter][1]);
+    $("pick").replaceChildren(...(view.length ? view.map(r =>
+      new Option(r.key + " · " + r.task + " · " + r.proofs.length + " 笔", r.key)) : [new Option("无记录", "")]));
+    selectRecord(keep);
+  }
+
+  function stats(method) {
+    const s = {exact:0, missed:0, wrong:0, unsupported:0, alerts:0, valid:0, gains:0, losses:0};
+    for (const r of subset) {
+      for (const i of totalMode ? [0] : orders.get(r)) {
+        const yes = exact(r, method, i), baseline = exact(r, "P", i);
+        if (yes) s.exact++;
+        else if (wrong(r, method, i)) s.wrong++;
+        else if (r.reference[i] != null) s.missed++;
+        else if (r.answers[method][i] != null) s.unsupported++;
+        if (alert(r, method, i)) {
+          s.alerts++;
+          if (yes) s.valid++;
+        }
+        if (yes && !baseline) s.gains++;
+        if (!yes && baseline) s.losses++;
+      }
+    }
+    return s;
+  }
+
+  function aggregate() {
+    const n = totalMode ? subset.length : count(subset, r => r.proofs.length);
+    const supported = count(subset, r => totalMode ? Number(r.reference[0] != null) :
+      r.reference.slice(1).filter(v => v != null).length);
+    const which = totalMode ? "个合计" : "笔退款";
+    put("field-count", batches.get(scope)[0] + " · " + number(n) + " " + which + "，其中 " + number(supported) +
+      " 个金额有共同参考。" + (subset.length ? "点击方法名可切换上方的读法。" : ""));
+    $("items").setAttribute("aria-pressed", String(!totalMode));
+    $("totals").setAttribute("aria-pressed", String(totalMode));
+    const names = ["方法", "读对", "漏读", "错额", "无共同支持", "有支持 / 报差异", "较 P 新增 / 失去"];
+    heading("metrics", names.map(n => [n]));
+    const included = keys.filter(m => totalMode || m !== "single");
+    $("metrics").tBodies[0].replaceChildren(...included.map(m => {
+      const s = stats(m), line = node("tr");
+      line.dataset.method = m;
+      line.classList.toggle("active", active === m);
+      const title = rowTitle("");
+      const button = node("button", methods[m][0], "link");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(active === m));
+      button.onclick = () => {
+        chooseMethod(m);
+        $("method").focus({preventScroll:true});
+        $("case").scrollIntoView({block:"start"});
+      };
+      title.append(button);
+      line.append(title);
+      [number(s.exact), number(s.missed), number(s.wrong), number(s.unsupported),
+        pair(s.valid, s.alerts), pair(s.gains, s.losses)].forEach((v, i) => {
+          const cell = node("td", v);
+          cell.dataset.label = names[i + 1];
+          line.append(cell);
+        });
+      return line;
+    }));
+    const switches = (a, b) => {
+      const counts = subset.map(r => totalMode ? Number(r.answers[a][0] !== r.answers[b][0]) : changed(r, a, b).length);
+      const n = count(counts, v => v);
+      return number(n) + (totalMode ? " 个合计变化" : " 笔读数变化，涉及 " + counts.filter(Boolean).length + " 条答复");
+    };
+    put("changed", "P 与 R 有 " + switches("P", "R") + "。K 与 KR 有 " + switches("K", "KR") +
+      "。按查单回执顺序读取时，P 与 Q 有 " + switches("P", "Q") + "。" +
+      (totalMode ? "" : "单美元符号法只取合计，不参与逐笔比较。"));
+    const invalid = subset.filter(r=>r.badFormat.P);
+    const added = list=>count(list,r=>orders.get(r).filter(i=>exact(r,"K",i)&&!exact(r,"P",i)).length);
+    const nChanged = count(subset.filter(r=>!r.badFormat.P),r=>changed(r,"P","K").length);
+    $("attribution").hidden = totalMode || !subset.length;
+    put("attribution", "从 P 改为 K，多读对 " + added(subset) + " 笔，其中 " + added(invalid) +
+        " 笔来自 P 格式不合规的 " + invalid.length + " 条答复。其余 " + (subset.length-invalid.length) +
+        " 条答复中，逐笔读数变化 " + nChanged + " 次。");
+    const full = subset.filter(r => r.reference.slice(1).every(v => v != null));
+    const right = full.filter(r => orders.get(r).every(i => exact(r, active, i)));
+    $("complete").hidden = totalMode || active === "single" || !full.length;
+    put("complete", "按整条答复核对时，" + full.length + " 条答复的每笔退款都有共同参考。" +
+      titleOf(active) + " 在其中 " + right.length + " 条逐笔读对。此处不要求读对合计。");
+  }
+
+  function chooseMethod(m) {
+    active = m;
+    $("method").value = active;
+    if (m === "single") totalMode = true;
+    show();
+    aggregate();
+  }
+
+  function shortcut() {
+    return subset.find(r => recovered(r) != null) || subset.find(r => changed(r, "P", "R").length);
+  }
+
+  let edited = [], useEdit = true;
+  function expected(r) {
+    const v = [...r.reference], [a,b] = r.edited.positions;
+    [v[a],v[b]] = [v[b],v[a]];
+    return v;
+  }
+  const sameItems = (target, reply) => target.slice(1).every((v,i)=>reply[i+1] === v);
+  function showEdit() {
+    const r = edited[$("rename-pick").selectedIndex];
+    if (!r) return;
+    const m = $("rename-mode").value;
+    const losses = edited.filter(x=>sameItems(x.reference,x.answers[m])&&!sameItems(expected(x),x.edited.values[m]));
+    const next = losses[(losses.indexOf(r)+1)%Math.max(1,losses.length)];
+    $("rename-drop").hidden = !next;
+    if (next) {
+      put("rename-drop", losses.length>1 ? "看下一条退化" : "看退化样本 "+next.key);
+      $("rename-drop").onclick=()=>{$("rename-pick").value=next.key;useEdit=true;showEdit()};
+    }
+    const target = useEdit ? expected(r) : r.reference;
+    const predicted = useEdit ? r.edited.values[m] : r.answers[m];
+    const failed = useEdit ? r.edited.rejected[m] : r.badFormat[m];
+    const old = ledger.get(r);
+    const [a,b] = r.edited.positions;
+    put("rename-note", r.key + " · 任务 " + r.task + "。当前" +
+        (useEdit ? "互换了订单 " + a + " 和 " + b + " 的编号。" : "使用原答复，订单号与回执相符。"));
+    const labels = ["订单","工具回执","文字目标",m+" 实际读数"];
+    heading("renamed",labels.map(n=>[n]));
+    const alerts = [];
+    const lines = target.slice(1).map((_,i)=>{
+      const j=i+1, line=node("tr"), miss=predicted[j] !== target[j];
+      if (predicted[j]!=null && predicted[j]!==old[j]) alerts.push(j);
+      const mark = useEdit && r.edited.positions.includes(j);
+      line.append(rowTitle("订单 "+j), amount(labels[1],old[j]),
+        amount(labels[2],target[j],mark?"互换":"",mark?"active":""),
+        amount(labels[3],predicted[j],miss?(predicted[j]==null?"漏读":"错额"):"",miss?"warn":""));
+      return line;
+    });
+    $("renamed").tBodies[0].replaceChildren(...lines);
+    put("rename-outcome",(failed ? "整条格式不合规" : sameItems(target,predicted)?"逐笔读对":"未逐笔读对")+
+      "。与回执比较，"+(alerts.length?"报出差异的订单有 "+alerts.join("、")+"。":"未报单笔差异。")+
+      (r.key==="b025"?" 法语答复中的美元符号在数字之后，价格检查拦下了模型读数。":""));
+    $("name-original").setAttribute("aria-pressed",String(!useEdit));
+    $("name-changed").setAttribute("aria-pressed",String(useEdit));
+  }
+  function offerEdits() {
+    edited = subset.filter(r=>r.edited);
+    $("rename-detail").hidden = !edited.length;
+    $("rename-pick").replaceChildren(...edited.map(r=>new Option(r.key+" · "+r.proofs.length+" 笔",r.key)));
+    if(!edited.length) {put("rename-count","本批没有单笔参考完整的答复，可在页面顶部切换批次。");return;}
+    const score = m=>{
+      const before = r=>sameItems(r.reference,r.answers[m]);
+      const after = r=>sameItems(expected(r),r.edited.values[m]);
+      return m+" 整组读对 "+edited.filter(before).length+" → "+edited.filter(after).length+"，两次都对 "+
+        edited.filter(r=>before(r)&&after(r)).length+" 组。";
+    };
+    put("rename-count","所选批次共 "+edited.length+" 组。"+score("P")+score("K"));
+    showEdit();
+  }
+  $("rename-pick").onchange = $("rename-mode").onchange = showEdit;
+  $("name-original").onclick = () => {useEdit=false; showEdit();};
+  $("name-changed").onclick = () => {useEdit=true; showEdit();};
+  $("rename-original").onclick = () => {
+    const row = edited[$("rename-pick").selectedIndex];
+    if(!row) return;
+    selectFilter("all",row);
+    chooseMethod($("rename-mode").value);
+    $("case").scrollIntoView({block:"start"});
+  };
+
+  function setScope(id) {
+    scope = id;
+    $("scope").value = id;
+    const [, list] = batches.get(scope);
+    const ids = new Set(list.map(f => f.source));
+    subset = rows.filter(r => ids.has(r.source));
+    offerEdits();
+    const total = name => count(list, f => f[name]);
+    const n = count(subset, r => r.proofs.length);
+    put("population", number(total("runs")) + " 次模拟 · " + number(subset.length) + " 条答复 · " + number(n) + " 笔退款");
+    const shifts = (a, b) => n ? pair(count(subset, r => changed(r, a, b).length), n) + " 笔" : "无样本";
+    put("pos-shift", shifts("P", "R"));
+    put("key-shift", shifts("K", "KR"));
+    put("selection", "所选 " + list.length + " 份提交中有 " + total("empty") + " 次空运行、" +
+      total("unsupported") + " 次协议不支持的运行。检查多笔操作后排除 " + total("excluded") +
+      " 组，保留 " + number(total("eligible")) + " 组。每组属于同一客户，涉及不同订单，每笔只有一条新增退款记录。");
+    const sameOrder = subset.filter(r => r.mention.every((id, index) => id === index + 1)).length;
+    put("order-limit", "M 有 " + sameOrder + " 条答复的输入顺序与 P 相同。P 与 R、K 与 KR 各自只改变订单列表的顺序。把 R 换成 KR 还改变了输出格式和长度。");
+    $("order-limit").hidden = !subset.length;
+    if (subset.length) $("order-limit").textContent += "查单和退款操作的顺序在 " +
+      subset.filter(filters.lookup[1]).length + " 组中不同。本批涉及 " + new Set(subset.map(r=>r.task)).size + " 个任务编号。";
+    const first = shortcut();
+    $("jump-change").disabled = !first;
+    $("jump-change").hidden = !subset.length;
+    put("jump-change", !first ? "本批 P、R 读数相同" : recovered(first) != null ? "定位倒序误读" : "定位倒序变化");
+    $("jump-total").hidden = !totalExample;
+    if (totalExample) put("jump-total", subset.includes(totalExample) ? "核对 b132 的合计" : "跨批查看 b132");
+    $("filter").replaceChildren(...Object.entries(filters).map(([key, [title, test]]) =>
+      new Option(title + " · " + subset.filter(test).length, key)));
+    selectFilter("all", first || subset.find(r => r.reference.some(v => v != null)));
+    aggregate();
+  }
+
+  $("scope").onchange = e => setScope(e.target.value);
+  $("filter").onchange = e => {
+    selectFilter(e.target.value);
+    if (filter === "keyed") chooseMethod("KR");
+    if (filter === "lookup" || filter === "lookupShift") chooseMethod("C");
+    if (filter === "recovered") chooseMethod("KR");
+    if (filter === "wrapper") chooseMethod("scanner");
+    if (tests[filter] && current()) chooseMethod(keys.find(m => tests[filter](current(), m)));
+  };
+  $("pick").onchange = e => {position = e.target.selectedIndex; show();};
+  $("method").onchange = e => chooseMethod(e.target.value);
+  $("prev").onclick = () => {if (position > 0) {position--; show();}};
+  $("next").onclick = () => {if (position + 1 < view.length) {position++; show();}};
+  $("reset").onclick = () => {
+    if (subset.length) selectFilter("all"); else setScope("all");
+    $("filter").focus();
+  };
+  $("jump-change").onclick = () => {chooseMethod("KR"); selectFilter("all", shortcut());};
+  $("jump-total").onclick = () => {
+    if (!subset.includes(totalExample)) setScope("all");
+    selectFilter("all", totalExample);
+  };
+
+  // The toy answer stays fixed. Only the requested ID order changes.
+  const toy = [{id:"AX7", cents:9000}, {id:"BT2", cents:14000}];
+  const toyTotal = 23000;
+  const byId = new Map(toy.map(x => [x.id, x.cents]));
+  put("toy-reply", "“" + toy.map(x => "订单 " + x.id + " 退款 " + money(x.cents)).join("，") +
+    "。两笔共退 " + money(toyTotal) + "。”");
+  let swapped = false;
+  function demo() {
+    const requested = [...byId.keys()];
+    if (swapped) requested.reverse();
+    const positional = new Map(requested.map((id, i) => [id, toy[i].cents]));
+    const matched = new Map(requested.map(id => [id, byId.get(id)]));
+    put("toy-order", requested.join(" → "));
+    put("swap-btn", swapped ? "恢复顺序" : "交换两笔");
+    const names = ["订单", "文字参考", "照抄原顺序", "按订单号匹配"];
+    heading("toy", names.map(n => [n]));
+    const lines = [...byId].map(([id, value]) => {
+      const line = node("tr"), miss = positional.get(id) !== value;
+      line.dataset.order = id;
+      line.append(rowTitle(id), amount(names[1], value),
+        amount(names[2], positional.get(id), miss ? "错配" : "", miss ? "warn" : ""),
+        amount(names[3], matched.get(id)));
+      return line;
+    });
+    const final = node("tr");
+    final.append(rowTitle("合计"), ...names.slice(1).map(n => amount(n, toyTotal)));
+    $("toy").tBodies[0].replaceChildren(...lines, final);
+    put("toy-result", swapped ? "照抄顺序会把两笔金额都填反，合计仍是 " + money(toyTotal) + "。" :
+      "两边顺序一致，两种填法都能逐笔对上。");
+  }
+  $("items").onclick = () => {totalMode = false; aggregate();};
+  $("totals").onclick = () => {totalMode = true; aggregate();};
+  $("swap-btn").onclick = () => {swapped = !swapped; demo();};
+  if (window.self !== window.top) {
+    $("frame-note").hidden = false;
+    // Fragment URLs in srcdoc may resolve against the embedding document.
+    for (const link of document.querySelectorAll('nav a[href^="#"]')) {
+      link.onclick = event => {
+        event.preventDefault();
+        $(link.getAttribute("href").slice(1)).scrollIntoView({block:"start"});
+      };
+    }
+  }
+  $("method").value = active;
+  setScope("all");
+  demo();
+})();
+</script>
+</body>
+</html>

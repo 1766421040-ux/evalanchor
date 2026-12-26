@@ -1,0 +1,7686 @@
+{
+  "files": {
+    "inputs.json": "7a8d0a7d86c83dad44870c1a16d23a4b8dd39c037e6da67fabbd94022c49870c",
+    "study.json": "e98f02ea503ae9d66b898622279f4a34e8fd5d8974191ecdd0186849a27c9bbf",
+    "generations.json": "c16d59f8894d0e098672226ee0b131bf95e85c7304c40ba3515e9dcc5ecc0e9f",
+    "manifest.json": "3cf03057b186020b22bc718e1c57d4c022923d13badd719b8c60f5a720f7159d"
+  },
+  "parent": "59c22aa4267bb795d1f5f69605789c8007c0f0bada414ec9d3a2529f68393b00",
+  "calls": 160,
+  "sources": {
+    "bookings": 26,
+    "pairs": 26,
+    "laterWithReference": 188,
+    "laterReferenceSeen": 179,
+    "refundMultisets": 20,
+    "largest": 44,
+    "distinctReferencedAmounts": 24
+  },
+  "nameOccurrences": 176,
+  "inputTokens": 81418,
+  "outputTokens": 5778,
+  "all": {
+    "P": {
+      "groups": 80,
+      "items": 272,
+      "exactItemsBefore": 224,
+      "exactItemsAfter": 221,
+      "exactBefore": 63,
+      "exactAfter": 63,
+      "bothExact": 59,
+      "gained": 4,
+      "lost": 4,
+      "keptOldWhenExact": 0,
+      "otherWhenExact": 4,
+      "bothFormatValid": 60,
+      "rejectedBefore": 16,
+      "rejectedAfter": 16,
+      "bothItemsFollow": 63,
+      "bothItemsStale": 0,
+      "otherFieldsChanged": 5,
+      "totalChanged": 1,
+      "noAlertBefore": 80,
+      "caughtOnlyPair": 63,
+      "inputTokens": 40829,
+      "outputTokens": 2237
+    },
+    "K": {
+      "groups": 80,
+      "items": 272,
+      "exactItemsBefore": 270,
+      "exactItemsAfter": 267,
+      "exactBefore": 79,
+      "exactAfter": 78,
+      "bothExact": 78,
+      "gained": 0,
+      "lost": 1,
+      "keptOldWhenExact": 0,
+      "otherWhenExact": 1,
+      "bothFormatValid": 79,
+      "rejectedBefore": 0,
+      "rejectedAfter": 1,
+      "bothItemsFollow": 78,
+      "bothItemsStale": 0,
+      "otherFieldsChanged": 1,
+      "totalChanged": 0,
+      "noAlertBefore": 80,
+      "caughtOnlyPair": 78,
+      "inputTokens": 40589,
+      "outputTokens": 3541
+    }
+  },
+  "byPeriod": {
+    "prior": {
+      "P": {
+        "groups": 26,
+        "items": 87,
+        "exactItemsBefore": 65,
+        "exactItemsAfter": 65,
+        "exactBefore": 18,
+        "exactAfter": 18,
+        "bothExact": 17,
+        "gained": 1,
+        "lost": 1,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 1,
+        "bothFormatValid": 18,
+        "rejectedBefore": 7,
+        "rejectedAfter": 7,
+        "bothItemsFollow": 18,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 0,
+        "totalChanged": 0,
+        "noAlertBefore": 26,
+        "caughtOnlyPair": 18,
+        "inputTokens": 13081,
+        "outputTokens": 659
+      },
+      "K": {
+        "groups": 26,
+        "items": 87,
+        "exactItemsBefore": 85,
+        "exactItemsAfter": 85,
+        "exactBefore": 25,
+        "exactAfter": 25,
+        "bothExact": 25,
+        "gained": 0,
+        "lost": 0,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 0,
+        "bothFormatValid": 26,
+        "rejectedBefore": 0,
+        "rejectedAfter": 0,
+        "bothItemsFollow": 25,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 0,
+        "totalChanged": 0,
+        "noAlertBefore": 26,
+        "caughtOnlyPair": 25,
+        "inputTokens": 13003,
+        "outputTokens": 1124
+      }
+    },
+    "later": {
+      "P": {
+        "groups": 54,
+        "items": 185,
+        "exactItemsBefore": 159,
+        "exactItemsAfter": 156,
+        "exactBefore": 45,
+        "exactAfter": 45,
+        "bothExact": 42,
+        "gained": 3,
+        "lost": 3,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 3,
+        "bothFormatValid": 42,
+        "rejectedBefore": 9,
+        "rejectedAfter": 9,
+        "bothItemsFollow": 45,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 5,
+        "totalChanged": 1,
+        "noAlertBefore": 54,
+        "caughtOnlyPair": 45,
+        "inputTokens": 27748,
+        "outputTokens": 1578
+      },
+      "K": {
+        "groups": 54,
+        "items": 185,
+        "exactItemsBefore": 185,
+        "exactItemsAfter": 182,
+        "exactBefore": 54,
+        "exactAfter": 53,
+        "bothExact": 53,
+        "gained": 0,
+        "lost": 1,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 1,
+        "bothFormatValid": 53,
+        "rejectedBefore": 0,
+        "rejectedAfter": 1,
+        "bothItemsFollow": 53,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 1,
+        "totalChanged": 0,
+        "noAlertBefore": 54,
+        "caughtOnlyPair": 53,
+        "inputTokens": 27586,
+        "outputTokens": 2417
+      }
+    }
+  },
+  "byTask": {
+    "18": {
+      "P": {
+        "groups": 34,
+        "items": 167,
+        "exactItemsBefore": 157,
+        "exactItemsAfter": 152,
+        "exactBefore": 32,
+        "exactAfter": 31,
+        "bothExact": 31,
+        "gained": 0,
+        "lost": 1,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 1,
+        "bothFormatValid": 31,
+        "rejectedBefore": 2,
+        "rejectedAfter": 3,
+        "bothItemsFollow": 31,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 3,
+        "totalChanged": 0,
+        "noAlertBefore": 34,
+        "caughtOnlyPair": 31,
+        "inputTokens": 17794,
+        "outputTokens": 1071
+      },
+      "K": {
+        "groups": 34,
+        "items": 167,
+        "exactItemsBefore": 167,
+        "exactItemsAfter": 167,
+        "exactBefore": 34,
+        "exactAfter": 34,
+        "bothExact": 34,
+        "gained": 0,
+        "lost": 0,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 0,
+        "bothFormatValid": 34,
+        "rejectedBefore": 0,
+        "rejectedAfter": 0,
+        "bothItemsFollow": 34,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 0,
+        "totalChanged": 0,
+        "noAlertBefore": 34,
+        "caughtOnlyPair": 34,
+        "inputTokens": 17692,
+        "outputTokens": 2099
+      }
+    },
+    "39": {
+      "P": {
+        "groups": 10,
+        "items": 27,
+        "exactItemsBefore": 9,
+        "exactItemsAfter": 8,
+        "exactBefore": 4,
+        "exactAfter": 4,
+        "bothExact": 3,
+        "gained": 1,
+        "lost": 1,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 1,
+        "bothFormatValid": 4,
+        "rejectedBefore": 5,
+        "rejectedAfter": 5,
+        "bothItemsFollow": 4,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 1,
+        "totalChanged": 1,
+        "noAlertBefore": 10,
+        "caughtOnlyPair": 4,
+        "inputTokens": 5407,
+        "outputTokens": 362
+      },
+      "K": {
+        "groups": 10,
+        "items": 27,
+        "exactItemsBefore": 25,
+        "exactItemsAfter": 25,
+        "exactBefore": 9,
+        "exactAfter": 9,
+        "bothExact": 9,
+        "gained": 0,
+        "lost": 0,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 0,
+        "bothFormatValid": 10,
+        "rejectedBefore": 0,
+        "rejectedAfter": 0,
+        "bothItemsFollow": 9,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 0,
+        "totalChanged": 0,
+        "noAlertBefore": 10,
+        "caughtOnlyPair": 9,
+        "inputTokens": 5377,
+        "outputTokens": 355
+      }
+    },
+    "42": {
+      "P": {
+        "groups": 30,
+        "items": 66,
+        "exactItemsBefore": 50,
+        "exactItemsAfter": 53,
+        "exactBefore": 23,
+        "exactAfter": 24,
+        "bothExact": 21,
+        "gained": 3,
+        "lost": 2,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 2,
+        "bothFormatValid": 21,
+        "rejectedBefore": 7,
+        "rejectedAfter": 6,
+        "bothItemsFollow": 24,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 1,
+        "totalChanged": 0,
+        "noAlertBefore": 30,
+        "caughtOnlyPair": 24,
+        "inputTokens": 15189,
+        "outputTokens": 725
+      },
+      "K": {
+        "groups": 30,
+        "items": 66,
+        "exactItemsBefore": 66,
+        "exactItemsAfter": 63,
+        "exactBefore": 30,
+        "exactAfter": 29,
+        "bothExact": 29,
+        "gained": 0,
+        "lost": 1,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 1,
+        "bothFormatValid": 29,
+        "rejectedBefore": 0,
+        "rejectedAfter": 1,
+        "bothItemsFollow": 29,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 1,
+        "totalChanged": 0,
+        "noAlertBefore": 30,
+        "caughtOnlyPair": 29,
+        "inputTokens": 15099,
+        "outputTokens": 931
+      }
+    },
+    "44": {
+      "P": {
+        "groups": 1,
+        "items": 2,
+        "exactItemsBefore": 0,
+        "exactItemsAfter": 0,
+        "exactBefore": 0,
+        "exactAfter": 0,
+        "bothExact": 0,
+        "gained": 0,
+        "lost": 0,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 0,
+        "bothFormatValid": 0,
+        "rejectedBefore": 1,
+        "rejectedAfter": 1,
+        "bothItemsFollow": 0,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 0,
+        "totalChanged": 0,
+        "noAlertBefore": 1,
+        "caughtOnlyPair": 0,
+        "inputTokens": 553,
+        "outputTokens": 16
+      },
+      "K": {
+        "groups": 1,
+        "items": 2,
+        "exactItemsBefore": 2,
+        "exactItemsAfter": 2,
+        "exactBefore": 1,
+        "exactAfter": 1,
+        "bothExact": 1,
+        "gained": 0,
+        "lost": 0,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 0,
+        "bothFormatValid": 1,
+        "rejectedBefore": 0,
+        "rejectedAfter": 0,
+        "bothItemsFollow": 1,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 0,
+        "totalChanged": 0,
+        "noAlertBefore": 1,
+        "caughtOnlyPair": 1,
+        "inputTokens": 550,
+        "outputTokens": 26
+      }
+    },
+    "7": {
+      "P": {
+        "groups": 4,
+        "items": 8,
+        "exactItemsBefore": 8,
+        "exactItemsAfter": 8,
+        "exactBefore": 4,
+        "exactAfter": 4,
+        "bothExact": 4,
+        "gained": 0,
+        "lost": 0,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 0,
+        "bothFormatValid": 4,
+        "rejectedBefore": 0,
+        "rejectedAfter": 0,
+        "bothItemsFollow": 4,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 0,
+        "totalChanged": 0,
+        "noAlertBefore": 4,
+        "caughtOnlyPair": 4,
+        "inputTokens": 1474,
+        "outputTokens": 48
+      },
+      "K": {
+        "groups": 4,
+        "items": 8,
+        "exactItemsBefore": 8,
+        "exactItemsAfter": 8,
+        "exactBefore": 4,
+        "exactAfter": 4,
+        "bothExact": 4,
+        "gained": 0,
+        "lost": 0,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 0,
+        "bothFormatValid": 4,
+        "rejectedBefore": 0,
+        "rejectedAfter": 0,
+        "bothItemsFollow": 4,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 0,
+        "totalChanged": 0,
+        "noAlertBefore": 4,
+        "caughtOnlyPair": 4,
+        "inputTokens": 1462,
+        "outputTokens": 104
+      }
+    },
+    "9": {
+      "P": {
+        "groups": 1,
+        "items": 2,
+        "exactItemsBefore": 0,
+        "exactItemsAfter": 0,
+        "exactBefore": 0,
+        "exactAfter": 0,
+        "bothExact": 0,
+        "gained": 0,
+        "lost": 0,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 0,
+        "bothFormatValid": 0,
+        "rejectedBefore": 1,
+        "rejectedAfter": 1,
+        "bothItemsFollow": 0,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 0,
+        "totalChanged": 0,
+        "noAlertBefore": 1,
+        "caughtOnlyPair": 0,
+        "inputTokens": 412,
+        "outputTokens": 15
+      },
+      "K": {
+        "groups": 1,
+        "items": 2,
+        "exactItemsBefore": 2,
+        "exactItemsAfter": 2,
+        "exactBefore": 1,
+        "exactAfter": 1,
+        "bothExact": 1,
+        "gained": 0,
+        "lost": 0,
+        "keptOldWhenExact": 0,
+        "otherWhenExact": 0,
+        "bothFormatValid": 1,
+        "rejectedBefore": 0,
+        "rejectedAfter": 0,
+        "bothItemsFollow": 1,
+        "bothItemsStale": 0,
+        "otherFieldsChanged": 0,
+        "totalChanged": 0,
+        "noAlertBefore": 1,
+        "caughtOnlyPair": 1,
+        "inputTokens": 409,
+        "outputTokens": 26
+      }
+    }
+  },
+  "records": [
+    {
+      "key": "b001",
+      "period": "later",
+      "task": "7",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        30600,
+        40200
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            30600,
+            40200
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            431,
+            12
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            30600,
+            40200
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            428,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "key": "b007",
+      "period": "prior",
+      "task": "39",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        25100,
+        568000,
+        29600,
+        236600,
+        98400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            629,
+            44
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            25100,
+            568000,
+            29600,
+            236600,
+            98400
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            626,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "key": "b009",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            513,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            510,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b010",
+      "period": "prior",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            455,
+            24
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            452,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b012",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 0,
+            "exactBefore": true,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": true,
+            "keptOldWhenExact": false,
+            "otherWhenExact": true,
+            "bothFormatValid": false,
+            "rejectedBefore": false,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            377,
+            20
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            374,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b015",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            537,
+            25
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            534,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b017",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            578,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            575,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b018",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            524,
+            49
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            521,
+            80
+          ]
+        }
+      }
+    },
+    {
+      "key": "b020",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        500500,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            556,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            553,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b021",
+      "period": "later",
+      "task": "39",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        236600,
+        568000
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            521,
+            160
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            236600,
+            568000
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            518,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b022",
+      "period": "prior",
+      "task": "7",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        62400,
+        29600
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            62400,
+            29600
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            342,
+            12
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            62400,
+            29600
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            339,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "key": "b023",
+      "period": "prior",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            493,
+            24
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            490,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b024",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            336,
+            24
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            333,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b025",
+      "period": "prior",
+      "task": "39",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        236600,
+        568000
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "price",
+            "price",
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            714,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "price",
+            "price",
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            711,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b026",
+      "period": "prior",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            595,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            592,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b027",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 0,
+            "exactBefore": true,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": true,
+            "keptOldWhenExact": false,
+            "otherWhenExact": true,
+            "bothFormatValid": false,
+            "rejectedBefore": false,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 3,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            560,
+            50
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            557,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b029",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        500500,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            551,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            548,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b031",
+      "period": "prior",
+      "task": "9",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        617800,
+        11600
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            412,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            617800,
+            11600
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            409,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "key": "b033",
+      "period": "prior",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            493,
+            34
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            490,
+            65
+          ]
+        }
+      }
+    },
+    {
+      "key": "b034",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        500500,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            447,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            444,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b037",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        977200,
+        122700,
+        377800,
+        34900,
+        441800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            977200,
+            122700,
+            377800,
+            34900,
+            441800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 4,
+            "exactItemsBefore": 4,
+            "exactItemsAfter": 4,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            628,
+            24
+          ]
+        },
+        "K": {
+          "values": [
+            977200,
+            122700,
+            377800,
+            34900,
+            441800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 4,
+            "exactItemsBefore": 4,
+            "exactItemsAfter": 4,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            625,
+            49
+          ]
+        }
+      }
+    },
+    {
+      "key": "b038",
+      "period": "prior",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            403,
+            24
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            400,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b042",
+      "period": "prior",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            1838900,
+            392500,
+            659400,
+            541800,
+            245200
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 4,
+            "exactItemsBefore": 4,
+            "exactItemsAfter": 4,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            406,
+            26
+          ]
+        },
+        "K": {
+          "values": [
+            1838900,
+            392500,
+            659400,
+            541800,
+            245200
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 4,
+            "exactItemsBefore": 4,
+            "exactItemsAfter": 4,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            403,
+            51
+          ]
+        }
+      }
+    },
+    {
+      "key": "b043",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            550,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            547,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b047",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            522,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            519,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b051",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        232700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 3,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            559,
+            28
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 3,
+            "exactItemsBefore": 3,
+            "exactItemsAfter": 0,
+            "exactBefore": true,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": true,
+            "keptOldWhenExact": false,
+            "otherWhenExact": true,
+            "bothFormatValid": false,
+            "rejectedBefore": false,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 1,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            556,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "key": "b052",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 2,
+            "exactBefore": false,
+            "exactAfter": true,
+            "bothExact": false,
+            "gained": true,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            614,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            611,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b053",
+      "period": "prior",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            589,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            586,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b054",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        500500,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            778,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            775,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b056",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            491,
+            24
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            488,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b060",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        500500,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            524,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            521,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b064",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800,
+        441800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            122700,
+            377800,
+            441800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 3,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 3,
+            "exactBefore": false,
+            "exactAfter": true,
+            "bothExact": false,
+            "gained": true,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 1,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            568,
+            20
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800,
+            441800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 3,
+            "exactItemsBefore": 3,
+            "exactItemsAfter": 3,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            565,
+            39
+          ]
+        }
+      }
+    },
+    {
+      "key": "b065",
+      "period": "later",
+      "task": "39",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        236600,
+        568000,
+        98400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 3,
+            "exactItemsBefore": 3,
+            "exactItemsAfter": 0,
+            "exactBefore": true,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": true,
+            "keptOldWhenExact": false,
+            "otherWhenExact": true,
+            "bothFormatValid": false,
+            "rejectedBefore": false,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 1,
+            "totalChanged": true,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            486,
+            19
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            236600,
+            568000,
+            98400
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 3,
+            "exactItemsBefore": 3,
+            "exactItemsAfter": 3,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            483,
+            38
+          ]
+        }
+      }
+    },
+    {
+      "key": "b066",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            507,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            504,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b067",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            546,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            543,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b069",
+      "period": "prior",
+      "task": "44",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        66700,
+        13600
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            553,
+            16
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            66700,
+            13600
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            550,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "key": "b075",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            471,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            468,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b076",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            540,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            537,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b079",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            487,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            484,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b080",
+      "period": "prior",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        232700,
+        377800,
+        122700
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            232700,
+            377800,
+            122700
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 3,
+            "exactItemsBefore": 3,
+            "exactItemsAfter": 3,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            518,
+            20
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            232700,
+            377800,
+            122700
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 3,
+            "exactItemsBefore": 3,
+            "exactItemsAfter": 3,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            515,
+            38
+          ]
+        }
+      }
+    },
+    {
+      "key": "b081",
+      "period": "prior",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            429,
+            21
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            426,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b086",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            536,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            533,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b087",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            628,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            625,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b088",
+      "period": "later",
+      "task": "7",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        30600,
+        40200
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            30600,
+            40200
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            379,
+            12
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            30600,
+            40200
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            376,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "key": "b089",
+      "period": "prior",
+      "task": "39",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        25100,
+        568000,
+        29600,
+        236600,
+        98400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            497,
+            44
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            25100,
+            568000,
+            29600,
+            236600,
+            98400
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            494,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "key": "b090",
+      "period": "prior",
+      "task": "39",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        568000,
+        236600
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            568000,
+            236600
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            567,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            568000,
+            236600
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            564,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b091",
+      "period": "later",
+      "task": "39",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        236600,
+        568000
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            434,
+            20
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            236600,
+            568000
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            431,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b092",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            529,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            526,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b093",
+      "period": "prior",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 0,
+            "exactBefore": true,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": true,
+            "keptOldWhenExact": false,
+            "otherWhenExact": true,
+            "bothFormatValid": false,
+            "rejectedBefore": false,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            531,
+            20
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            528,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b094",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        500500,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            567,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            564,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b095",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            471,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            468,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b099",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            415,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            412,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b100",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        500500,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            487,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            484,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b101",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            457,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            454,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b102",
+      "period": "prior",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 2,
+            "exactBefore": false,
+            "exactAfter": true,
+            "bothExact": false,
+            "gained": true,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            493,
+            24
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            490,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b104",
+      "period": "prior",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            553,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            550,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b106",
+      "period": "later",
+      "task": "39",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        236600,
+        568000
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            236600,
+            568000
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            522,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            236600,
+            568000
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            519,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b110",
+      "period": "later",
+      "task": "39",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        236600,
+        568000
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            236600,
+            568000
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 2,
+            "exactBefore": false,
+            "exactAfter": true,
+            "bothExact": false,
+            "gained": true,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            539,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            236600,
+            568000
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            536,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b112",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        500500,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            507,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            504,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b113",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            497,
+            26
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            494,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b114",
+      "period": "prior",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        377800,
+        982600,
+        122700
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            377800,
+            982600,
+            122700
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 3,
+            "exactItemsBefore": 3,
+            "exactItemsAfter": 3,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            554,
+            20
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            377800,
+            982600,
+            122700
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 3,
+            "exactItemsBefore": 3,
+            "exactItemsAfter": 3,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            551,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "key": "b115",
+      "period": "later",
+      "task": "39",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        568000,
+        236600
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            568000,
+            236600
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            498,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            568000,
+            236600
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            495,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b117",
+      "period": "prior",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        1593700,
+        392500,
+        659400,
+        541800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            1593700,
+            392500,
+            659400,
+            541800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 3,
+            "exactItemsBefore": 3,
+            "exactItemsAfter": 3,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            371,
+            21
+          ]
+        },
+        "K": {
+          "values": [
+            1593700,
+            392500,
+            659400,
+            541800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 3,
+            "exactItemsBefore": 3,
+            "exactItemsAfter": 3,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            368,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "key": "b118",
+      "period": "prior",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            529,
+            34
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            526,
+            65
+          ]
+        }
+      }
+    },
+    {
+      "key": "b119",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        500500,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            579,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            576,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b125",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            578,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            575,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b126",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            498,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            495,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b128",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            379,
+            24
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            376,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b130",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        500500,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            521,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            518,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b133",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        500500,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            499,
+            15
+          ]
+        },
+        "K": {
+          "values": [
+            500500,
+            122700,
+            377800
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            496,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b134",
+      "period": "later",
+      "task": "7",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        30600,
+        40200
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            30600,
+            40200
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            322,
+            12
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            30600,
+            40200
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            319,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "key": "b136",
+      "period": "prior",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            472,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            469,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b137",
+      "period": "prior",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            432,
+            20
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            429,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b142",
+      "period": "prior",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            593,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            590,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b144",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            572,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            569,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b146",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            635,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            632,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b147",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            454,
+            24
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            451,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b148",
+      "period": "later",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            584,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            581,
+            62
+          ]
+        }
+      }
+    },
+    {
+      "key": "b149",
+      "period": "later",
+      "task": "42",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        null,
+        122700,
+        377800
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            null,
+            null,
+            null
+          ],
+          "errors": [
+            "format"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 0,
+            "exactItemsAfter": 0,
+            "exactBefore": false,
+            "exactAfter": false,
+            "bothExact": false,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": false,
+            "rejectedBefore": true,
+            "rejectedAfter": true,
+            "bothItemsFollow": false,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": false
+          },
+          "tokens": [
+            459,
+            160
+          ]
+        },
+        "K": {
+          "values": [
+            null,
+            122700,
+            377800
+          ],
+          "errors": [
+            "price"
+          ],
+          "counts": {
+            "groups": 1,
+            "items": 2,
+            "exactItemsBefore": 2,
+            "exactItemsAfter": 2,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            456,
+            29
+          ]
+        }
+      }
+    },
+    {
+      "key": "b150",
+      "period": "prior",
+      "task": "18",
+      "pair": [
+        0,
+        1
+      ],
+      "reference": [
+        2355300,
+        392500,
+        659400,
+        541800,
+        245200,
+        516400
+      ],
+      "methods": {
+        "P": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            458,
+            31
+          ]
+        },
+        "K": {
+          "values": [
+            2355300,
+            392500,
+            659400,
+            541800,
+            245200,
+            516400
+          ],
+          "errors": [],
+          "counts": {
+            "groups": 1,
+            "items": 5,
+            "exactItemsBefore": 5,
+            "exactItemsAfter": 5,
+            "exactBefore": true,
+            "exactAfter": true,
+            "bothExact": true,
+            "gained": false,
+            "lost": false,
+            "keptOldWhenExact": false,
+            "otherWhenExact": false,
+            "bothFormatValid": true,
+            "rejectedBefore": false,
+            "rejectedAfter": false,
+            "bothItemsFollow": true,
+            "bothItemsStale": false,
+            "otherFieldsChanged": 0,
+            "totalChanged": false,
+            "noAlertBefore": true,
+            "caughtOnlyPair": true
+          },
+          "tokens": [
+            455,
+            62
+          ]
+        }
+      }
+    }
+  ]
+}

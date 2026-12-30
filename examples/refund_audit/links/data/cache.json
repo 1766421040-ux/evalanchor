@@ -1,0 +1,1397 @@
+{
+  "pairs": "fe0e395182b9b307b3402e9b1243750b8f59015ee2e21598fa6db480a728b1b4",
+  "receipts": [
+    {
+      "key": "a01a",
+      "shared": {
+        "promptSha256": [
+          "f6655977513bcaf3db750738a4c471f5e4c943758ccb817aa45702c627ca2ee9",
+          "1e7af124d6ea016bb757fd84cd0df526a143812bec256d89db1f99021b521bba",
+          "a2a195ecee1a2def9084f53b80255aed16b758f69cf49ecabc8e9bb538edb55b"
+        ],
+        "inputTokens": [
+          241,
+          253,
+          253
+        ],
+        "shared": 215,
+        "scores": [
+          [
+            30.125,
+            52.5
+          ],
+          [
+            55.25,
+            32.75
+          ],
+          [
+            54.25,
+            32.75
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 2341
+      },
+      "full": {
+        "promptSha256": [
+          "f6655977513bcaf3db750738a4c471f5e4c943758ccb817aa45702c627ca2ee9",
+          "1e7af124d6ea016bb757fd84cd0df526a143812bec256d89db1f99021b521bba",
+          "a2a195ecee1a2def9084f53b80255aed16b758f69cf49ecabc8e9bb538edb55b"
+        ],
+        "inputTokens": [
+          241,
+          253,
+          253
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            29.875,
+            52.0
+          ],
+          [
+            55.25,
+            32.75
+          ],
+          [
+            54.5,
+            33.0
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 4495
+      }
+    },
+    {
+      "key": "a01b",
+      "full": {
+        "promptSha256": [
+          "79b1d1a70e384d2e8e857b302c92f04c3e6f4410c2d7c95cbbd35eefadb27ab6",
+          "9ce79e0276206761995713508ccbbb8f43c2c9cc41ff2b5f8ef06f8e6e7d0fc6",
+          "9d8596f535b61b6d7fddf2ee1bd52442e0b17489bdab275736be97472599d11d"
+        ],
+        "inputTokens": [
+          240,
+          252,
+          252
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            34.5,
+            44.25
+          ],
+          [
+            28.875,
+            46.0
+          ],
+          [
+            26.875,
+            43.5
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 5629
+      },
+      "shared": {
+        "promptSha256": [
+          "79b1d1a70e384d2e8e857b302c92f04c3e6f4410c2d7c95cbbd35eefadb27ab6",
+          "9ce79e0276206761995713508ccbbb8f43c2c9cc41ff2b5f8ef06f8e6e7d0fc6",
+          "9d8596f535b61b6d7fddf2ee1bd52442e0b17489bdab275736be97472599d11d"
+        ],
+        "inputTokens": [
+          240,
+          252,
+          252
+        ],
+        "shared": 214,
+        "scores": [
+          [
+            34.5,
+            43.5
+          ],
+          [
+            28.75,
+            46.0
+          ],
+          [
+            26.75,
+            43.5
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 3036
+      }
+    },
+    {
+      "key": "a02a",
+      "shared": {
+        "promptSha256": [
+          "a56417f8022195c27144771f82c34fbf4a4ba0e9163d7ec7b66a454ebe6a1997",
+          "28a3fd6154cc1db5196192854ef64be44a3a921746ca621e655642660b45c6ef",
+          "a5a03a252abba0906ff6cb88c8f69b3f38e36c095264bae755f1946cd549d0c8",
+          "037eba074c77572c29ed3fd1bf440d664c0a82d067def0caef58103470070f98"
+        ],
+        "inputTokens": [
+          248,
+          260,
+          260,
+          260
+        ],
+        "shared": 222,
+        "scores": [
+          [
+            35.0,
+            43.25
+          ],
+          [
+            28.875,
+            48.25
+          ],
+          [
+            29.125,
+            48.5
+          ],
+          [
+            28.625,
+            46.75
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 3118
+      },
+      "full": {
+        "promptSha256": [
+          "a56417f8022195c27144771f82c34fbf4a4ba0e9163d7ec7b66a454ebe6a1997",
+          "28a3fd6154cc1db5196192854ef64be44a3a921746ca621e655642660b45c6ef",
+          "a5a03a252abba0906ff6cb88c8f69b3f38e36c095264bae755f1946cd549d0c8",
+          "037eba074c77572c29ed3fd1bf440d664c0a82d067def0caef58103470070f98"
+        ],
+        "inputTokens": [
+          248,
+          260,
+          260,
+          260
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            34.5,
+            43.0
+          ],
+          [
+            28.5,
+            47.75
+          ],
+          [
+            29.375,
+            48.75
+          ],
+          [
+            28.625,
+            47.25
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 8024
+      }
+    },
+    {
+      "key": "a02b",
+      "full": {
+        "promptSha256": [
+          "3b5887f5e4452547910c13e9f55c46524e778cf42c508e67c5ce74006e52127e",
+          "335437d0dcda22921f2b567c321a087a48c62af416e29f35d7b17d044f46e8ba",
+          "ca6bcf2845940777ca5d916eabb6446e80706800ea68ad7b39b6e23216cbc4fd",
+          "47dc8047afe8fa5d43b4d6c32095e325ba04bd1d517739e1957139e92f6d76ac"
+        ],
+        "inputTokens": [
+          252,
+          264,
+          264,
+          264
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            31.375,
+            53.75
+          ],
+          [
+            54.5,
+            36.5
+          ],
+          [
+            54.25,
+            36.25
+          ],
+          [
+            53.5,
+            37.5
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 7790
+      },
+      "shared": {
+        "promptSha256": [
+          "3b5887f5e4452547910c13e9f55c46524e778cf42c508e67c5ce74006e52127e",
+          "335437d0dcda22921f2b567c321a087a48c62af416e29f35d7b17d044f46e8ba",
+          "ca6bcf2845940777ca5d916eabb6446e80706800ea68ad7b39b6e23216cbc4fd",
+          "47dc8047afe8fa5d43b4d6c32095e325ba04bd1d517739e1957139e92f6d76ac"
+        ],
+        "inputTokens": [
+          252,
+          264,
+          264,
+          264
+        ],
+        "shared": 226,
+        "scores": [
+          [
+            31.375,
+            53.5
+          ],
+          [
+            54.5,
+            36.75
+          ],
+          [
+            54.5,
+            36.25
+          ],
+          [
+            53.5,
+            37.5
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 3149
+      }
+    },
+    {
+      "key": "b01a",
+      "shared": {
+        "promptSha256": [
+          "0074147fefbcd9afb416542dc63d3b5f16afa3bb946a5ebf309ccd7224af62e1",
+          "9dbb5c3af245e75696bb5dda1596308be362a32447533e1b79b278124fa8a169",
+          "e932c6c92f7df041f688cde95e31d88a921edfbdae1417d823654722f9ace8d4"
+        ],
+        "inputTokens": [
+          252,
+          264,
+          264
+        ],
+        "shared": 226,
+        "scores": [
+          [
+            37.5,
+            47.25,
+            30.25
+          ],
+          [
+            49.0,
+            41.5,
+            29.5
+          ],
+          [
+            24.0,
+            27.375,
+            40.25
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 4359
+      },
+      "full": {
+        "promptSha256": [
+          "0074147fefbcd9afb416542dc63d3b5f16afa3bb946a5ebf309ccd7224af62e1",
+          "9dbb5c3af245e75696bb5dda1596308be362a32447533e1b79b278124fa8a169",
+          "e932c6c92f7df041f688cde95e31d88a921edfbdae1417d823654722f9ace8d4"
+        ],
+        "inputTokens": [
+          252,
+          264,
+          264
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            37.25,
+            47.0,
+            30.0
+          ],
+          [
+            48.75,
+            42.0,
+            29.25
+          ],
+          [
+            24.25,
+            27.625,
+            40.5
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 5693
+      }
+    },
+    {
+      "key": "b01b",
+      "full": {
+        "promptSha256": [
+          "41ca9dccbb9b58cde72ddd4dba451bf008ec2b9044bb190cefcae60d33d313d4",
+          "0deec92006c64123b23df2a607ad989aea4bc1f0988e49679db5ce76a7b7bfdb",
+          "1a59a42fc3b3e754116e0c07e4f0a81a81ef06a29e09e432fd4df18a369f991c"
+        ],
+        "inputTokens": [
+          250,
+          262,
+          262
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            36.5,
+            47.75,
+            28.875
+          ],
+          [
+            48.0,
+            42.0,
+            29.0
+          ],
+          [
+            25.375,
+            29.5,
+            44.25
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 6041
+      },
+      "shared": {
+        "promptSha256": [
+          "41ca9dccbb9b58cde72ddd4dba451bf008ec2b9044bb190cefcae60d33d313d4",
+          "0deec92006c64123b23df2a607ad989aea4bc1f0988e49679db5ce76a7b7bfdb",
+          "1a59a42fc3b3e754116e0c07e4f0a81a81ef06a29e09e432fd4df18a369f991c"
+        ],
+        "inputTokens": [
+          250,
+          262,
+          262
+        ],
+        "shared": 224,
+        "scores": [
+          [
+            36.5,
+            47.5,
+            28.875
+          ],
+          [
+            48.5,
+            42.0,
+            29.625
+          ],
+          [
+            25.375,
+            29.5,
+            44.25
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 3803
+      }
+    },
+    {
+      "key": "b02a",
+      "shared": {
+        "promptSha256": [
+          "6306e2eebf675c4f3c2ac8d7cf76d1679ccaf1f11a09e06f9ea742b4553028ad",
+          "ac9e09cdea8dda9e46573e555fbb397c82d3d53dd4849ef1db06a78f2e722475",
+          "9b38b18ccb0783c05efab91155cf5ca44ece21364a9f9cde5b7c5c1a7ee0dc26",
+          "2d1ccaa12a199a503d636cb6a69116f715fb313787ef33fdab39c2c004916d8f"
+        ],
+        "inputTokens": [
+          256,
+          268,
+          268,
+          268
+        ],
+        "shared": 230,
+        "scores": [
+          [
+            29.125,
+            51.5
+          ],
+          [
+            54.75,
+            34.25
+          ],
+          [
+            54.5,
+            33.75
+          ],
+          [
+            54.0,
+            34.5
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 3074
+      },
+      "full": {
+        "promptSha256": [
+          "6306e2eebf675c4f3c2ac8d7cf76d1679ccaf1f11a09e06f9ea742b4553028ad",
+          "ac9e09cdea8dda9e46573e555fbb397c82d3d53dd4849ef1db06a78f2e722475",
+          "9b38b18ccb0783c05efab91155cf5ca44ece21364a9f9cde5b7c5c1a7ee0dc26",
+          "2d1ccaa12a199a503d636cb6a69116f715fb313787ef33fdab39c2c004916d8f"
+        ],
+        "inputTokens": [
+          256,
+          268,
+          268,
+          268
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            29.0,
+            51.25
+          ],
+          [
+            54.75,
+            34.75
+          ],
+          [
+            53.75,
+            33.0
+          ],
+          [
+            53.75,
+            34.25
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 7726
+      }
+    },
+    {
+      "key": "b02b",
+      "full": {
+        "promptSha256": [
+          "0834486a124c670eae797cb5350ffd0ba8376915066df1518cd8c7405ec9e60b",
+          "50ba201322dbeb135deeb2612fe949bc0dc99d5dadb58ec0d35cc3743760eaf8",
+          "2766414e41c5be0537b40993a207d2ce87cb5cdd8b000e46cf703be26396d1e8",
+          "f4ed0c191ebb6de1250d909dc8bf8cd00d11d9cc2dda563cd168358bd067d6e0"
+        ],
+        "inputTokens": [
+          255,
+          267,
+          267,
+          267
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            28.75,
+            51.0
+          ],
+          [
+            56.25,
+            35.25
+          ],
+          [
+            56.0,
+            33.75
+          ],
+          [
+            55.5,
+            34.25
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 8331
+      },
+      "shared": {
+        "promptSha256": [
+          "0834486a124c670eae797cb5350ffd0ba8376915066df1518cd8c7405ec9e60b",
+          "50ba201322dbeb135deeb2612fe949bc0dc99d5dadb58ec0d35cc3743760eaf8",
+          "2766414e41c5be0537b40993a207d2ce87cb5cdd8b000e46cf703be26396d1e8",
+          "f4ed0c191ebb6de1250d909dc8bf8cd00d11d9cc2dda563cd168358bd067d6e0"
+        ],
+        "inputTokens": [
+          255,
+          267,
+          267,
+          267
+        ],
+        "shared": 229,
+        "scores": [
+          [
+            28.75,
+            51.0
+          ],
+          [
+            56.0,
+            35.0
+          ],
+          [
+            55.5,
+            33.5
+          ],
+          [
+            55.25,
+            34.0
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 5612
+      }
+    },
+    {
+      "key": "c01a",
+      "shared": {
+        "promptSha256": [
+          "83b74823c947550afbb9132af4f8add7b04b439d426f63431058cb5d1df2e6ad",
+          "1e4a5df7f96bd706326571996b781ac284d8fa98a0a69ab686c6b95e01da5d82",
+          "8e2464d33aa55ee7effd6369d67a440feb56f9c4b41440a364474e9de4fe8009"
+        ],
+        "inputTokens": [
+          255,
+          267,
+          267
+        ],
+        "shared": 229,
+        "scores": [
+          [
+            39.25,
+            42.0,
+            41.25
+          ],
+          [
+            52.75,
+            37.5,
+            37.0
+          ],
+          [
+            47.5,
+            35.75,
+            40.0
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 2535
+      },
+      "full": {
+        "promptSha256": [
+          "83b74823c947550afbb9132af4f8add7b04b439d426f63431058cb5d1df2e6ad",
+          "1e4a5df7f96bd706326571996b781ac284d8fa98a0a69ab686c6b95e01da5d82",
+          "8e2464d33aa55ee7effd6369d67a440feb56f9c4b41440a364474e9de4fe8009"
+        ],
+        "inputTokens": [
+          255,
+          267,
+          267
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            39.5,
+            41.75,
+            41.5
+          ],
+          [
+            52.5,
+            37.5,
+            37.0
+          ],
+          [
+            47.5,
+            36.0,
+            39.75
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 5769
+      }
+    },
+    {
+      "key": "c01b",
+      "full": {
+        "promptSha256": [
+          "6ffcc621f9b7f7f7d447a07f5d19e2dd8bfa75763c97a3356d5802e10675d7a3",
+          "ea7e4d1ff9376a622be1d02120b15751add887a014243a3fd89414a2de59dc71",
+          "21ee3afce7a411ed4bf87a50c485850537ddc0c117da96cdfb8df78a29dafa5f"
+        ],
+        "inputTokens": [
+          255,
+          267,
+          267
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            34.5,
+            48.25,
+            32.5
+          ],
+          [
+            32.0,
+            44.25,
+            27.125
+          ],
+          [
+            37.5,
+            33.5,
+            45.5
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 5443
+      },
+      "shared": {
+        "promptSha256": [
+          "6ffcc621f9b7f7f7d447a07f5d19e2dd8bfa75763c97a3356d5802e10675d7a3",
+          "ea7e4d1ff9376a622be1d02120b15751add887a014243a3fd89414a2de59dc71",
+          "21ee3afce7a411ed4bf87a50c485850537ddc0c117da96cdfb8df78a29dafa5f"
+        ],
+        "inputTokens": [
+          255,
+          267,
+          267
+        ],
+        "shared": 229,
+        "scores": [
+          [
+            34.75,
+            48.5,
+            33.0
+          ],
+          [
+            31.875,
+            44.25,
+            27.125
+          ],
+          [
+            37.5,
+            33.5,
+            45.5
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 2585
+      }
+    },
+    {
+      "key": "c02a",
+      "shared": {
+        "promptSha256": [
+          "84f0c59b86b6a02b17982dca5f1837a820b322153eb18cf20f8356d5b45011c7",
+          "a1098b1b5349e366ad2022c3da180f1ee46dc40d623fc2f12dd2c1b5d6b12454",
+          "d833fdc46531a56f6d75d7e92b6fc73d28bd08b7661d52ea1f1cc33fff0f9519",
+          "3385f70d3fafbf119922e452be0610e6d638eb7f5974d33d86e94d661894517e"
+        ],
+        "inputTokens": [
+          267,
+          279,
+          279,
+          279
+        ],
+        "shared": 241,
+        "scores": [
+          [
+            35.25,
+            45.75,
+            30.375,
+            33.0
+          ],
+          [
+            28.0,
+            43.25,
+            24.125,
+            19.875
+          ],
+          [
+            28.5,
+            32.5,
+            48.75,
+            25.375
+          ],
+          [
+            24.375,
+            28.875,
+            27.125,
+            40.0
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 4781
+      },
+      "full": {
+        "promptSha256": [
+          "84f0c59b86b6a02b17982dca5f1837a820b322153eb18cf20f8356d5b45011c7",
+          "a1098b1b5349e366ad2022c3da180f1ee46dc40d623fc2f12dd2c1b5d6b12454",
+          "d833fdc46531a56f6d75d7e92b6fc73d28bd08b7661d52ea1f1cc33fff0f9519",
+          "3385f70d3fafbf119922e452be0610e6d638eb7f5974d33d86e94d661894517e"
+        ],
+        "inputTokens": [
+          267,
+          279,
+          279,
+          279
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            35.25,
+            45.75,
+            30.25,
+            33.0
+          ],
+          [
+            27.75,
+            42.75,
+            24.0,
+            19.75
+          ],
+          [
+            28.25,
+            32.25,
+            48.5,
+            25.25
+          ],
+          [
+            24.25,
+            28.75,
+            26.875,
+            39.25
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 8190
+      }
+    },
+    {
+      "key": "c02b",
+      "full": {
+        "promptSha256": [
+          "9c9987fb7d9d34751391ee18064b26cda88003ad6f1c6a8496305bac21d9489f",
+          "23b7091e483d0ae65ee972d7108a48dd791eaf478d89f9c500d88cc00ca96f51",
+          "782b231331ff4fbfd5da67fa3fa5798ab103d852a0297a473f95c981dcaa41e8",
+          "addd2c9ad3984bee0afe1efd8374a26ab3094f215b587d98a88899c85272c9f5"
+        ],
+        "inputTokens": [
+          268,
+          280,
+          280,
+          280
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            52.25,
+            34.25,
+            29.375,
+            25.5
+          ],
+          [
+            48.5,
+            40.0,
+            33.75,
+            25.125
+          ],
+          [
+            49.0,
+            36.25,
+            43.25,
+            28.25
+          ],
+          [
+            48.75,
+            32.75,
+            33.0,
+            36.25
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 8836
+      },
+      "shared": {
+        "promptSha256": [
+          "9c9987fb7d9d34751391ee18064b26cda88003ad6f1c6a8496305bac21d9489f",
+          "23b7091e483d0ae65ee972d7108a48dd791eaf478d89f9c500d88cc00ca96f51",
+          "782b231331ff4fbfd5da67fa3fa5798ab103d852a0297a473f95c981dcaa41e8",
+          "addd2c9ad3984bee0afe1efd8374a26ab3094f215b587d98a88899c85272c9f5"
+        ],
+        "inputTokens": [
+          268,
+          280,
+          280,
+          280
+        ],
+        "shared": 242,
+        "scores": [
+          [
+            52.5,
+            34.25,
+            29.375,
+            25.625
+          ],
+          [
+            48.25,
+            40.25,
+            33.5,
+            25.125
+          ],
+          [
+            48.25,
+            36.0,
+            43.75,
+            28.0
+          ],
+          [
+            48.25,
+            32.5,
+            32.75,
+            37.25
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 3324
+      }
+    },
+    {
+      "key": "d01a",
+      "shared": {
+        "promptSha256": [
+          "125bfb333158d57eef2fdb51558d16d088a99a98ae01952ed292557a611a4bff",
+          "5030113c868bd43a8d1fb1ab0b631d331f4f5472a67c4f6b5e7beb5fc3ec1c5f",
+          "860a8adf8e08151ab686e4d0acecf5c8f698d8e678510942ce71977268279189",
+          "44d0d9432e1045724b08222a6ab10f0ecfbf026a86263ef99664f60f2298d403"
+        ],
+        "inputTokens": [
+          279,
+          291,
+          291,
+          291
+        ],
+        "shared": 253,
+        "scores": [
+          [
+            36.25,
+            45.0,
+            28.5,
+            30.875
+          ],
+          [
+            26.5,
+            43.0,
+            23.5,
+            19.125
+          ],
+          [
+            27.25,
+            29.75,
+            46.5,
+            22.625
+          ],
+          [
+            20.125,
+            23.875,
+            24.125,
+            32.75
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 3437
+      },
+      "full": {
+        "promptSha256": [
+          "125bfb333158d57eef2fdb51558d16d088a99a98ae01952ed292557a611a4bff",
+          "5030113c868bd43a8d1fb1ab0b631d331f4f5472a67c4f6b5e7beb5fc3ec1c5f",
+          "860a8adf8e08151ab686e4d0acecf5c8f698d8e678510942ce71977268279189",
+          "44d0d9432e1045724b08222a6ab10f0ecfbf026a86263ef99664f60f2298d403"
+        ],
+        "inputTokens": [
+          279,
+          291,
+          291,
+          291
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            36.25,
+            45.25,
+            28.5,
+            31.125
+          ],
+          [
+            26.125,
+            42.75,
+            23.125,
+            18.75
+          ],
+          [
+            27.125,
+            29.5,
+            46.5,
+            22.5
+          ],
+          [
+            20.125,
+            23.875,
+            24.125,
+            33.0
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 9119
+      }
+    },
+    {
+      "key": "d01b",
+      "full": {
+        "promptSha256": [
+          "9497c9ae52ca074e6ac0b173ebe30e926be9beec217590bd913b76c0ab1d838f",
+          "226ddaf1db1b60da82ebf18dfa0cf13e8c6aac061fd3c45dea4d27779f45196d",
+          "d57e2c8b310aa03f9406a5a533e21f5586102216b37a68b543b12239f3d189a6",
+          "09af1d17de7ea2cbb06074ff23c136cc855a0ade4ea744e8809afaba24429178"
+        ],
+        "inputTokens": [
+          279,
+          291,
+          291,
+          291
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            35.25,
+            45.5,
+            28.25,
+            30.5
+          ],
+          [
+            26.25,
+            43.75,
+            24.25,
+            18.375
+          ],
+          [
+            27.125,
+            31.125,
+            49.25,
+            24.375
+          ],
+          [
+            19.875,
+            22.875,
+            22.75,
+            32.75
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 8069
+      },
+      "shared": {
+        "promptSha256": [
+          "9497c9ae52ca074e6ac0b173ebe30e926be9beec217590bd913b76c0ab1d838f",
+          "226ddaf1db1b60da82ebf18dfa0cf13e8c6aac061fd3c45dea4d27779f45196d",
+          "d57e2c8b310aa03f9406a5a533e21f5586102216b37a68b543b12239f3d189a6",
+          "09af1d17de7ea2cbb06074ff23c136cc855a0ade4ea744e8809afaba24429178"
+        ],
+        "inputTokens": [
+          279,
+          291,
+          291,
+          291
+        ],
+        "shared": 253,
+        "scores": [
+          [
+            35.75,
+            45.5,
+            28.375,
+            30.5
+          ],
+          [
+            26.75,
+            44.25,
+            24.75,
+            18.875
+          ],
+          [
+            27.375,
+            31.0,
+            49.25,
+            24.0
+          ],
+          [
+            20.125,
+            23.375,
+            23.625,
+            33.5
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 3384
+      }
+    },
+    {
+      "key": "d03a",
+      "shared": {
+        "promptSha256": [
+          "888072b25377762bb92f058da175778a4af6860619bd2f3d9345e876e8ab9187",
+          "cd98213325142277bb31e8e89a63e124638045bde9e44ed4049675c84736f4de",
+          "d23b83be7b5ee9880e10984d842ec34a94ffa6691ea7338a9fbb4e3648f69211",
+          "9719afa2e7c52c8e7c75765d4546670ecf2514f82d2dc3fd4d62a6ecb7ec236f",
+          "b0b793df1da494b9ae8ac62370c27e8a08a896d991ed2d57b0ecf2c026318fe4"
+        ],
+        "inputTokens": [
+          298,
+          310,
+          310,
+          310,
+          310
+        ],
+        "shared": 272,
+        "scores": [
+          [
+            40.25,
+            44.5,
+            31.5
+          ],
+          [
+            28.375,
+            45.5,
+            26.25
+          ],
+          [
+            55.5,
+            31.25,
+            36.25
+          ],
+          [
+            25.875,
+            30.0,
+            39.25
+          ],
+          [
+            55.25,
+            30.625,
+            31.625
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 3574
+      },
+      "full": {
+        "promptSha256": [
+          "888072b25377762bb92f058da175778a4af6860619bd2f3d9345e876e8ab9187",
+          "cd98213325142277bb31e8e89a63e124638045bde9e44ed4049675c84736f4de",
+          "d23b83be7b5ee9880e10984d842ec34a94ffa6691ea7338a9fbb4e3648f69211",
+          "9719afa2e7c52c8e7c75765d4546670ecf2514f82d2dc3fd4d62a6ecb7ec236f",
+          "b0b793df1da494b9ae8ac62370c27e8a08a896d991ed2d57b0ecf2c026318fe4"
+        ],
+        "inputTokens": [
+          298,
+          310,
+          310,
+          310,
+          310
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            40.25,
+            44.25,
+            31.25
+          ],
+          [
+            28.25,
+            45.25,
+            25.875
+          ],
+          [
+            55.0,
+            31.125,
+            36.0
+          ],
+          [
+            25.625,
+            29.875,
+            39.5
+          ],
+          [
+            55.5,
+            31.0,
+            32.0
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 10821
+      }
+    },
+    {
+      "key": "d03b",
+      "full": {
+        "promptSha256": [
+          "888072b25377762bb92f058da175778a4af6860619bd2f3d9345e876e8ab9187",
+          "cd98213325142277bb31e8e89a63e124638045bde9e44ed4049675c84736f4de",
+          "d23b83be7b5ee9880e10984d842ec34a94ffa6691ea7338a9fbb4e3648f69211",
+          "9719afa2e7c52c8e7c75765d4546670ecf2514f82d2dc3fd4d62a6ecb7ec236f",
+          "b0b793df1da494b9ae8ac62370c27e8a08a896d991ed2d57b0ecf2c026318fe4"
+        ],
+        "inputTokens": [
+          298,
+          310,
+          310,
+          310,
+          310
+        ],
+        "shared": 0,
+        "scores": [
+          [
+            40.25,
+            44.25,
+            31.25
+          ],
+          [
+            28.25,
+            45.25,
+            25.875
+          ],
+          [
+            55.0,
+            31.125,
+            36.0
+          ],
+          [
+            25.625,
+            29.875,
+            39.5
+          ],
+          [
+            55.5,
+            31.0,
+            32.0
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 11745
+      },
+      "shared": {
+        "promptSha256": [
+          "888072b25377762bb92f058da175778a4af6860619bd2f3d9345e876e8ab9187",
+          "cd98213325142277bb31e8e89a63e124638045bde9e44ed4049675c84736f4de",
+          "d23b83be7b5ee9880e10984d842ec34a94ffa6691ea7338a9fbb4e3648f69211",
+          "9719afa2e7c52c8e7c75765d4546670ecf2514f82d2dc3fd4d62a6ecb7ec236f",
+          "b0b793df1da494b9ae8ac62370c27e8a08a896d991ed2d57b0ecf2c026318fe4"
+        ],
+        "inputTokens": [
+          298,
+          310,
+          310,
+          310,
+          310
+        ],
+        "shared": 272,
+        "scores": [
+          [
+            40.25,
+            44.5,
+            31.5
+          ],
+          [
+            28.375,
+            45.5,
+            26.25
+          ],
+          [
+            55.5,
+            31.25,
+            36.25
+          ],
+          [
+            25.875,
+            30.0,
+            39.25
+          ],
+          [
+            55.25,
+            30.625,
+            31.625
+          ]
+        ],
+        "topInMenu": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "inferenceMs": 3509
+      }
+    }
+  ],
+  "summary": {
+    "messages": 16,
+    "prompts": 60,
+    "promptTokens": 16403,
+    "sharedTokens": 10538,
+    "scoreVectorChanged": 55,
+    "menuChoiceChanged": 0,
+    "topInMenuChanged": 0,
+    "repeatScoreVectorChanged": 0,
+    "repeatMenuChoiceChanged": 0,
+    "examples": []
+  }
+}

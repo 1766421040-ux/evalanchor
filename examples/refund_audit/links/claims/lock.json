@@ -1,0 +1,18 @@
+{
+  "created": "2026-12-30T13:55:18.659721+00:00",
+  "inputs": {
+    "protocol": "5e36c042ce1d227c3ef3cb1b6c2ec9d0c94c62384abba645783ca8876bf81075",
+    "files": {
+      "examples/refund_audit/links/check_claims.py": "4ed4e9e3690b327cbc1a1ce4b8d7a3d120ec3a5ef5e2bb76e41943ef25ede534",
+      "examples/refund_audit/links/verify.py": "bea9306da4b458e194d651f30d93e0e4528e08e4096556c366c35061753f0ff7",
+      "src/evalanchor/refund_claims.py": "b19c5c0742ea0d49eabca2a6d34a7f8d25d54c2473a433b99111dfecc6b5488a",
+      "examples/refund_audit/links/claims/plan.md": "2594b76ef64f059f3ae63fca96292d0100b93898b9099764e9d8ff04cb6389c4",
+      "examples/refund_audit/links/claims/messages.json": "668ac58709fecc314168e584c851104230413fffca5f7d41514b8efa1372b9ea",
+      "examples/refund_audit/links/claims/labels.json": "108f93034e7620287f081e6750879eb3eefcae08548c1baa180ef77d08cd5abc",
+      "examples/refund_audit/links/data/labels.json": "cfba79d95d1c97c32a085e557b912b8939a120df2575a04b2d46283279fd5aad",
+      "examples/refund_audit/links/data/external-ref.json": "5d602d88511277e05d019a233c6847c9cb759566a9ee3d6d98485bc990c31abd",
+      "examples/refund_audit/links/data/pairs.json": "fe0e395182b9b307b3402e9b1243750b8f59015ee2e21598fa6db480a728b1b4",
+      "examples/refund_audit/links/data/submissions.json": "80ab11ff9e9a2ce6d0bfc5cc98986a476783202f851bb66ec15d57a913537e45"
+    }
+  }
+}

@@ -1,0 +1,776 @@
+{
+  "seal": "b7ee5a34cbc2f5443852700d6c697d5952acf2a06704d80105dd63ecf1c0da80",
+  "evidence": {
+    "readers": "6c203082c07a3449984fcdb81d45b8eab25b0361ed2e4d78283ec7fc1e12bc1d",
+    "confirmation": "25828c5bdcb44a9e962b80a4f28de047e615cc501a3842faac50023e865120e3",
+    "pairs": "06398842602b6d331f86635d0fdd6640b0972ca68f7978d096596236e714570d",
+    "submissions": "05d9f2d21983647833888baff1f1ec1131c98de6ac2886f7afea214ee963b450"
+  },
+  "splits": {
+    "confirmation": {
+      "methods": {
+        "K": {
+          "groups": 64,
+          "complete": 28,
+          "items": {
+            "reference": 118,
+            "correct": 93,
+            "missing": 25,
+            "wrong": 0,
+            "extra": 32,
+            "blank": 52
+          },
+          "total": {
+            "reference": 18,
+            "correct": 18,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 10,
+            "blank": 36
+          },
+          "pairs": 7,
+          "unchanged": 8
+        },
+        "K+scope": {
+          "groups": 64,
+          "complete": 24,
+          "items": {
+            "reference": 118,
+            "correct": 61,
+            "missing": 57,
+            "wrong": 0,
+            "extra": 15,
+            "blank": 69
+          },
+          "total": {
+            "reference": 18,
+            "correct": 11,
+            "missing": 7,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 44
+          },
+          "pairs": 5,
+          "unchanged": 7
+        },
+        "Q": {
+          "groups": 64,
+          "complete": 23,
+          "items": {
+            "reference": 118,
+            "correct": 113,
+            "missing": 3,
+            "wrong": 2,
+            "extra": 8,
+            "blank": 76
+          },
+          "total": {
+            "reference": 18,
+            "correct": 18,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 39,
+            "blank": 7
+          },
+          "pairs": 4,
+          "unchanged": 4
+        },
+        "agree": {
+          "groups": 64,
+          "complete": 46,
+          "items": {
+            "reference": 118,
+            "correct": 91,
+            "missing": 27,
+            "wrong": 0,
+            "extra": 4,
+            "blank": 80
+          },
+          "total": {
+            "reference": 18,
+            "correct": 18,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 4,
+            "blank": 42
+          },
+          "pairs": 19,
+          "unchanged": 4
+        },
+        "union": {
+          "groups": 64,
+          "complete": 20,
+          "items": {
+            "reference": 118,
+            "correct": 114,
+            "missing": 3,
+            "wrong": 1,
+            "extra": 36,
+            "blank": 48
+          },
+          "total": {
+            "reference": 18,
+            "correct": 18,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 37,
+            "blank": 9
+          },
+          "pairs": 3,
+          "unchanged": 5
+        },
+        "K+check": {
+          "groups": 64,
+          "complete": 42,
+          "items": {
+            "reference": 118,
+            "correct": 93,
+            "missing": 25,
+            "wrong": 0,
+            "extra": 12,
+            "blank": 72
+          },
+          "total": {
+            "reference": 18,
+            "correct": 18,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 3,
+            "blank": 43
+          },
+          "pairs": 14,
+          "unchanged": 5
+        },
+        "checked": {
+          "groups": 64,
+          "complete": 50,
+          "items": {
+            "reference": 118,
+            "correct": 115,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 15,
+            "blank": 69
+          },
+          "total": {
+            "reference": 18,
+            "correct": 18,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 3,
+            "blank": 43
+          },
+          "pairs": 19,
+          "unchanged": 2
+        }
+      },
+      "byMessage": {
+        "gained": 11,
+        "lost": 7,
+        "both": 39,
+        "neither": 7,
+        "gains": [
+          "a15a",
+          "a18a",
+          "a18b",
+          "b13a",
+          "b13b",
+          "b15a",
+          "c14a",
+          "c18a",
+          "c18b",
+          "d13b",
+          "d17a"
+        ],
+        "losses": [
+          "a16a",
+          "b16a",
+          "b18b",
+          "c13b",
+          "d14b",
+          "d16b",
+          "d19b"
+        ]
+      },
+      "checks": {
+        "prompts": 216,
+        "replies": 64,
+        "tokens": 70168,
+        "shared": 43713,
+        "outside": 0,
+        "keyedChecks": 153
+      },
+      "readers": {
+        "K": {
+          "requests": 64,
+          "prompt": 19236,
+          "generated": 2594,
+          "reused": 0,
+          "outOfMenu": 0,
+          "ms": 241134
+        },
+        "Q": {
+          "requests": 266,
+          "prompt": 78841,
+          "generated": 0,
+          "reused": 52904,
+          "outOfMenu": 1,
+          "ms": 365201
+        }
+      },
+      "disputed": [],
+      "pairs": {
+        "gained": 6,
+        "lost": 6,
+        "both": 13,
+        "neither": 7,
+        "changed": {
+          "a15": "gained",
+          "a18": "gained",
+          "b13": "gained",
+          "b16": "lost",
+          "b18": "lost",
+          "c13": "lost",
+          "c14": "gained",
+          "c18": "gained",
+          "d13": "gained",
+          "d14": "lost",
+          "d16": "lost",
+          "d19": "lost"
+        }
+      },
+      "agreed": {
+        "agree": {
+          "groups": 64,
+          "complete": 46,
+          "items": {
+            "reference": 118,
+            "correct": 91,
+            "missing": 27,
+            "wrong": 0,
+            "extra": 4,
+            "blank": 80
+          },
+          "total": {
+            "reference": 18,
+            "correct": 18,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 4,
+            "blank": 42
+          },
+          "pairs": 19,
+          "unchanged": 4
+        },
+        "checked": {
+          "groups": 64,
+          "complete": 50,
+          "items": {
+            "reference": 118,
+            "correct": 115,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 15,
+            "blank": 69
+          },
+          "total": {
+            "reference": 18,
+            "correct": 18,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 3,
+            "blank": 43
+          },
+          "pairs": 19,
+          "unchanged": 2
+        }
+      }
+    },
+    "pairs": {
+      "methods": {
+        "K": {
+          "groups": 96,
+          "complete": 52,
+          "items": {
+            "reference": 157,
+            "correct": 124,
+            "missing": 33,
+            "wrong": 0,
+            "extra": 33,
+            "blank": 110
+          },
+          "total": {
+            "reference": 19,
+            "correct": 16,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 10,
+            "blank": 67
+          },
+          "pairs": 16,
+          "unchanged": 21
+        },
+        "K+scope": {
+          "groups": 96,
+          "complete": 47,
+          "items": {
+            "reference": 157,
+            "correct": 94,
+            "missing": 63,
+            "wrong": 0,
+            "extra": 21,
+            "blank": 122
+          },
+          "total": {
+            "reference": 19,
+            "correct": 12,
+            "missing": 7,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 75
+          },
+          "pairs": 11,
+          "unchanged": 23
+        },
+        "Q": {
+          "groups": 96,
+          "complete": 34,
+          "items": {
+            "reference": 157,
+            "correct": 141,
+            "missing": 11,
+            "wrong": 5,
+            "extra": 18,
+            "blank": 125
+          },
+          "total": {
+            "reference": 19,
+            "correct": 18,
+            "missing": 1,
+            "wrong": 0,
+            "extra": 53,
+            "blank": 24
+          },
+          "pairs": 4,
+          "unchanged": 12
+        },
+        "agree": {
+          "groups": 96,
+          "complete": 59,
+          "items": {
+            "reference": 157,
+            "correct": 115,
+            "missing": 42,
+            "wrong": 0,
+            "extra": 9,
+            "blank": 134
+          },
+          "total": {
+            "reference": 19,
+            "correct": 16,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 8,
+            "blank": 69
+          },
+          "pairs": 22,
+          "unchanged": 15
+        },
+        "union": {
+          "groups": 96,
+          "complete": 27,
+          "items": {
+            "reference": 157,
+            "correct": 148,
+            "missing": 6,
+            "wrong": 3,
+            "extra": 40,
+            "blank": 103
+          },
+          "total": {
+            "reference": 19,
+            "correct": 18,
+            "missing": 1,
+            "wrong": 0,
+            "extra": 53,
+            "blank": 24
+          },
+          "pairs": 4,
+          "unchanged": 14
+        },
+        "K+check": {
+          "groups": 96,
+          "complete": 59,
+          "items": {
+            "reference": 157,
+            "correct": 124,
+            "missing": 33,
+            "wrong": 0,
+            "extra": 24,
+            "blank": 119
+          },
+          "total": {
+            "reference": 19,
+            "correct": 16,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 4,
+            "blank": 73
+          },
+          "pairs": 20,
+          "unchanged": 21
+        },
+        "checked": {
+          "groups": 96,
+          "complete": 64,
+          "items": {
+            "reference": 157,
+            "correct": 150,
+            "missing": 4,
+            "wrong": 3,
+            "extra": 32,
+            "blank": 111
+          },
+          "total": {
+            "reference": 19,
+            "correct": 17,
+            "missing": 2,
+            "wrong": 0,
+            "extra": 4,
+            "blank": 73
+          },
+          "pairs": 24,
+          "unchanged": 19
+        }
+      },
+      "byMessage": {
+        "gained": 17,
+        "lost": 12,
+        "both": 47,
+        "neither": 20,
+        "gains": [
+          "a07a",
+          "a07b",
+          "a08b",
+          "a09b",
+          "a10a",
+          "a10b",
+          "b01b",
+          "b05b",
+          "b11b",
+          "c01a",
+          "c05a",
+          "c05b",
+          "c12b",
+          "d05b",
+          "d07b",
+          "d08a",
+          "d10a"
+        ],
+        "losses": [
+          "b07a",
+          "b09a",
+          "b09b",
+          "b12a",
+          "c02b",
+          "c07b",
+          "c09a",
+          "c10a",
+          "c10b",
+          "d07a",
+          "d09a",
+          "d12b"
+        ]
+      },
+      "checks": {
+        "prompts": 270,
+        "replies": 93,
+        "tokens": 83850,
+        "shared": 48555,
+        "outside": 0,
+        "keyedChecks": 183
+      },
+      "readers": {
+        "K": {
+          "requests": 96,
+          "prompt": 27619,
+          "generated": 3760,
+          "reused": 0,
+          "outOfMenu": 0,
+          "ms": 313996
+        },
+        "Q": {
+          "requests": 390,
+          "prompt": 109951,
+          "generated": 0,
+          "reused": 73251,
+          "outOfMenu": 0,
+          "ms": 279651
+        }
+      },
+      "disputed": [
+        "c11a"
+      ],
+      "pairs": {
+        "gained": 10,
+        "lost": 8,
+        "both": 14,
+        "neither": 16,
+        "changed": {
+          "a07": "gained",
+          "a08": "gained",
+          "a09": "gained",
+          "a10": "gained",
+          "b07": "lost",
+          "b09": "lost",
+          "c01": "gained",
+          "c02": "lost",
+          "c05": "gained",
+          "c07": "lost",
+          "c09": "lost",
+          "c10": "lost",
+          "c12": "gained",
+          "d05": "gained",
+          "d08": "gained",
+          "d09": "lost",
+          "d10": "gained",
+          "d12": "lost"
+        }
+      },
+      "agreed": {
+        "agree": {
+          "groups": 94,
+          "complete": 58,
+          "items": {
+            "reference": 153,
+            "correct": 112,
+            "missing": 41,
+            "wrong": 0,
+            "extra": 9,
+            "blank": 134
+          },
+          "total": {
+            "reference": 19,
+            "correct": 16,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 8,
+            "blank": 67
+          },
+          "pairs": 22,
+          "unchanged": 15
+        },
+        "checked": {
+          "groups": 94,
+          "complete": 63,
+          "items": {
+            "reference": 153,
+            "correct": 147,
+            "missing": 4,
+            "wrong": 2,
+            "extra": 32,
+            "blank": 111
+          },
+          "total": {
+            "reference": 19,
+            "correct": 17,
+            "missing": 2,
+            "wrong": 0,
+            "extra": 4,
+            "blank": 71
+          },
+          "pairs": 24,
+          "unchanged": 18
+        }
+      }
+    },
+    "submissions": {
+      "methods": {
+        "K": {
+          "groups": 51,
+          "complete": 40,
+          "items": {
+            "reference": 134,
+            "correct": 134,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 44
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 11,
+            "blank": 31
+          }
+        },
+        "K+scope": {
+          "groups": 51,
+          "complete": 49,
+          "items": {
+            "reference": 134,
+            "correct": 132,
+            "missing": 2,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 44
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 0,
+            "blank": 42
+          }
+        },
+        "Q": {
+          "groups": 51,
+          "complete": 23,
+          "items": {
+            "reference": 134,
+            "correct": 132,
+            "missing": 0,
+            "wrong": 2,
+            "extra": 1,
+            "blank": 45
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 25,
+            "blank": 17
+          }
+        },
+        "agree": {
+          "groups": 51,
+          "complete": 43,
+          "items": {
+            "reference": 134,
+            "correct": 132,
+            "missing": 2,
+            "wrong": 0,
+            "extra": 1,
+            "blank": 45
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 5,
+            "blank": 37
+          }
+        },
+        "union": {
+          "groups": 51,
+          "complete": 28,
+          "items": {
+            "reference": 134,
+            "correct": 132,
+            "missing": 2,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 44
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 21,
+            "blank": 21
+          }
+        },
+        "K+check": {
+          "groups": 51,
+          "complete": 40,
+          "items": {
+            "reference": 134,
+            "correct": 134,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 44
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 11,
+            "blank": 31
+          }
+        },
+        "checked": {
+          "groups": 51,
+          "complete": 40,
+          "items": {
+            "reference": 134,
+            "correct": 134,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 44
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 11,
+            "blank": 31
+          }
+        }
+      },
+      "byMessage": {
+        "gained": 2,
+        "lost": 5,
+        "both": 38,
+        "neither": 6,
+        "gains": [
+          "e0021",
+          "e0027"
+        ],
+        "losses": [
+          "e0007",
+          "e0010",
+          "e0015",
+          "e0019",
+          "e0049"
+        ]
+      },
+      "checks": {
+        "keyedChecks": 156,
+        "prompts": 178,
+        "replies": 38,
+        "tokens": 105214,
+        "shared": 77571,
+        "outside": 0
+      },
+      "readers": {
+        "K": {
+          "requests": 51,
+          "prompt": 29117,
+          "generated": 2144,
+          "reused": 0,
+          "outOfMenu": 0,
+          "ms": 263183
+        },
+        "Q": {
+          "requests": 177,
+          "prompt": 99039,
+          "generated": 0,
+          "reused": 72661,
+          "outOfMenu": 8,
+          "ms": 198914
+        }
+      },
+      "disputed": []
+    }
+  }
+}

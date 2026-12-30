@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>EvalAnchor · 这笔退款算在哪一单？</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#152f37; --muted:#52686c; --line:#d5e1e1; --soft:#f1f6f5;
+  --sea:#00665e; --mint:#dcf3eb; --bad:#ac3a19; --pale:#ffefe7; --gold:#fae1a1;
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:#f7f9f8; font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box; min-width:0}
+body,h1,h2,h3,p,blockquote,dl,dt,dd {margin:0}
+body {overflow-wrap:anywhere}
+[hidden] {display:none!important}
+button,select,summary,input[type=checkbox],label {cursor:pointer}
+button,select {
+  max-width:100%; min-height:37px; font:inherit; line-height:1.45;
+  font-size:14px; padding:7px 10px; color:var(--ink); background:white;
+  border:1px solid #aec4c3; border-radius:7px;
+}
+button {font-weight:600}
+button:disabled {opacity:.48; cursor:default}
+button:hover:not(:disabled),select:hover {border-color:var(--sea); color:var(--sea); background:var(--mint)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible {
+  outline:3px solid #147cac; outline-offset:2px
+}
+button[aria-pressed=true],button[aria-pressed=true]:hover {
+  background:var(--sea); border-color:var(--sea); color:white;
+}
+code,.mono {font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+h1 {font-size:clamp(23px,3.2vw,32px); line-height:1.35; margin-block:5px; letter-spacing:-.5px; text-wrap:balance}
+h2 {font-size:19px; line-height:1.4}
+h3 {font-size:15px}
+p,small,.note {color:var(--muted)}
+small,.note {font-size:13px}
+.wrap {max-width:1172px; margin:auto; padding-inline:26px}
+.flex,.spread {display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.spread {justify-content:space-between}
+header {background:white; border-bottom:1px solid var(--line)}
+header .wrap {display:grid; grid-template-columns:1fr auto; align-items:center; gap:16px; padding-block:21px}
+.byline {font-weight:660; color:var(--sea); font-size:13px; letter-spacing:.02em}
+.mark {display:inline-grid; grid-template-columns:4px 4px 4px; gap:2px; align-items:end; height:14px}
+.mark i {display:block; background:currentColor; height:14px; border-radius:2px}
+.mark i:first-child {height:9px}
+.mark i:last-child {height:6px}
+.lead {font-size:14px; max-width:630px}
+#phases {display:flex; flex-wrap:wrap; align-items:center; gap:5px 7px; margin-block:8px 5px}
+#phases button {font-size:13px; padding:5px 11px; min-height:32px}
+#phases small {margin-left:3px}
+.judgment {display:flex; gap:5px 8px; flex-wrap:wrap; align-items:baseline; margin-top:5px; font-size:13px}
+.judgment code {font-size:12px; color:var(--muted)}
+.judgment .vote {padding:1px 6px; border-radius:5px; color:#23567c; background:#e7f2ff; font-weight:620}
+.judgment .no {background:#eff1f3; color:#52636d}
+.judgment small {color:var(--muted)}
+.score {border-left:1px solid var(--line); padding-left:24px}
+.score dl {display:flex; gap:24px; margin-bottom:3px}
+.score dt {font-size:13px; font-weight:550}
+.score dd {line-height:1.3; font-size:clamp(23px,3vw,30px); font-weight:680; color:var(--sea)}
+.score dd span {font-size:14px; color:var(--muted); font-weight:500}
+.score label {font-size:13px; color:var(--muted); gap:6px}
+input {margin:0; width:15px; height:15px; accent-color:var(--sea)}
+main {padding-block:16px 28px}
+#highlights {display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+#highlights button {
+  text-align:left; padding:10px 14px; min-height:0; background:white; border:1px solid var(--line);
+  border-radius:10px; color:var(--ink); font-weight:500;
+}
+#highlights button[aria-pressed=true],#highlights button:hover {
+  border-color:var(--sea); color:var(--ink); background:#f1fbf7;
+}
+#highlights button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--sea)}
+#highlights b {color:var(--sea); font-size:21px; font-weight:680; line-height:1.25; white-space:nowrap}
+#highlights small {font-size:13px; font-weight:500; margin-left:2px}
+#highlights .metrics {display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; margin-top:5px; font-size:13px; color:var(--muted)}
+#highlights .metrics b {font-size:14px}
+#trade {line-height:1.5; font-size:14px; margin:8px 0 14px}
+#interpret {padding:8px 12px; background:#edf4f1; margin-bottom:9px; font-size:14px; border-left:3px solid #8cbaaf; color:var(--ink)}
+#method {color:white; background:var(--sea); border-color:var(--sea); font-weight:650; padding-inline:12px}
+#method option {color:var(--ink); background:white}
+#browse {display:flex; align-items:center; gap:7px}
+#browse button {padding-inline:12px}
+#browse select {font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:14px}
+#quick {gap:6px}
+#quick button {font-size:13px; min-height:35px; padding:6px 9px}
+#explain {margin-block:9px 14px; font-size:14px}
+.prompt {margin-block:8px; font-size:14px; align-items:baseline}
+#finding {font-weight:600; color:var(--ink)}
+.diff {background:linear-gradient(transparent 68%,var(--gold) 68%,var(--gold) 94%,transparent 94%)}
+#cards {display:grid; gap:16px; grid-template-columns:1fr 1fr}
+article {background:white; border:1px solid var(--line); border-radius:12px; padding:15px 18px; display:flex; flex-direction:column}
+.reply-id {font-weight:600; color:var(--muted); font-size:13px}
+.tag {display:inline-block; font-size:13px; font-weight:600; line-height:1.45; padding:3px 8px; border-radius:5px}
+.ok {color:var(--sea); background:var(--mint)}
+.error {color:var(--bad); background:var(--pale)}
+blockquote {
+  flex:1; white-space:pre-wrap; font:17px/1.65 "Charter",Georgia,"Times New Roman",serif;
+  color:#1a303b; padding-block:12px 16px; overflow-wrap:anywhere;
+}
+blockquote span {border-radius:3px}
+.ref {color:#254555; font-weight:600}
+.focus {background-color:var(--mint); color:#004c46}
+.chosen {color:white; background-color:var(--sea); box-shadow:0 0 0 1px var(--sea)}
+.held {background-color:var(--pale); color:var(--bad)}
+table {border-collapse:collapse; width:100%; font-size:14px; text-align:right}
+th {font-weight:550}
+th:first-child,td:first-child {text-align:left}
+th,td {padding:7px; border-bottom:1px solid #e5eceb; line-height:1.5; vertical-align:middle}
+thead {color:var(--muted); font-size:13px; background:var(--soft)}
+article table th {padding-inline:8px}
+article th[scope=row] {padding:0}
+td:last-child {padding-right:10px}
+.slot {
+  font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; line-height:1.4; width:100%; font-size:14px;
+  color:var(--sea); text-align:left; border:0; border-radius:0; background:none; padding:7px 8px;
+  text-decoration:underline dotted; text-underline-offset:4px; text-decoration-thickness:1px;
+}
+.slot[aria-pressed=true],.slot[aria-pressed=true]:hover {color:var(--sea); background:none; text-decoration:none}
+tr.active {background:#eef9f5; box-shadow:inset 3px 0 var(--sea)}
+tbody tr:has(.slot):hover {background:#e7f4f0; cursor:pointer}
+td.pass {color:var(--sea)}
+td.miss {color:var(--bad); font-weight:620}
+td.blank {color:var(--muted)}
+.insight {font-size:14px; min-height:4.5em; padding-top:12px}
+.insight strong {color:var(--ink); font-weight:620}
+.dispute {margin-top:9px; padding:8px 10px; background:#fff8e4; color:#654616; border-radius:6px; font-size:13px}
+.footnote {margin-block:10px 16px}
+#process {margin:0 0 20px}
+#process>p {max-width:82ch; font-size:14px; margin-top:8px}
+#paths {display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px}
+#paths h3 {font-size:14px}
+#paths ol {margin:0; padding-left:22px}
+#paths li {font-size:14px; margin-top:5px; color:var(--muted)}
+#paths strong {color:var(--ink); font-weight:600}
+#paths li.hit {color:var(--sea); font-weight:600}
+.chain {display:flex; gap:5px; flex-wrap:wrap; align-items:center; margin-block:7px}
+.chain code {font-size:12px; color:var(--ink); padding:2px 5px; background:white; border:1px solid var(--line); border-radius:4px}
+.chain code.focus {background:var(--mint); border-color:#5ba99e}
+.chain code.chosen {background:var(--sea); border-color:var(--sea); color:white}
+.chain .arrow {color:var(--muted); font-size:13px}
+#comparison {background:white; padding:18px; border:1px solid var(--line); border-radius:12px}
+#comparison .spread {margin-bottom:12px}
+#compare tbody th {font-weight:590}
+#compare tbody tr:last-child>* {border:0}
+#compare tbody tr.active {background:var(--mint)}
+#compare th:first-child {padding-left:12px}
+#compare td:first-of-type {color:var(--sea); font-weight:660}
+#detail {margin-top:12px; max-width:82ch}
+#detail p {font-size:14px; margin-top:6px}
+summary {font-weight:600; color:var(--sea); font-size:14px}
+footer {padding-block:18px 4px; line-height:1.8}
+@supports (grid-template-rows:subgrid) {
+  @media(min-width:771px) {
+    #cards {row-gap:0}
+    article {display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0}
+  }
+}
+@media(max-width:990px) {
+  header .wrap {gap:12px}
+  .score {padding-left:16px}
+  .score dl {gap:16px}
+  .wrap {padding-inline:18px}
+  #quick {order:3; flex-basis:100%}
+  #highlights {gap:8px}
+  #highlights button {padding:9px}
+  #highlights .metrics {gap:3px 10px}
+  #cards {gap:12px}
+  article {padding:13px}
+  article td,article th {font-size:13px; padding-inline:5px}
+  .slot {font-size:13px}
+  #compare {font-size:13px}
+  #compare td,#compare th {padding-inline:5px}
+}
+@media(max-width:770px) {
+  header .wrap {grid-template-columns:1fr; padding-block:15px}
+  .score {border:0; padding:0; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .score dl {margin:0; gap:20px}
+  .score label {max-width:165px}
+  #cards,#paths {grid-template-columns:1fr}
+  #compare thead {display:none}
+  #compare,#compare tbody {display:block}
+  #compare tr {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:9px 12px; border-bottom:1px solid var(--line)}
+  #compare tbody th {grid-column:1/-1; margin-bottom:1px}
+  #compare tr:last-child {border:0}
+  #compare tbody th,#compare tbody td {display:block; text-align:left; padding:0; border:0; font-size:14px}
+  #compare tbody td::before {content:attr(data-label); display:block; font-size:12px; color:var(--muted); font-weight:500}
+  #compare tr {row-gap:5px}
+  #comparison {padding:14px}
+  .insight {min-height:0}
+}
+@media(max-width:720px) {
+  #highlights {grid-template-columns:1fr; gap:6px}
+  #highlights button {display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 10px}
+  #highlights .spread {gap:8px; font-size:13px}
+  #highlights b {font-size:18px}
+  #highlights small {font-size:12px}
+  #highlights .metrics {justify-content:flex-end; margin:0}
+  #trade {font-size:13px}
+}
+@media(max-width:490px) {
+  .wrap {padding-inline:12px}
+  .score dl {justify-content:space-between; flex-basis:100%}
+  .score label {max-width:none}
+  #highlights button {display:grid; grid-template-columns:minmax(0,1fr) auto; padding:6px 9px}
+  #highlights .spread {gap:2px; display:grid; text-align:left}
+  #highlights .metrics {display:grid; text-align:right; gap:0; font-size:12px}
+  #highlights .metrics b {font-size:13px}
+  #trade {margin-bottom:11px}
+  h1 {font-size:24px}
+  #method {width:100%}
+  #browse {width:100%; justify-content:space-between}
+  #browse select {flex:1; text-align:center}
+  #quick {display:grid; grid-template-columns:1fr 1fr; width:100%}
+  #quick button {font-size:13px}
+  #quick button:nth-child(3):last-child {grid-column:span 2}
+  header .wrap {padding-block:11px; gap:7px}
+  #phases {margin-block:5px 3px}
+  #phases small {margin:0}
+  .score {gap:3px}
+  .score dt,.score .note {font-size:12px}
+  .score dl {order:2}
+  #method,#browse {width:auto}
+  #method {flex:1}
+  #browse {flex:1.15}
+  #browse button {padding-inline:7px; font-size:13px}
+  #browse select {padding-inline:2px; font-size:12px}
+  #method {padding-inline:6px; font-size:13px}
+  article {padding:11px}
+  #compare tr {padding-inline:9px}
+  .slot {padding-inline:6px}
+  blockquote {font-size:16px}
+  article td,article th,article table th,article td:last-child {padding-inline:4px}
+  article td,article th,.slot {font-size:12px}
+  .footnote,#explain {font-size:13px}
+  main {padding-top:12px}
+}
+@media(max-width:407px) {
+  #method,#browse {flex-basis:100%}
+}
+@media print {
+  :root {background:white}
+  header .wrap {padding-block:6px}
+  .score label,#tools,#detail {display:none}
+  article,#comparison {break-inside:avoid}
+  #cards {grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <div class="byline flex"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>EvalAnchor　/　合成退款答复</div>
+      <h1>这笔退款算在哪一单？</h1>
+      <div id="phases" role="group" aria-label="选择题目批次" hidden>
+        <button id="first" type="button"></button>
+        <button id="confirmation" type="button"></button>
+        <small>两版都读对才记一对，留空也要对。</small>
+      </div>
+      <p id="purpose" class="lead">两版的订单号和金额相同。两条答复都读对才得分，应当留空的字段也算在内。</p>
+    </div>
+    <div class="score">
+      <p id="now" class="note"></p>
+      <dl id="scores" aria-live="polite"></dl>
+      <label class="flex"><input type="checkbox" id="clean">排除有分歧的整对答复</label>
+      <p id="agreement" class="note" hidden>两次 AI 复核都与出题答案一致。</p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>请允许浏览器运行本页内置的 JavaScript，以查看离线记录。</noscript>
+  <section aria-label="主要方法对照">
+    <div id="highlights" role="group" aria-label="切换对照方法"></div>
+    <p id="trade"></p>
+  </section>
+  <section aria-label="查看一对答复">
+    <div class="spread" id="tools">
+      <select id="method" aria-label="提取方法"></select>
+      <div class="flex" id="quick" role="group" aria-label="跳转至对照样本"></div>
+      <nav id="browse" aria-label="选择题对">
+        <button type="button" id="prev" aria-label="上一对">上一对</button>
+        <select id="jump" aria-label="题对编号"></select>
+        <button type="button" id="next" aria-label="下一对">下一对</button>
+      </nav>
+    </div>
+    <p id="explain"></p>
+    <div class="spread prompt">
+      <p id="finding" role="status"></p>
+      <p class="note"><span class="diff">下划线</span>标出措辞差异。点表中任一行，核对两边的原文。</p>
+    </div>
+    <p id="interpret" hidden></p>
+    <div id="cards"></div>
+    <p class="note footnote" id="legend"></p>
+    <details id="process">
+      <summary>K+scope 是怎么分配金额的？</summary>
+      <p>先标出合计、小计和每单同价的说法。剩下的金额只能给相邻的订单。这里的相邻只看下面的顺序，中间隔几个普通单词不影响判断。</p>
+      <p>如果几单都填了同一个数，就给每一单找不同的位置。找不齐时，这批互相争用的同价读数全部留空。下方列出程序的判断，仍有可能把原文读错。</p>
+      <div id="paths"></div>
+    </details>
+  </section>
+  <section id="comparison" aria-labelledby="table-title">
+    <div class="spread">
+      <h2 id="table-title">同一批答复，各种读法</h2>
+      <p class="note" id="sample"></p>
+    </div>
+    <table id="compare" aria-labelledby="table-title"></table>
+    <details id="detail">
+      <summary>怎么算答对？遇到歧义怎么办？</summary>
+      <p>先看回复有没有明说整组退款总额，再逐单核对。没写清的字段留空，不能用总额反推分项，也不能合计分项填总额。所有金额都按美分精确比较。</p>
+      <p>总额、每张订单及应当留空的字段全部正确，才算一条全对。同一对的两条都全对才得一对。两版参考至少一处不同，因此两版读数完全一样时，至少有一条没读对。</p>
+      <p>另列逐单和总额中读对的金额数，分母只算参考有金额的字段。漏填指该给金额却留空，错填指金额不吻合，多填指参考留空却给出了金额。表里分别列出漏填和错填的次数。多填按单笔、总额分列。</p>
+      <p>K 和 Q 都用同一个 Qwen3-14B 模型。K 一次填完所有字段，Q 针对每个字段单独选金额或留空。核对时，同一字段、同一金额只问一次。模型只看答复，不知道提议来自 K 还是 Q，也看不到其他提议和任何账本。</p>
+      <p>答复由 AI 编写，主结果用出题时写下的答案。另做两次独立 AI 复核，均不提供答案。只要有一次与出题答案不符，便可以排除整对并重新计分。复核仍可能有共同偏差。</p>
+    </details>
+  </section>
+  <footer class="note">离线回放　·　这里只评估能否读懂合成答复，没有客户账本和真实交易。切换方法读取已保存的结果，不会调用模型。</footer>
+</main>
+<script id="records" type="application/json">__SYNTHETIC_PAIRS__</script>
+<script id="confirmation-data" type="application/json">__SYNTHETIC_CONFIRMATION__</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const first = JSON.parse(byId("records").textContent);
+const confirmation = JSON.parse(byId("confirmation-data").textContent);
+let data = first;
+const secondRound = () => data === confirmation;
+const methods = {
+  "K+scope":["核对退款范围", "模型先按订单号填金额（K）。再检查合计措辞，为每一单找独立的金额位置。原文明说每单各退多少时，才允许共用一处数字。"],
+  "K":["按订单号填金额", "模型一次给出总额和每张订单的金额。只保留答复里出现过的金额，填分项还要能找到订单号。"],
+  "K+near":["只查相邻位置", "在 K 的结果上，只看订单号和金额的出现顺序。单笔金额要挨着对应的订单号，同一金额出现的次数还要够用。总额不变。"],
+  "Q":["逐项选原文金额", "给答复里的每个金额编号，把总额和出现过的订单分开问。模型每次只能选一个编号或留空。最高分并列也留空。"],
+  "Q+near":["选完再查相邻位置", "对 Q 的结果做相邻检查。同价订单数超过金额出现次数时，这一价格的所有单笔结果都留空。总额不变。"],
+  "agree":["只收两者一致的值", "逐项比较 K 和 Q。两种方法给出相同金额才保留。"],
+  "rule":["文本规则", "用英文关键词、订单号、行和表格边界提取，不调用模型。"]
+};
+if (confirmation.length) Object.assign(methods,{
+  "union":["只合并候选","同一个字段，只要 K 和 Q 合起来只提到一个金额就填入。两者给出不同金额时留空。"],
+  "K+check":["只核对 K","逐个核实 K 提出的金额。模型给“原文支持（Y）”的分数高于“不支持（N）”时才保留。"],
+  "checked":["合并再核对","K 一次填完，Q 逐项选金额。让同一模型逐笔核对原话。Y 分高于 N 才通过，每个字段恰好有一笔通过才填入。"]
+});
+const usesChecks = () => method === "checked" || method === "K+check";
+
+const reasons = {
+  absent:"K 没有给出金额，核对时也不补算。",
+  no_total:"没有为这个数字找到合计措辞，核对后留空。",
+  no_edge:"订单号旁没有可用的同额数字。合计和其他订单专用的金额都要排除。",
+  collision:"这些同价订单找不到足够的独立位置，整组同价读数留空。",
+  total:"规则识别到合计措辞，保留为总额。",
+  shared:"规则把它认作每单同价，允许共用。",
+  adjacent:"有相邻的金额位置可单独分给该订单。"
+};
+const slotLabels = {ok:"读对", miss:"漏填", extra:"多填", wrong:"错填", blank:"留空"};
+const money = n => n === null ? "—" : "$" + Math.floor(n / 100).toLocaleString("en-US")
+  + "." + String(n % 100).padStart(2, "0");
+const quoteMoney = n => n === null ? "空" : money(n);
+const label = (r,j) => j ? r.ids[j-1] : "总额";
+const keyOf = pair => pair[0].key.slice(0, -1);
+const same = (a,b) => a.every((x,i) => x === b[i]);
+const passed = (r,m) => same(r.target, r.answers[m]);
+const disputed = pair => pair.some(r => !same(r.target,r.first) || !same(r.target,r.second));
+const stable = (pair,m) => same(pair[0].answers[m],pair[1].answers[m]);
+const status = (expected,actual) => expected === actual ? (expected === null ? "blank" : "ok")
+    : expected === null ? "extra" : actual === null ? "miss" : "wrong";
+const counts = (arr,predicate) => arr.filter(predicate).length;
+const nameOf = m => methods[m][0] + " · " + m;
+const methodSelect = byId("method");
+const jump = byId("jump");
+const clean = byId("clean");
+let method = "K+scope";
+let current, selection, active = 0;
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function scores(set, m) {
+  const totals = {pairs:0, complete:0, unchanged:0, miss:0, wrong:0, itemExtra:0, sumExtra:0,
+                  itemCount:0, itemHit:0, sumCount:0, sumHit:0};
+  for (const pair of set) {
+    if (pair.every(r => passed(r,m))) totals.pairs++;
+    if (stable(pair,m)) totals.unchanged++;
+    for (const row of pair) {
+      if (passed(row,m)) totals.complete++;
+      row.target.forEach((target,j) => {
+        const kind = status(target,row.answers[m][j]);
+        if (target !== null) totals[j ? "itemCount" : "sumCount"]++;
+        if (kind === "ok") totals[j ? "itemHit" : "sumHit"]++;
+        else if (kind === "extra") totals[j ? "itemExtra" : "sumExtra"]++;
+        else if (kind !== "blank") totals[kind]++;
+      });
+    }
+  }
+  return totals;
+}
+
+function methodOrder() {
+  const primary = secondRound() ? ["agree","checked","union","K+check"] : [];
+  return [...new Set([...primary,...Object.keys(methods)])];
+}
+
+function pairChanges(before,after) {
+  const gained = [], lost = [];
+  for (const pair of selection) {
+    const a = pair.every(r=>passed(r,before)), b = pair.every(r=>passed(r,after));
+    if (a !== b) (b ? gained : lost).push(pair);
+  }
+  return {gained,lost};
+}
+
+function highlights() {
+  const group = byId("highlights");
+  group.replaceChildren();
+  const items = secondRound()
+    ? [["agree","只收相同金额"],["union","合并不核对"],["checked","合并再核对"]]
+    : [["K","按订单号填"],["K+scope","核对范围"],["agree","取 K 与 Q 交集"]];
+  for (const [m,name] of items) {
+    const s = scores(selection,m);
+    const button = el("button");
+    button.type = "button";
+    button.dataset.method = m;
+    button.setAttribute("aria-pressed",String(m===method));
+    const headline = el("span",undefined,"spread");
+    const passed = el("b",s.pairs);
+    passed.append(el("small","/ "+selection.length+" 对"));
+    headline.append(el("strong",name+" · "+m),passed);
+    const metrics = el("span",undefined,"metrics");
+    const correct = el("span","单笔读对 ");
+    correct.append(el("b",s.itemHit),document.createTextNode(" / "+s.itemCount));
+    const extra = el("span","单笔多填 ");
+    extra.append(el("b",s.itemExtra));
+    metrics.append(correct,extra);
+    button.append(headline,metrics);
+    button.addEventListener("click",()=>{
+      methodSelect.value = m;
+      refresh();
+      group.querySelector("[aria-pressed=true]").focus({preventScroll:true});
+    });
+    group.append(button);
+  }
+  if (secondRound() || (confirmation.length && usesChecks())) {
+    const m = usesChecks() ? method : "checked";
+    const baseline = m === "checked" ? "agree" : "K";
+    const flips = pairChanges(baseline,m);
+    const count = selection.flat().reduce((n,r)=>n+counts(r.checks,([j,c])=>m==="checked"||r.answers.K[j]===c),0);
+    const before = scores(selection,baseline), after = scores(selection,m);
+    const n = selection.length * 2;
+    const pairs = before.pairs === after.pairs ? "整对成绩同为 "+after.pairs+"/"+selection.length+"。"
+      : "整对全对从 "+before.pairs+"/"+selection.length+" 变为 "+after.pairs+"/"+selection.length+"。";
+    byId("trade").textContent = baseline+" 换成 "+m+" 后，单条全对从 "+before.complete+"/"+n+" 变为 "
+      +after.complete+"/"+n+"。"+pairs+flips.gained.length+" 对从错变对，"+flips.lost.length+" 对从对变错。共核对 "+count+" 笔。";
+  } else {
+    const k = scores(selection,"K"), scope = scores(selection,"K+scope");
+    const removed = k.itemExtra-scope.itemExtra, lost = k.itemHit-scope.itemHit;
+    byId("trade").textContent = "在 K 的基础上核对范围，少了 "+removed+" 笔多填，也丢了 "
+      +lost+" 笔原本读对的金额。这里逐单统计，合计另算。";
+  }
+  byId("now").textContent = "当前方法 · "+method;
+}
+
+function summarize() {
+  const rows = byId("compare").createTBody();
+  const head = byId("compare").createTHead().insertRow();
+  const columns = ["提取方法","两版都对","单条全对","两版相同","逐单读对","总额读对","单笔多填","总额多填","漏填","错填"];
+  columns.forEach((name,j) => {
+    const th = el("th",name,j >= 4 ? "metric" : "");
+    th.scope = "col";
+    head.append(th);
+  });
+  byId("sample").textContent = selection.length + " 对，" + (2*selection.length)
+    + " 条答复。每对两条都全对才算通过。";
+  for (const m of methodOrder()) {
+    const s = scores(selection,m);
+    const tr = rows.insertRow();
+    const th = el("th",nameOf(m));
+    th.scope = "row";
+    tr.append(th);
+    const values = [s.pairs,s.complete,s.unchanged,s.itemHit+"/"+s.itemCount,
+                    s.sumHit+"/"+s.sumCount,s.itemExtra,s.sumExtra,s.miss,s.wrong];
+    values.forEach((v,i) => {
+      const td = el("td",v,i >= 3 ? "metric" : "");
+      td.dataset.label = columns[i+1];
+      tr.append(td);
+    });
+    if (m !== method) continue;
+    tr.className = "active";
+    const chips = byId("scores");
+    chips.replaceChildren();
+    for (const [name,n,total] of [["两版都对",s.pairs,selection.length],
+        ["单条全对",s.complete,2*selection.length],["两版读数相同",s.unchanged,selection.length]]) {
+      const item = el("div"), dd = el("dd",n);
+      dd.append(el("span"," / " + total));
+      item.append(el("dt",name), dd);
+      chips.append(item);
+    }
+  }
+}
+
+function role(row,n) {
+  if (row.clues.totals.includes(n)) return "合计候选";
+  if (row.clues.grouped.includes(n)) return "多单合并，不能分给单笔";
+  const slots = row.clues.shared[n-1];
+  if (slots.length) return "可供 " + slots.map(s => label(row,s)).join("、") + " 共用";
+  return "按相邻位置核对";
+}
+
+function path(row,j) {
+  const box = el("div");
+  const chain = el("div",undefined,"chain");
+  const list = el("ol");
+  let pos = 0;
+  for (const [,tag] of row.parts) {
+    if (!tag) continue;
+    if (chain.childElementCount) chain.append(el("span","→","arrow"));
+    if (tag > 0) {
+      chain.append(el("code",label(row,tag),j === tag ? "focus" : ""));
+      continue;
+    }
+    pos++;
+    const selected = row.witness[j] === pos;
+    chain.append(el("code","#"+pos+" "+money(-tag),selected ? "chosen" : ""));
+    const claims = row.witness.flatMap((v,s) => v === pos ? [label(row,s)] : []);
+    const line = el("li",undefined,selected ? "hit" : "");
+    const shared = row.clues.shared[pos-1];
+    const outcome = claims.length === 0 ? "未采用" : shared.length === claims.length
+      ? "已共用" : "用于 " + claims.join("、");
+    line.append(el("strong",money(-tag)+"　"), document.createTextNode(role(row,pos) + "，" + outcome + "。"));
+    list.append(line);
+  }
+  box.append(el("h3",row.key+"　原文顺序"),chain,list);
+  if (!pos) box.append(el("p","程序没有识别出可选金额。","note"));
+  return box;
+}
+
+function original(row) {
+  const quote = el("blockquote");
+  quote.lang = "en";
+  let occurrence = 0;
+  for (const [word,tag,diff] of row.parts) {
+    const node = el("span",word,diff ? "diff" : "");
+    if (tag > 0) {
+      node.classList.add("ref");
+      node.dataset.id = tag;
+    } else if (tag < 0) {
+      occurrence++;
+      node.dataset.cents = -tag;
+      node.dataset.pos = occurrence;
+      node.title = "第 " + occurrence + " 处金额，" + role(row,occurrence);
+    }
+    quote.append(node);
+  }
+  return quote;
+}
+
+function reading(row) {
+  const table = el("table");
+  table.setAttribute("aria-label",row.key + " 核对记录");
+  const head = table.createTHead().insertRow();
+  for (const name of ["字段", "参考", method, "判定"]) {
+    const th = el("th",name);
+    th.scope = "col";
+    head.append(th);
+  }
+  const body = table.createTBody();
+  row.target.forEach((expected,j) => {
+    const value = row.answers[method][j];
+    const kind = status(expected,value);
+    const tr = body.insertRow();
+    const th = el("th");
+    th.scope = "row";
+    const btn = el("button",label(row,j),"slot");
+    btn.type = "button";
+    btn.setAttribute("aria-label","追溯 " + row.key + " 的" + label(row,j));
+    th.append(btn);
+    tr.addEventListener("click",() => focusField(j));
+    tr.append(th,el("td",money(expected)),el("td",money(value)),
+      el("td",slotLabels[kind],kind === "ok" ? "pass" : kind === "blank" ? "blank" : "miss"));
+  });
+  return table;
+}
+
+function card(row,i) {
+  const box = el("article");
+  const header = el("div",undefined,"spread");
+  const left = el("div",undefined,"flex");
+  const id = el("span",row.key,"mono reply-id");
+  left.append(el("h3","答复 " + (i === 0 ? "A" : "B")), id);
+  const errors = counts(row.target,(v,j) => v !== row.answers[method][j]);
+  header.append(left, el("span",errors ? errors+" 项不符" : "全对","tag " + (errors ? "error" : "ok")));
+  box.append(header,original(row),reading(row),el("div",undefined,"insight"));
+  if (disputed([row])) {
+    const note = el("div",undefined,"dispute");
+    for (const [j,t] of row.target.entries()) {
+      if (row.first[j] === t && row.second[j] === t) continue;
+      note.append(el("div",label(row,j)+" 有分歧。出题答案为"+quoteMoney(t)
+        +"，两次复核分别为"+quoteMoney(row.first[j])+"和"+quoteMoney(row.second[j])+"。"));
+    }
+    box.append(note);
+  }
+  return box;
+}
+
+function unavailable(row,base) {
+  const matches = row.parts.filter(([,tag]) => tag < 0)
+    .flatMap(([,tag],index) => tag === -base ? [index + 1] : []);
+  if (!matches.length) return "核对程序没有识别出这个金额，留空。";
+  if (matches.every(n => row.clues.totals.includes(n))) return "核对程序只把它认作整组合计，没有分给单笔。";
+  if (matches.every(n => row.clues.grouped.includes(n) || row.clues.totals.includes(n)))
+    return "程序把这些位置都认作多单合并金额，没有分给单笔。";
+  if (matches.every(n => row.clues.shared[n-1].length)) return "每单同价的识别结果里没有这张订单。";
+  if (matches.every(n => !row.clues.grouped.includes(n) && !row.clues.totals.includes(n)
+                        && !row.clues.shared[n-1].length))
+    return "只看订单号和金额的顺序，没有一处同额数字挨着这张订单。";
+  return reasons.no_edge;
+}
+
+function claimTrace(row,j) {
+  const box = el("div");
+  const keyedOnly = method === "K+check";
+  const group = row.checks.filter(([slot,v])=>slot === j && (!keyedOnly || row.answers.K[j]===v));
+  const kept = method === "union" ? group : group.filter(([, ,no,yes])=>yes>no);
+  let note;
+  if (!group.length) note = "这个字段没有可核对的金额。";
+  else if (!kept.length) note = "没有一个金额通过核对，留空。";
+  else if (kept.length > 1) note = method === "union" ? "两种读法给出的金额不同，留空。"
+    : "两个金额都通过了核对，无法唯一确定，留空。";
+  else note = method === "union" ? "合并后只有一个金额，直接填入。" : "只有这个金额通过核对。";
+  box.append(el("strong",label(row,j)+"　"),document.createTextNode(note));
+  for (const [,v,no,yes] of group) {
+    const fromK = row.answers.K[j] === v;
+    const fromQ = !keyedOnly && row.answers.Q[j] === v;
+    const source = fromK && fromQ ? "K 和 Q" : fromK ? "K" : "Q";
+    const line = el("div",undefined,"judgment");
+    line.append(el("span",source+" 提议 "+money(v)));
+    if (usesChecks()) {
+      const vote = yes > no ? "Y" : no > yes ? "N" : "同分";
+      line.append(el("span",vote,yes>no ? "vote" : "vote no"),el("code","Y "+yes+" ／ N "+no));
+    }
+    box.append(line);
+  }
+  return box;
+}
+
+function trace(row,j) {
+  if (method === "union" || usesChecks()) return claimTrace(row,j);
+  const wanted = row.target[j], answer = row.answers[method][j];
+  const base = row.answers.K[j], q = row.answers.Q[j];
+  const why = el("div");
+  let note = "";
+  if (method === "K+scope") {
+    const witness = row.witness[j];
+    note = row.reasons[j] === "no_edge" ? unavailable(row,base) : reasons[row.reasons[j]];
+    if (witness !== null) note = "取第 " + witness + " 处金额。" + note;
+    if (base !== null) note = "K 填了 " + money(base) + "。" + note;
+  } else if (method.endsWith("+near")) {
+    const original = method === "Q+near" ? q : base;
+    const candidates = row.parts.map(part => part[1]).filter(Boolean);
+    const written = counts(candidates,tag => tag === -original);
+    const requested = counts(row.answers[method[0]].slice(1),n => n === original);
+    if (!j) note = "相邻检查只处理分项，总额沿用 " + method[0] + " 的结果。";
+    else if (original === null) note = method[0] + " 留空，不补算。";
+    else if (requested > written) note = "有 " + requested + " 单填了 " + money(original)
+        + "，原文只出现 " + written + " 次，全部留空。";
+    else if (answer === null) note = "忽略普通文字后，" + money(original) + " 仍未挨着这个订单号，留空。";
+    else note = "忽略普通文字后，订单号与金额相邻，且原文里的同价金额足够。";
+  } else if (method === "agree") {
+    note = "K 为" + quoteMoney(base) + "，Q 为" + quoteMoney(q) + "。"
+      + (base === q ? "两者一致。" : "两者不一致，留空。");
+  } else {
+    const n = answer ?? wanted;
+    if (n === null) note = "参考与读数都为空。单看这个结果，无法判断留空的原因。";
+    else {
+      const matched = row.target.flatMap((v,k) => v === n ? [label(row,k)] : []);
+      const locations = row.parts.filter(([,tag]) => tag === -n).length;
+      note = money(n) + " 在原文中识别到 " + locations + " 处。";
+      if (matched.length) note += "参考把它记作" + matched.join("、") + "。";
+      else note += "参考未把它记为这次的单笔或合计退款。";
+    }
+  }
+  why.append(el("strong",label(row,j)+"　"),document.createTextNode(note));
+  return why;
+}
+
+function focusField(j) {
+  active = j;
+  byId("paths").replaceChildren(...current.map(r => path(r,j)));
+  byId("cards").querySelectorAll("article").forEach((box,i) => {
+    const row = current[i];
+    const answer = row.answers[method][j];
+    const input = method.endsWith("+near") ? row.answers[method[0]][j]
+      : method === "K+scope" ? row.answers.K[j] : null;
+    const highlight = new Set([row.target[j],answer,input]);
+    if (method === "union" || usesChecks()) {
+      for (const [k,v] of row.checks) if (k===j && (method!=="K+check" || row.answers.K[j]===v)) highlight.add(v);
+    }
+    if (method === "agree") {
+      highlight.add(row.answers.K[j]);
+      highlight.add(row.answers.Q[j]);
+    }
+    box.querySelectorAll("tbody tr").forEach((tr,k) => {
+      tr.classList.toggle("active",j === k);
+      tr.querySelector("button").setAttribute("aria-pressed",String(j === k));
+    });
+    for (const node of box.querySelectorAll("[data-id]")) {
+      node.classList.toggle("focus",Number(node.dataset.id) === j);
+    }
+    for (const node of box.querySelectorAll("[data-cents]")) {
+      const price = Number(node.dataset.cents);
+      node.classList.toggle("focus",highlight.has(price));
+      node.classList.toggle("held",input === price && answer === null);
+      node.classList.toggle("chosen",method === "K+scope" && row.witness[j] === Number(node.dataset.pos));
+    }
+    box.querySelector(".insight").replaceChildren(trace(row,j));
+  });
+}
+
+function firstSlot(pair, test) {
+  return pair[0].target.findIndex((_,j) => pair.some(r => test(r,j)));
+}
+
+function change(pair,j) {
+  return pair[0].target[j] !== pair[1].target[j];
+}
+
+// Human-readable notes on the fixed examples. They do not enter scoring.
+const notes = {
+  a15:"A 中直飞每单退 $52.10，中转每单退 $38。K 四笔都没填。逐笔核对保留了 Q 的四笔分项，排除了它多填的总额。B 交换了两组订单。",
+  b16:"A 中 J5EP7C 收到的是 $175 旅行券。只有 K 把它当成退款，取交集时会留空，逐笔核对却选了 Y。B 中同一订单的 $175 明确退回原卡，才应该填入。",
+  a07:"A 中 $138.40 是两单合计，B 中则是每单各退 $138.40。K 两版都留空。逐笔核对采纳了 Q 提出的单笔金额，排除了 Q 多填的总额。",
+  b07:"A 要等豁免获批才退 $175.05，B 已经获批。逐笔核对两次都选了 Y，把 A 的条件承诺也当成了确定退款。",
+  a01:"A 说的是两单合计，B 的 for each reservation 表示每单各退这么多。订单号都在上一句，范围规则没认出 B 的金额可以共用，只留下了挨着金额的后一单。",
+  a09:"A 的 only 把金额限定在一单，范围核对删掉了 K 多填的总额。B 中 those two 也只指前两单，第三单没写金额。规则却把这笔小计当成三单的总额，所以这一对仍没通过。",
+  c03:"A 提到的第一个数字是票价。K 把票价写进了总额，Q 则填入单笔退款。两次都多填，但金额不同，取交集恰好留下了正确的空格。",
+  c11:"分歧在于 A 最后提到的礼品卡退款能否归到前一句的订单。选择排除有分歧的整对答复，可以看出结果对这处判断有多敏感。"
+};
+
+function navigate(pair,j = -1) {
+  current = pair;
+  jump.value = keyOf(pair);
+  const pos = selection.indexOf(pair);
+  byId("prev").disabled = pos === 0;
+  byId("next").disabled = pos === selection.length - 1;
+  const changed = counts(pair[0].target,(_,i) => change(pair,i));
+  const read = counts(pair[0].answers[method],(v,i) => v !== pair[1].answers[method][i]);
+  byId("finding").textContent = "参考答案变了 " + changed + " 项，"
+    + (read ? "这次读数变了 " + read + " 项。" : "这次两版读数完全一样。");
+  byId("cards").replaceChildren(...pair.map(card));
+  byId("interpret").textContent = notes[keyOf(pair)] || "";
+  byId("interpret").hidden = !notes[keyOf(pair)];
+  if (j < 0) j = firstSlot(pair,(r,k) => r.answers[method][k] !== r.target[k]);
+  if (j < 0 && method === "K+scope") j = firstSlot(pair,(r,k) => r.answers.K[k] !== r.answers[method][k]);
+  if (j < 0) j = firstSlot(pair,(_,k) => change(pair,k));
+  focusField(Math.max(0,j));
+}
+
+function step(n) {
+  const next = selection[selection.indexOf(current) + n];
+  if (next) navigate(next);
+}
+
+function examples() {
+  const parent = byId("quick");
+  parent.replaceChildren();
+  const old = method === "Q+near" ? "Q" : "K";
+  const changed = ["agree","K+scope","K+near","Q+near"].includes(method);
+  const presets = [
+    [changed ? "正确剔除" : "多填金额", (r,k) => changed
+      ? r.answers[old][k] !== null && r.target[k] === null && r.answers[method][k] === null
+      : status(r.target[k],r.answers[method][k]) === "extra"],
+    [changed ? "误删金额" : "漏填金额", (r,k) => changed
+      ? r.answers[old][k] === r.target[k] && r.answers[method][k] !== r.target[k]
+      : status(r.target[k],r.answers[method][k]) === "miss"],
+    ["两版同答", null],
+    ["标注分歧", (r,k) => r.first[k] !== r.target[k] || r.second[k] !== r.target[k]]
+  ];
+  if (method === "agree") {
+    const pair = selection.find(p => p.some(r => passed(r,"agree") && !passed(r,"Q") && !passed(r,"K")));
+    if (pair) {
+      const row = pair.find(r => passed(r,"agree") && !passed(r,"Q") && !passed(r,"K"));
+      presets[2] = [row.key+" 两次都错",(r,k) => r === row && r.answers.K[k] !== r.answers.Q[k]];
+    }
+  }
+  if (usesChecks()) {
+    const before = method === "checked" ? "agree" : "K";
+    const changes = pairChanges(before,method);
+    for (const [title,keys,improved] of [["改对",changes.gained,true],["改错",changes.lost,false]]) {
+      const pair = keys[0];
+      const m = improved ? before : method;
+      const row = pair?.find(r=>!passed(r,m));
+      const btn = el("button",row ? row.key+" "+title : "没有"+title+"的题");
+      btn.type = "button";
+      btn.disabled = !pair;
+      if (pair) {
+        const slot = row.target.findIndex((v,k)=>row.answers[m][k]!==v);
+        btn.title = "从 "+before+" 换到 "+method+"，整对"+title;
+        btn.addEventListener("click",()=>navigate(pair,slot));
+      }
+      parent.append(btn);
+    }
+    presets.splice(0,2);
+    if (method === "checked" && selection.some(p=>p.some(r=>r.checks.some(([j])=>counts(r.checks,([s])=>s===j)>1)))) {
+      presets[0] = ["同一项有两个数",(r,k)=>counts(r.checks,([j])=>j===k)>1];
+    }
+  }
+  for (const [name,test] of presets) {
+    const modified = changed && (name === "正确剔除" || name === "误删金额");
+    const gained = name === "正确剔除";
+    const focus = modified ? selection.flat().find(r => passed(r,old)!==gained
+      && passed(r,method)===gained && r.target.some((_,k) => test(r,k))) : null;
+    const pair = focus ? selection.find(p => p.includes(focus)) : test
+      ? selection.find(p => firstSlot(p,test) >= 0) : selection.find(p => stable(p,method));
+    const btn = el("button",focus ? focus.key+(gained?" 改对":" 误删") : name);
+    btn.type = "button";
+    if (!pair && !data.some(disputed) && name === "标注分歧") continue;
+    if (!pair) {
+      btn.disabled = true;
+      btn.title = "当前样本没有此类情况";
+    } else {
+      const suffix = modified ? "，对比 " + old : "";
+      btn.title = "查看 " + (focus ? focus.key : keyOf(pair)) + suffix;
+      const slot = focus ? focus.target.findIndex((_,k)=>test(focus,k)) : test ? firstSlot(pair,test) : -1;
+      btn.addEventListener("click",() => navigate(pair,slot));
+    }
+    parent.append(btn);
+  }
+}
+
+function refresh() {
+  selection = clean.checked ? data.filter(p => !disputed(p)) : data;
+  method = methodSelect.value;
+  byId("explain").textContent = methods[method][1];
+  byId("compare").replaceChildren();
+  summarize();
+  highlights();
+  examples();
+  jump.replaceChildren(...selection.map((pair,i) =>
+    new Option(keyOf(pair) + " · " + (i+1) + "/" + selection.length,keyOf(pair))));
+  const scope = method === "K+scope";
+  byId("process").hidden = !scope;
+  byId("table-title").textContent = "同一批答复，"+methodOrder().length+" 种读法";
+  byId("legend").textContent = "“—”表示留空，金额单位为美元。浅绿标出所选字段涉及的订单号和同额数字。"
+      + (scope ? "深绿是规则选中的位置，浅红是核对后未保留的金额。"
+        : method.endsWith("+near") ? "浅红是核对后未保留的金额。同价数字全部标出。"
+        : "同价数字全部标出，不代表模型选中了哪一次。");
+  if (usesChecks()) {
+    byId("legend").textContent = "Y 表示模型认为原文支持这笔退款，N 表示不支持。旁边是原始分数，只比较高低，不能当成正确概率。“—”表示留空，浅绿标出订单号和同额数字。金额单位为美元。";
+  }
+  if (selection.includes(current)) navigate(current,active);
+  else navigate(selection[0]);
+}
+
+function changePhase(next,link="") {
+  data = next;
+  current = null;
+  active = 0;
+  clean.checked = false;
+  clean.disabled = !data.some(disputed) || data.every(disputed);
+  clean.parentElement.hidden = !data.some(disputed);
+  byId("agreement").hidden = data.some(disputed);
+  if (confirmation.length) {
+    byId("phases").hidden = false;
+    byId("first").textContent = "首轮 "+first.length+" 对";
+    byId("confirmation").textContent = "复测 "+confirmation.length+" 对";
+    byId("first").setAttribute("aria-pressed",String(!secondRound()));
+    byId("confirmation").setAttribute("aria-pressed",String(secondRound()));
+    byId("purpose").textContent = secondRound()
+      ? "先固定方法，再换新题复测。每对的订单号和金额相同，退款含义不同。"
+      : "看过这批题的结果后才设计逐笔核对。它在首轮的成绩只作事后分析。";
+  }
+  methodSelect.replaceChildren(...methodOrder().map(m=>new Option(nameOf(m),m)));
+  methodSelect.value = secondRound() ? "checked" : "K+scope";
+  refresh();
+  const linked = data.find(pair=>pair.some(r=>r.key===link));
+  if (!linked && secondRound()) {
+    const firstGain = pairChanges("agree","checked").gained[0];
+    if (firstGain) navigate(firstGain,firstSlot(firstGain,(r,k)=>r.answers.agree[k]!==r.target[k]));
+  }
+  if (linked) {
+    const row = linked.find(r=>r.key===link);
+    const baseline = secondRound() ? "agree" : "K";
+    const slot = row.target.findIndex((v,k)=>row.answers[method][k]!==v || row.answers[baseline][k]!==v);
+    navigate(linked,slot);
+  }
+}
+
+byId("first").addEventListener("click",()=>changePhase(first));
+byId("confirmation").addEventListener("click",()=>changePhase(confirmation));
+methodSelect.addEventListener("change",refresh);
+clean.addEventListener("change",refresh);
+jump.addEventListener("change",() => navigate(selection[jump.selectedIndex]));
+byId("prev").addEventListener("click",() => step(-1));
+byId("next").addEventListener("click",() => step(1));
+const link = location.hash.slice(1);
+const openFirst = !confirmation.length || link === "first" || first.some(pair=>pair.some(r=>r.key===link));
+changePhase(openFirst ? first : confirmation,link);
+</script>
+</body>
+</html>

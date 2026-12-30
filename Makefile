@@ -1,12 +1,12 @@
 .PHONY: test restore verify verify-v1 demo oracle workbench build evidence package
 PYTHON ?= python3
-test:
+test: restore
 	$(PYTHON) -m pytest -q
 restore:
 	$(PYTHON) scripts/restore_evidence.py
 verify: restore
 	PYTHONPATH=src $(PYTHON) scripts/verify_release.py
-verify-v1:
+verify-v1: restore
 	PYTHONPATH=src $(PYTHON) scripts/verify_release.py --v1-only
 demo:
 	PYTHONPATH=src $(PYTHON) -m evalanchor demo --output runs/demo

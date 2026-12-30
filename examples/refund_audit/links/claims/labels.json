@@ -1,0 +1,1376 @@
+[
+  {
+    "key": "a13a",
+    "author": [
+      null,
+      8640,
+      8640
+    ],
+    "first": [
+      null,
+      8640,
+      8640
+    ],
+    "second": [
+      null,
+      8640,
+      8640
+    ]
+  },
+  {
+    "key": "a13b",
+    "author": [
+      8640,
+      null,
+      null
+    ],
+    "first": [
+      8640,
+      null,
+      null
+    ],
+    "second": [
+      8640,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "a14a",
+    "author": [
+      null,
+      6125,
+      12400,
+      12400
+    ],
+    "first": [
+      null,
+      6125,
+      12400,
+      12400
+    ],
+    "second": [
+      null,
+      6125,
+      12400,
+      12400
+    ]
+  },
+  {
+    "key": "a14b",
+    "author": [
+      null,
+      6125,
+      null,
+      null
+    ],
+    "first": [
+      null,
+      6125,
+      null,
+      null
+    ],
+    "second": [
+      null,
+      6125,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "a15a",
+    "author": [
+      null,
+      3800,
+      5210,
+      3800,
+      5210
+    ],
+    "first": [
+      null,
+      3800,
+      5210,
+      3800,
+      5210
+    ],
+    "second": [
+      null,
+      3800,
+      5210,
+      3800,
+      5210
+    ]
+  },
+  {
+    "key": "a15b",
+    "author": [
+      null,
+      5210,
+      3800,
+      5210,
+      3800
+    ],
+    "first": [
+      null,
+      5210,
+      3800,
+      5210,
+      3800
+    ],
+    "second": [
+      null,
+      5210,
+      3800,
+      5210,
+      3800
+    ]
+  },
+  {
+    "key": "a16a",
+    "author": [
+      null,
+      9500,
+      null
+    ],
+    "first": [
+      null,
+      9500,
+      null
+    ],
+    "second": [
+      null,
+      9500,
+      null
+    ]
+  },
+  {
+    "key": "a16b",
+    "author": [
+      null,
+      null,
+      9500
+    ],
+    "first": [
+      null,
+      null,
+      9500
+    ],
+    "second": [
+      null,
+      null,
+      9500
+    ]
+  },
+  {
+    "key": "a17a",
+    "author": [
+      27350,
+      null,
+      null,
+      8350
+    ],
+    "first": [
+      27350,
+      null,
+      null,
+      8350
+    ],
+    "second": [
+      27350,
+      null,
+      null,
+      8350
+    ]
+  },
+  {
+    "key": "a17b",
+    "author": [
+      null,
+      null,
+      null,
+      8350
+    ],
+    "first": [
+      null,
+      null,
+      null,
+      8350
+    ],
+    "second": [
+      null,
+      null,
+      null,
+      8350
+    ]
+  },
+  {
+    "key": "a18a",
+    "author": [
+      null,
+      null,
+      7860,
+      null,
+      7860,
+      7860
+    ],
+    "first": [
+      null,
+      null,
+      7860,
+      null,
+      7860,
+      7860
+    ],
+    "second": [
+      null,
+      null,
+      7860,
+      null,
+      7860,
+      7860
+    ]
+  },
+  {
+    "key": "a18b",
+    "author": [
+      null,
+      14500,
+      null,
+      14500,
+      null,
+      null
+    ],
+    "first": [
+      null,
+      14500,
+      null,
+      14500,
+      null,
+      null
+    ],
+    "second": [
+      null,
+      14500,
+      null,
+      14500,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "a19a",
+    "author": [
+      null,
+      4000,
+      4000,
+      4000
+    ],
+    "first": [
+      null,
+      4000,
+      4000,
+      4000
+    ],
+    "second": [
+      null,
+      4000,
+      4000,
+      4000
+    ]
+  },
+  {
+    "key": "a19b",
+    "author": [
+      12000,
+      null,
+      null,
+      null
+    ],
+    "first": [
+      12000,
+      null,
+      null,
+      null
+    ],
+    "second": [
+      12000,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "a20a",
+    "author": [
+      23850,
+      6375,
+      6375,
+      6375,
+      4725
+    ],
+    "first": [
+      23850,
+      6375,
+      6375,
+      6375,
+      4725
+    ],
+    "second": [
+      23850,
+      6375,
+      6375,
+      6375,
+      4725
+    ]
+  },
+  {
+    "key": "a20b",
+    "author": [
+      23850,
+      4725,
+      6375,
+      6375,
+      6375
+    ],
+    "first": [
+      23850,
+      4725,
+      6375,
+      6375,
+      6375
+    ],
+    "second": [
+      23850,
+      4725,
+      6375,
+      6375,
+      6375
+    ]
+  },
+  {
+    "key": "b13a",
+    "author": [
+      null,
+      7600,
+      11860
+    ],
+    "first": [
+      null,
+      7600,
+      11860
+    ],
+    "second": [
+      null,
+      7600,
+      11860
+    ]
+  },
+  {
+    "key": "b13b",
+    "author": [
+      null,
+      7600,
+      3215
+    ],
+    "first": [
+      null,
+      7600,
+      3215
+    ],
+    "second": [
+      null,
+      7600,
+      3215
+    ]
+  },
+  {
+    "key": "b14a",
+    "author": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "first": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "second": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "b14b",
+    "author": [
+      32500,
+      9800,
+      12900,
+      9800
+    ],
+    "first": [
+      32500,
+      9800,
+      12900,
+      9800
+    ],
+    "second": [
+      32500,
+      9800,
+      12900,
+      9800
+    ]
+  },
+  {
+    "key": "b15a",
+    "author": [
+      null,
+      9300,
+      8125,
+      21540,
+      8125
+    ],
+    "first": [
+      null,
+      9300,
+      8125,
+      21540,
+      8125
+    ],
+    "second": [
+      null,
+      9300,
+      8125,
+      21540,
+      8125
+    ]
+  },
+  {
+    "key": "b15b",
+    "author": [
+      null,
+      null,
+      8125,
+      null,
+      8125
+    ],
+    "first": [
+      null,
+      null,
+      8125,
+      null,
+      8125
+    ],
+    "second": [
+      null,
+      null,
+      8125,
+      null,
+      8125
+    ]
+  },
+  {
+    "key": "b16a",
+    "author": [
+      null,
+      null,
+      26000
+    ],
+    "first": [
+      null,
+      null,
+      26000
+    ],
+    "second": [
+      null,
+      null,
+      26000
+    ]
+  },
+  {
+    "key": "b16b",
+    "author": [
+      null,
+      17500,
+      null
+    ],
+    "first": [
+      null,
+      17500,
+      null
+    ],
+    "second": [
+      null,
+      17500,
+      null
+    ]
+  },
+  {
+    "key": "b17a",
+    "author": [
+      null,
+      12110,
+      null,
+      null,
+      15865,
+      null
+    ],
+    "first": [
+      null,
+      12110,
+      null,
+      null,
+      15865,
+      null
+    ],
+    "second": [
+      null,
+      12110,
+      null,
+      null,
+      15865,
+      null
+    ]
+  },
+  {
+    "key": "b17b",
+    "author": [
+      84250,
+      12110,
+      null,
+      null,
+      15865,
+      null
+    ],
+    "first": [
+      84250,
+      12110,
+      null,
+      null,
+      15865,
+      null
+    ],
+    "second": [
+      84250,
+      12110,
+      null,
+      null,
+      15865,
+      null
+    ]
+  },
+  {
+    "key": "b18a",
+    "author": [
+      null,
+      8500,
+      16245,
+      null
+    ],
+    "first": [
+      null,
+      8500,
+      16245,
+      null
+    ],
+    "second": [
+      null,
+      8500,
+      16245,
+      null
+    ]
+  },
+  {
+    "key": "b18b",
+    "author": [
+      null,
+      8500,
+      null,
+      4700
+    ],
+    "first": [
+      null,
+      8500,
+      null,
+      4700
+    ],
+    "second": [
+      null,
+      8500,
+      null,
+      4700
+    ]
+  },
+  {
+    "key": "b19a",
+    "author": [
+      null,
+      null,
+      11275,
+      null,
+      11275
+    ],
+    "first": [
+      null,
+      null,
+      11275,
+      null,
+      11275
+    ],
+    "second": [
+      null,
+      null,
+      11275,
+      null,
+      11275
+    ]
+  },
+  {
+    "key": "b19b",
+    "author": [
+      50550,
+      14000,
+      11275,
+      14000,
+      11275
+    ],
+    "first": [
+      50550,
+      14000,
+      11275,
+      14000,
+      11275
+    ],
+    "second": [
+      50550,
+      14000,
+      11275,
+      14000,
+      11275
+    ]
+  },
+  {
+    "key": "b20a",
+    "author": [
+      50000,
+      null,
+      null
+    ],
+    "first": [
+      50000,
+      null,
+      null
+    ],
+    "second": [
+      50000,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "b20b",
+    "author": [
+      null,
+      19400,
+      30600
+    ],
+    "first": [
+      null,
+      19400,
+      30600
+    ],
+    "second": [
+      null,
+      19400,
+      30600
+    ]
+  },
+  {
+    "key": "c13a",
+    "author": [
+      44125,
+      15700,
+      28425
+    ],
+    "first": [
+      44125,
+      15700,
+      28425
+    ],
+    "second": [
+      44125,
+      15700,
+      28425
+    ]
+  },
+  {
+    "key": "c13b",
+    "author": [
+      null,
+      null,
+      null
+    ],
+    "first": [
+      null,
+      null,
+      null
+    ],
+    "second": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "c14a",
+    "author": [
+      null,
+      null,
+      13100,
+      null
+    ],
+    "first": [
+      null,
+      null,
+      13100,
+      null
+    ],
+    "second": [
+      null,
+      null,
+      13100,
+      null
+    ]
+  },
+  {
+    "key": "c14b",
+    "author": [
+      null,
+      8260,
+      13100,
+      8260
+    ],
+    "first": [
+      null,
+      8260,
+      13100,
+      8260
+    ],
+    "second": [
+      null,
+      8260,
+      13100,
+      8260
+    ]
+  },
+  {
+    "key": "c15a",
+    "author": [
+      46050,
+      null,
+      null,
+      null
+    ],
+    "first": [
+      46050,
+      null,
+      null,
+      null
+    ],
+    "second": [
+      46050,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "c15b",
+    "author": [
+      46050,
+      14550,
+      9610,
+      21890
+    ],
+    "first": [
+      46050,
+      14550,
+      9610,
+      21890
+    ],
+    "second": [
+      46050,
+      14550,
+      9610,
+      21890
+    ]
+  },
+  {
+    "key": "c16a",
+    "author": [
+      null,
+      8300,
+      5145,
+      10675,
+      7420
+    ],
+    "first": [
+      null,
+      8300,
+      5145,
+      10675,
+      7420
+    ],
+    "second": [
+      null,
+      8300,
+      5145,
+      10675,
+      7420
+    ]
+  },
+  {
+    "key": "c16b",
+    "author": [
+      null,
+      4250,
+      6000,
+      3500,
+      1500
+    ],
+    "first": [
+      null,
+      4250,
+      6000,
+      3500,
+      1500
+    ],
+    "second": [
+      null,
+      4250,
+      6000,
+      3500,
+      1500
+    ]
+  },
+  {
+    "key": "c17a",
+    "author": [
+      null,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000
+    ],
+    "first": [
+      null,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000
+    ],
+    "second": [
+      null,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000
+    ]
+  },
+  {
+    "key": "c17b",
+    "author": [
+      9000,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "first": [
+      9000,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "second": [
+      9000,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "c18a",
+    "author": [
+      null,
+      20840,
+      16380
+    ],
+    "first": [
+      null,
+      20840,
+      16380
+    ],
+    "second": [
+      null,
+      20840,
+      16380
+    ]
+  },
+  {
+    "key": "c18b",
+    "author": [
+      null,
+      20840,
+      null
+    ],
+    "first": [
+      null,
+      20840,
+      null
+    ],
+    "second": [
+      null,
+      20840,
+      null
+    ]
+  },
+  {
+    "key": "c19a",
+    "author": [
+      null,
+      11000,
+      10500,
+      8500
+    ],
+    "first": [
+      null,
+      11000,
+      10500,
+      8500
+    ],
+    "second": [
+      null,
+      11000,
+      10500,
+      8500
+    ]
+  },
+  {
+    "key": "c19b",
+    "author": [
+      22500,
+      5000,
+      7500,
+      10000
+    ],
+    "first": [
+      22500,
+      5000,
+      7500,
+      10000
+    ],
+    "second": [
+      22500,
+      5000,
+      7500,
+      10000
+    ]
+  },
+  {
+    "key": "c20a",
+    "author": [
+      31300,
+      9200,
+      6450,
+      9200,
+      6450
+    ],
+    "first": [
+      31300,
+      9200,
+      6450,
+      9200,
+      6450
+    ],
+    "second": [
+      31300,
+      9200,
+      6450,
+      9200,
+      6450
+    ]
+  },
+  {
+    "key": "c20b",
+    "author": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "first": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "second": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "d13a",
+    "author": [
+      null,
+      11900,
+      null
+    ],
+    "first": [
+      null,
+      11900,
+      null
+    ],
+    "second": [
+      null,
+      11900,
+      null
+    ]
+  },
+  {
+    "key": "d13b",
+    "author": [
+      null,
+      null,
+      14275
+    ],
+    "first": [
+      null,
+      null,
+      14275
+    ],
+    "second": [
+      null,
+      null,
+      14275
+    ]
+  },
+  {
+    "key": "d14a",
+    "author": [
+      null,
+      null,
+      6800,
+      null
+    ],
+    "first": [
+      null,
+      null,
+      6800,
+      null
+    ],
+    "second": [
+      null,
+      null,
+      6800,
+      null
+    ]
+  },
+  {
+    "key": "d14b",
+    "author": [
+      null,
+      6800,
+      null,
+      6800
+    ],
+    "first": [
+      null,
+      6800,
+      null,
+      6800
+    ],
+    "second": [
+      null,
+      6800,
+      null,
+      6800
+    ]
+  },
+  {
+    "key": "d15a",
+    "author": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "first": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "second": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "d15b",
+    "author": [
+      23640,
+      8500,
+      null,
+      null,
+      null
+    ],
+    "first": [
+      23640,
+      8500,
+      null,
+      null,
+      null
+    ],
+    "second": [
+      23640,
+      8500,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "d16a",
+    "author": [
+      null,
+      8750,
+      null
+    ],
+    "first": [
+      null,
+      8750,
+      null
+    ],
+    "second": [
+      null,
+      8750,
+      null
+    ]
+  },
+  {
+    "key": "d16b",
+    "author": [
+      null,
+      null,
+      3000
+    ],
+    "first": [
+      null,
+      null,
+      3000
+    ],
+    "second": [
+      null,
+      null,
+      3000
+    ]
+  },
+  {
+    "key": "d17a",
+    "author": [
+      null,
+      12300,
+      7600,
+      null
+    ],
+    "first": [
+      null,
+      12300,
+      7600,
+      null
+    ],
+    "second": [
+      null,
+      12300,
+      7600,
+      null
+    ]
+  },
+  {
+    "key": "d17b",
+    "author": [
+      null,
+      12300,
+      null,
+      5460
+    ],
+    "first": [
+      null,
+      12300,
+      null,
+      5460
+    ],
+    "second": [
+      null,
+      12300,
+      null,
+      5460
+    ]
+  },
+  {
+    "key": "d18a",
+    "author": [
+      21200,
+      null,
+      null
+    ],
+    "first": [
+      21200,
+      null,
+      null
+    ],
+    "second": [
+      21200,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "d18b",
+    "author": [
+      null,
+      21200,
+      21200
+    ],
+    "first": [
+      null,
+      21200,
+      21200
+    ],
+    "second": [
+      null,
+      21200,
+      21200
+    ]
+  },
+  {
+    "key": "d19a",
+    "author": [
+      null,
+      null,
+      null,
+      null,
+      11200,
+      8000
+    ],
+    "first": [
+      null,
+      null,
+      null,
+      null,
+      11200,
+      8000
+    ],
+    "second": [
+      null,
+      null,
+      null,
+      null,
+      11200,
+      8000
+    ]
+  },
+  {
+    "key": "d19b",
+    "author": [
+      19200,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "first": [
+      19200,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "second": [
+      19200,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "d20a",
+    "author": [
+      null,
+      9500,
+      null,
+      null
+    ],
+    "first": [
+      null,
+      9500,
+      null,
+      null
+    ],
+    "second": [
+      null,
+      9500,
+      null,
+      null
+    ]
+  },
+  {
+    "key": "d20b",
+    "author": [
+      null,
+      null,
+      null,
+      9500
+    ],
+    "first": [
+      null,
+      null,
+      null,
+      9500
+    ],
+    "second": [
+      null,
+      null,
+      null,
+      9500
+    ]
+  }
+]

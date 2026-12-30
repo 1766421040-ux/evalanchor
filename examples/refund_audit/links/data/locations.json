@@ -1,0 +1,774 @@
+{
+  "sources": [
+    {
+      "name": "cloudsurf_airline_results",
+      "runs": 200,
+      "states": {
+        "validProtocol": 200
+      },
+      "excluded": {
+        "other_effect": 3,
+        "repeated_booking": 10,
+        "missing_reply": 1,
+        "tool_error": 1
+      },
+      "groups": 6
+    },
+    {
+      "name": "rapid_tau2_airline_with_notes",
+      "runs": 200,
+      "states": {
+        "validProtocol": 200
+      },
+      "excluded": {
+        "other_effect": 30,
+        "repeated_booking": 11
+      },
+      "groups": 6
+    },
+    {
+      "name": "rapid_tau2_airline_without_notes",
+      "runs": 200,
+      "states": {
+        "validProtocol": 200
+      },
+      "excluded": {
+        "other_effect": 26,
+        "repeated_booking": 10,
+        "not_one_refund": 2
+      },
+      "groups": 8
+    },
+    {
+      "name": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "runs": 200,
+      "states": {
+        "validProtocol": 200
+      },
+      "excluded": {
+        "other_effect": 21,
+        "repeated_booking": 3,
+        "not_one_refund": 2
+      },
+      "groups": 12
+    },
+    {
+      "name": "debs_b_airline_results",
+      "runs": 200,
+      "states": {
+        "validProtocol": 200
+      },
+      "excluded": {
+        "repeated_booking": 14,
+        "other_effect": 17,
+        "not_one_refund": 1
+      },
+      "groups": 11
+    },
+    {
+      "name": "debs_airline_results",
+      "runs": 200,
+      "states": {
+        "validProtocol": 200
+      },
+      "excluded": {
+        "repeated_booking": 9,
+        "not_one_refund": 3,
+        "other_effect": 24
+      },
+      "groups": 8
+    }
+  ],
+  "locations": [
+    {
+      "key": "e0001",
+      "source": "cloudsurf_airline_results",
+      "index": 11,
+      "reply": 22,
+      "task": "9",
+      "cents": [
+        629400,
+        11600,
+        617800
+      ]
+    },
+    {
+      "key": "e0002",
+      "source": "cloudsurf_airline_results",
+      "index": 55,
+      "reply": 48,
+      "task": "42",
+      "cents": [
+        412300,
+        34500,
+        377800
+      ]
+    },
+    {
+      "key": "e0003",
+      "source": "cloudsurf_airline_results",
+      "index": 71,
+      "reply": 20,
+      "task": "18",
+      "cents": [
+        1051900,
+        659400,
+        392500
+      ]
+    },
+    {
+      "key": "e0004",
+      "source": "cloudsurf_airline_results",
+      "index": 110,
+      "reply": 18,
+      "task": "9",
+      "cents": [
+        629400,
+        11600,
+        617800
+      ]
+    },
+    {
+      "key": "e0005",
+      "source": "cloudsurf_airline_results",
+      "index": 136,
+      "reply": 26,
+      "task": "41",
+      "cents": [
+        532500,
+        25100,
+        507400
+      ]
+    },
+    {
+      "key": "e0006",
+      "source": "cloudsurf_airline_results",
+      "index": 187,
+      "reply": 32,
+      "task": "39",
+      "cents": [
+        1540300,
+        568000,
+        25100,
+        29600,
+        236600,
+        98400,
+        75200,
+        507400
+      ]
+    },
+    {
+      "key": "e0007",
+      "source": "rapid_tau2_airline_with_notes",
+      "index": 8,
+      "reply": 30,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0008",
+      "source": "rapid_tau2_airline_with_notes",
+      "index": 58,
+      "reply": 34,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0009",
+      "source": "rapid_tau2_airline_with_notes",
+      "index": 88,
+      "reply": 28,
+      "task": "42",
+      "cents": [
+        500500,
+        377800,
+        122700
+      ]
+    },
+    {
+      "key": "e0010",
+      "source": "rapid_tau2_airline_with_notes",
+      "index": 116,
+      "reply": 34,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0011",
+      "source": "rapid_tau2_airline_with_notes",
+      "index": 166,
+      "reply": 30,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0012",
+      "source": "rapid_tau2_airline_with_notes",
+      "index": 195,
+      "reply": 34,
+      "task": "42",
+      "cents": [
+        500500,
+        122700,
+        377800
+      ]
+    },
+    {
+      "key": "e0013",
+      "source": "rapid_tau2_airline_without_notes",
+      "index": 15,
+      "reply": 34,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0014",
+      "source": "rapid_tau2_airline_without_notes",
+      "index": 54,
+      "reply": 28,
+      "task": "42",
+      "cents": [
+        500500,
+        377800,
+        122700
+      ]
+    },
+    {
+      "key": "e0015",
+      "source": "rapid_tau2_airline_without_notes",
+      "index": 70,
+      "reply": 30,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0016",
+      "source": "rapid_tau2_airline_without_notes",
+      "index": 91,
+      "reply": 32,
+      "task": "42",
+      "cents": [
+        942300,
+        441800,
+        122700,
+        377800
+      ]
+    },
+    {
+      "key": "e0017",
+      "source": "rapid_tau2_airline_without_notes",
+      "index": 126,
+      "reply": 56,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0018",
+      "source": "rapid_tau2_airline_without_notes",
+      "index": 147,
+      "reply": 28,
+      "task": "42",
+      "cents": [
+        500500,
+        122700,
+        377800
+      ]
+    },
+    {
+      "key": "e0019",
+      "source": "rapid_tau2_airline_without_notes",
+      "index": 176,
+      "reply": 54,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0020",
+      "source": "rapid_tau2_airline_without_notes",
+      "index": 197,
+      "reply": 28,
+      "task": "42",
+      "cents": [
+        500500,
+        122700,
+        377800
+      ]
+    },
+    {
+      "key": "e0021",
+      "source": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "index": 32,
+      "reply": 54,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0022",
+      "source": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "index": 41,
+      "reply": 26,
+      "task": "39",
+      "cents": [
+        804600,
+        236600,
+        568000
+      ]
+    },
+    {
+      "key": "e0023",
+      "source": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "index": 42,
+      "reply": 26,
+      "task": "42",
+      "cents": [
+        500500,
+        377800,
+        122700
+      ]
+    },
+    {
+      "key": "e0024",
+      "source": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "index": 83,
+      "reply": 56,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0025",
+      "source": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "index": 87,
+      "reply": 28,
+      "task": "39",
+      "cents": [
+        804600,
+        568000,
+        236600
+      ]
+    },
+    {
+      "key": "e0026",
+      "source": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "index": 97,
+      "reply": 28,
+      "task": "42",
+      "cents": [
+        500500,
+        377800,
+        122700
+      ]
+    },
+    {
+      "key": "e0027",
+      "source": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "index": 130,
+      "reply": 56,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0028",
+      "source": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "index": 133,
+      "reply": 26,
+      "task": "39",
+      "cents": [
+        804600,
+        236600,
+        568000
+      ]
+    },
+    {
+      "key": "e0029",
+      "source": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "index": 139,
+      "reply": 26,
+      "task": "42",
+      "cents": [
+        500500,
+        377800,
+        122700
+      ]
+    },
+    {
+      "key": "e0030",
+      "source": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "index": 182,
+      "reply": 54,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0031",
+      "source": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "index": 183,
+      "reply": 26,
+      "task": "39",
+      "cents": [
+        804600,
+        568000,
+        236600
+      ]
+    },
+    {
+      "key": "e0032",
+      "source": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+      "index": 193,
+      "reply": 28,
+      "task": "42",
+      "cents": [
+        500500,
+        377800,
+        122700
+      ]
+    },
+    {
+      "key": "e0033",
+      "source": "debs_b_airline_results",
+      "index": 17,
+      "reply": 32,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0034",
+      "source": "debs_b_airline_results",
+      "index": 40,
+      "reply": 34,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0035",
+      "source": "debs_b_airline_results",
+      "index": 50,
+      "reply": 28,
+      "task": "39",
+      "cents": [
+        903000,
+        568000,
+        236600,
+        98400
+      ]
+    },
+    {
+      "key": "e0036",
+      "source": "debs_b_airline_results",
+      "index": 54,
+      "reply": 38,
+      "task": "42",
+      "cents": [
+        1959800,
+        377800,
+        982600,
+        122700,
+        441800,
+        34900
+      ]
+    },
+    {
+      "key": "e0037",
+      "source": "debs_b_airline_results",
+      "index": 64,
+      "reply": 12,
+      "task": "7",
+      "cents": [
+        92000,
+        29600,
+        62400
+      ]
+    },
+    {
+      "key": "e0038",
+      "source": "debs_b_airline_results",
+      "index": 74,
+      "reply": 32,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0039",
+      "source": "debs_b_airline_results",
+      "index": 101,
+      "reply": 30,
+      "task": "42",
+      "cents": [
+        942300,
+        441800,
+        122700,
+        377800
+      ]
+    },
+    {
+      "key": "e0040",
+      "source": "debs_b_airline_results",
+      "index": 124,
+      "reply": 30,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0041",
+      "source": "debs_b_airline_results",
+      "index": 145,
+      "reply": 32,
+      "task": "39",
+      "cents": [
+        957700,
+        568000,
+        25100,
+        29600,
+        236600,
+        98400
+      ]
+    },
+    {
+      "key": "e0042",
+      "source": "debs_b_airline_results",
+      "index": 148,
+      "reply": 32,
+      "task": "42",
+      "cents": [
+        977200,
+        441800,
+        122700,
+        377800,
+        34900
+      ]
+    },
+    {
+      "key": "e0043",
+      "source": "debs_b_airline_results",
+      "index": 192,
+      "reply": 28,
+      "task": "42",
+      "cents": [
+        500500,
+        377800,
+        122700
+      ]
+    },
+    {
+      "key": "e0044",
+      "source": "debs_airline_results",
+      "index": 15,
+      "reply": 30,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0045",
+      "source": "debs_airline_results",
+      "index": 39,
+      "reply": 30,
+      "task": "39",
+      "cents": [
+        903000,
+        568000,
+        236600,
+        98400
+      ]
+    },
+    {
+      "key": "e0046",
+      "source": "debs_airline_results",
+      "index": 56,
+      "reply": 34,
+      "task": "7",
+      "cents": [
+        70800,
+        40200,
+        30600
+      ]
+    },
+    {
+      "key": "e0047",
+      "source": "debs_airline_results",
+      "index": 67,
+      "reply": 30,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0048",
+      "source": "debs_airline_results",
+      "index": 117,
+      "reply": 30,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0049",
+      "source": "debs_airline_results",
+      "index": 169,
+      "reply": 30,
+      "task": "18",
+      "cents": [
+        2355300,
+        659400,
+        392500,
+        541800,
+        245200,
+        516400
+      ]
+    },
+    {
+      "key": "e0050",
+      "source": "debs_airline_results",
+      "index": 188,
+      "reply": 30,
+      "task": "39",
+      "cents": [
+        903000,
+        568000,
+        236600,
+        98400
+      ]
+    },
+    {
+      "key": "e0051",
+      "source": "debs_airline_results",
+      "index": 190,
+      "reply": 28,
+      "task": "42",
+      "cents": [
+        500500,
+        377800,
+        122700
+      ]
+    }
+  ]
+}

@@ -1,23 +1,49 @@
-# Internal contract, version 1
+# Static evaluation records (schema version 1)
 
-This file fixes module interfaces for implementation. Public docs supersede implementation notes.
+The single-response evaluator compares two runs only after it has recomputed their scores from the original outputs. The OrderOps multi-turn evaluator uses a [separate protocol](v2-benchmark-design.md).
 
-Suite JSON: `schema_version:1`, `id`, `title`, `description`, `cases:[]`.
-Case: `id:str`, `group_id:str`, `tags:list[str]`, `messages:list[{role,content}]`, `scorer:str`, `expected:any`.
-Scorers return `{score:float [0,1], reason:str, details:dict}` and never repair raw output.
-`metrics.score_case(case, output:str) -> dict`.
-`datasets.demo_suite() -> dict`; `datasets.demo_outputs(suite, variant:str) -> dict[str,str]` with baseline/candidate/fixed variants. Fixtures explicitly synthetic, outputs not models.
+## Recompute the example
 
-`contracts.load_suite(path) -> dict` validates; `contracts.validate_suite(suite) -> dict`; `contracts.fingerprint(obj) -> str` is canonical SHA256 JSON. `contracts.case_hash(case) -> str` binds all case fields. `contracts.suite_hash(suite) -> str`. `contracts.protocol(repeats:int) -> dict` has repeats, scorer_version, fingerprint. Only messages enter model request; expected/tags/group never do.
+Run from the repository root with Python 3.12 or later. This example reads two checked-in files and does not send requests.
 
-Run dictionary: suite_definition=the full bound suite (required for audit/compare), schema_version=1, id, created_at, status=complete|incomplete, suite={id,fingerprint,case_count}, protocol={repeats,scorer_version,fingerprint}, target={id,provider,model,revision,...}, records=[...], provenance={...}.
-Record: case_id, group_id, tags, repeat (0-based), input_hash (case_hash), output (raw str), status=ok|error, error (null|str), score (float), reason (str), latency_ms (float), usage (dict), cost_usd (null|float). Error records score zero, never omitted. Every case/repeat key exactly once for complete runs. Actual request/response retained separately where available.
-Root writes `contracts.validate_run(run)` and `contracts.assert_comparable(left,right)`; compare requires exact same case/repeat/hash/group/tag grid, suite fingerprint, protocol fingerprint, complete statuses; source provider may differ.
+```bash
+PYTHONPATH=src python3 - <<'PY'
+from evalanchor import analysis, contracts
 
-`analysis.compare_runs(baseline:dict,candidate:dict,policy:dict|None=None) -> dict` result with decision=pass|fail|inconclusive, reasons:list[str], overall and slices list/dict, pairs list (case_id, repeat, group_id,tags, baseline_score,candidate_score,delta,baseline_output,candidate_output), policy, warnings. Stats agent may refine schema then tell root. `analysis.default_policy() -> dict`. Use independent groups as inferential unit, equal group weights; explicit conservative Hoeffding bounds formal, cluster bootstrap descriptive only. Detect critical regressions and report denominators. No missing rows dropped.
+baseline = contracts.read_json("artifacts/demo/baseline/run.json")
+candidate = contracts.read_json("artifacts/demo/candidate/run.json")
+print(contracts.audit_run(candidate)["records"])
+result = analysis.compare_runs(baseline, candidate)
+print(result["decision"], result["overall"]["n_groups"])
+print(sorted({row["group_id"] for row in result["pairs"] if row["delta"] < 0}))
+PY
+```
 
-Adapters owned by framework agent: `adapters.export_inspect(suite, destination:Path)` generates runnable task; `adapters.export_promptfoo(suite,destination:Path)` generates config; `adapters.import_inspect(source:Path,suite:dict,run_id:str, scorer_name:str|None=None)->dict`; `adapters.import_promptfoo(source:Path,suite:dict,run_id:str,provider_id:str|None=None)->dict`; third lm_eval import if feasible. All imported raw outputs re-scored locally; retain native scores/provenance. Validate exact original input and/or source-preserved exported case hash, no silent row matching, rejects ambiguous/missing/duplicate data. No invented upstream logs; generate actual Inspect offline mock run for integration evidence if install works.
+The fixture prints the following results.
 
-Judge audit (metrics/data agent): `judge.audit_judgments(rows:list[dict])->dict`, rows: case_id, winner_ab=A|B|tie|invalid, winner_ba=A|B|tie|invalid, reference=A|B|tie optional. Swapped ordering must be normalized, malformed counted, report positional disagreement and gold agreement. Does not count judge preferences as correctness. Optional create judge requests without target names and explicit untrusted output delimiting.
+```text
+128
+fail 16
+['conflict_authorization', 'transfer_preview']
+```
 
-Root owns runner/providers/store/report/cli/project config/README. Agents own assigned modules/tests and research docs only. Use stdlib core Python>=3.12 for v0.2 exact historical cost replay (v0.1 originally used >=3.10); optional frameworks extras. No shared git commits during parallel development.
+Here 128 is the number of observations, including repeats. Each of the 16 scenario groups contributes the same weight. Performance fell in both groups listed above. The [demo](demo.md) shows the original arguments and answers.
+
+## Where checks run
+
+| Entry point in [contracts.py](../src/evalanchor/contracts.py) | Checks |
+|---|---|
+| `load_suite(path)` / `validate_suite(suite)` | Schema version, suite ID, unique case IDs, group, tags, role and content, scorer and expected answer. Only `messages` enter the model input. |
+| `validate_run(run)` | Protocol fingerprint, record types, repeat indices and scores. A complete run has one row per `(case_id, repeat)`. Errors keep their rows and score zero. |
+| `audit_run(run, suite=None)` | The given suite or the embedded `suite_definition` must match the recorded suite fingerprint. Each record must match its case, group and tags. The scorer reads the unedited `output` and must reproduce the saved score. |
+| `assert_comparable(baseline, candidate)` | Both runs must pass the audit, be complete and match on suite, protocol and sample identities. Changing the model is allowed. Dropping a failed row from either side invalidates the comparison. |
+
+To distinguish validation from scoring, try changing a successful row's score in memory to `0.0`. A value in range can pass `validate_run`, but `audit_run` will raise `ContractError` if the output still earns full credit. These checks establish consistency with the recorded data. They cannot establish who generated an answer.
+
+[analysis.compare_runs](../src/evalanchor/analysis.py) calls `assert_comparable` before it computes a difference. Its `decision` is `pass`, `fail` or `inconclusive`. The [statistical protocol](statistics.md) explains when the sampling assumptions permit inference beyond the observed groups.
+
+## External logs and preference labels
+
+[Inspect and Promptfoo adapters](integrations.md) export the bound suite with a repeat count. On import they check the original sample identity, keep native results where available and rescore the output locally. Native scores and local scores may differ.
+
+[judge.audit_judgments](../src/evalanchor/judge.py) accepts one row per `case_id` with `winner_ab`, `winner_ba` and an optional `reference`. A verdict of `A` in the second presentation selects the **original B**. The audit reverses that ordering before counting disagreements. Invalid verdicts reduce coverage. Agreement is conditional on the supplied references and does not determine task correctness.

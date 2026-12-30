@@ -51,6 +51,10 @@ def parser():
     horizons.add_argument('baseline',type=Path)
     horizons.add_argument('candidate',type=Path)
     horizons.add_argument('--output',type=Path,required=True)
+    closeout = s.add_parser('closeout', help='Replay receipt-based finishes with and without a spare local tool slot')
+    closeout.add_argument('experiments', type=Path, nargs='+', metavar='EXPERIMENT')
+    closeout.add_argument('--output', type=Path, help='New JSON file with per-episode decisions')
+    closeout.add_argument('--html', type=Path, help='New single-file timeline viewer')
     budget=s.add_parser('budget',help='Read the existing shared campaign ledger without model requests')
     budget.add_argument('--ledger',type=Path,default=Path('runs/orderops-budget.sqlite3'))
     budget.add_argument('--output',type=Path)
@@ -206,6 +210,25 @@ def main(argv=None):
         result=compare_horizons(read_json(args.baseline),read_json(args.candidate))
         write_json(args.output,result)
         print(json.dumps({'comparison':str(args.output)},indent=2))
+    elif args.command == 'closeout':
+        from .closeout import compare, render
+        _separate_outputs([args.output, args.html], args.experiments)
+        for dest, suffix in ((args.output, '.json'), (args.html, '.html')):
+            if dest and (dest.exists() or dest.is_symlink() or dest.suffix.lower() != suffix):
+                raise ContractError(f'Closeout requires a new {suffix} path')
+        report = compare(args.experiments)
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            with args.output.open('x', encoding='utf-8') as output:
+                json.dump(report, output, ensure_ascii=False, allow_nan=False)
+                output.write('\n')
+        if args.html:
+            args.html.parent.mkdir(parents=True, exist_ok=True)
+            with args.html.open('x', encoding='utf-8') as output:
+                output.write(render(report))
+        for item in report['experiments']:
+            del item['rows'], item['by_config']
+        print(json.dumps(report, ensure_ascii=False, indent=2))
     elif args.command=='budget':
         from .campaign import ReadOnlyLedger
         _separate_outputs([args.output], [args.ledger])

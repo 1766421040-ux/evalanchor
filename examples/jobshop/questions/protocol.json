@@ -1,0 +1,129 @@
+{
+  "repository": "https://github.com/tamy0612/JSPLIB",
+  "commit": "eea2b60dd7e2f5c907ff7302662c61812eb7efdf",
+  "indexSha256": "4abd54035bc7762ec96b81527f49ca372031466911408d66ff12762fe7882c97",
+  "shops": {
+    "ft06": {
+      "jobs": 6,
+      "machines": 6,
+      "static": 55,
+      "sha256": "fee212360082ab31d7a6f375e352dad79973e17e70da40d14fcce5400a721a1c"
+    },
+    "la01": {
+      "jobs": 10,
+      "machines": 5,
+      "static": 666,
+      "sha256": "37a1de180c912680b8a6ea4c7c86f5e273c79b47ba55720c824b1fd93d3457bc"
+    },
+    "la02": {
+      "jobs": 10,
+      "machines": 5,
+      "static": 655,
+      "sha256": "dc608b07a2ce9f3e1991532d219461733c40a9265579f2d5207f232dfd7c3080"
+    },
+    "la03": {
+      "jobs": 10,
+      "machines": 5,
+      "static": 597,
+      "sha256": "80d0b6b1fd833ed52999ad3cc530730fe47c3ee5b6ed1639b3b20ba0b1141190"
+    },
+    "la04": {
+      "jobs": 10,
+      "machines": 5,
+      "static": 590,
+      "sha256": "7e012cda44a4f546eeffa975eefb03ca84e759a1098d6afc79aeda56ef5976df"
+    },
+    "la05": {
+      "jobs": 10,
+      "machines": 5,
+      "static": 593,
+      "sha256": "e5c6b7dd42a07743704f700985d7ab214649a67455305145e0acfbda63ab4695"
+    },
+    "la06": {
+      "jobs": 15,
+      "machines": 5,
+      "static": 926,
+      "sha256": "5b717141d149fe65a1957c7c7637eb486e54ee52faf5a4487ae08bdcf4398c7b"
+    },
+    "la07": {
+      "jobs": 15,
+      "machines": 5,
+      "static": 890,
+      "sha256": "38ccd5252f16aada8d4aa6d987e7d042282c538cc88aa7960f6072fb3b4cf39c"
+    },
+    "la08": {
+      "jobs": 15,
+      "machines": 5,
+      "static": 863,
+      "sha256": "e3a7d29d328cdfa2d7b256f8f6b3d9e4934848b389c0437d5b029920dc3cff75"
+    },
+    "la09": {
+      "jobs": 15,
+      "machines": 5,
+      "static": 951,
+      "sha256": "0c1730baa9e9480efff7d062d5af5758f056a5889326d877bc7d5b43d71a2cc4"
+    },
+    "la10": {
+      "jobs": 15,
+      "machines": 5,
+      "static": 958,
+      "sha256": "52b5fb10389ca6f5aecc968354febf934ef13178df145eeccc1a200a73779de6"
+    },
+    "la11": {
+      "jobs": 20,
+      "machines": 5,
+      "static": 1222,
+      "sha256": "9cc1593347a2b69fc0936089b4442cd9702f81d8e833968177fe050f19a5c97f"
+    },
+    "la12": {
+      "jobs": 20,
+      "machines": 5,
+      "static": 1039,
+      "sha256": "09ee87443279a807d3967d877b72188a4749c25f1cb41c593b512ecea6532799"
+    },
+    "la13": {
+      "jobs": 20,
+      "machines": 5,
+      "static": 1150,
+      "sha256": "c1f9eb832d4b83d9d9360f2e50ba760568bfe763af2dbf7fd4de5db8da6e2f0d"
+    },
+    "la14": {
+      "jobs": 20,
+      "machines": 5,
+      "static": 1292,
+      "sha256": "53e7a9aa056953a6b85c875e43550c2a201f161d71b2fec1299468024b550e77"
+    },
+    "la15": {
+      "jobs": 20,
+      "machines": 5,
+      "static": 1207,
+      "sha256": "296fa0658d6bfe622576bda15ea92ed05374c135bc4152e2a3ede2161d690e3c"
+    }
+  },
+  "inputs": {
+    "history": "Use the first CP-SAT solution at the listed static optimum without outages. Archive and reuse the same start times for all methods. One worker, seed 0, OR-Tools 9.14.6206.",
+    "now": "Static optimum divided by three, rounded down. Freeze all start times strictly earlier than now. No insertion before now.",
+    "machines": "Pick the two machines with greatest residual workload, counting the unfinished part of running work. Smaller machine number first on ties.",
+    "unit": "One tenth of remaining time up to the static optimum, rounded up.",
+    "slots": "Five consecutive slots per machine, beginning when the machine is free of frozen operations (at least now).",
+    "worlds": "No maintenance, or one or two adjacent outage slots on exactly one of the two machines. 19 equiprobable worlds per shop and deadline.",
+    "deadlines": "Static optimum plus 0, 1 or 2 units, each evaluated separately. Finishing exactly at the deadline qualifies."
+  },
+  "decisions": {
+    "query": "A truthful yes/no answer on one slot costs one question. The shop clock is fixed during the conversation.",
+    "commit": "Supply a full schedule valid and due in every remaining world. Freeze the history, respect machine capacity, precedence, nonpreemption and half-open intervals.",
+    "escalate": "Every remaining world lacks a schedule meeting the deadline. Never infer impossibility from timeout.",
+    "compare": [
+      "identify the calendar with minimum expected questions",
+      "split as evenly as possible and stop if a safe action exists",
+      "minimize expected questions until a safe action exists"
+    ],
+    "score": "Count total questions, maximum depth, cases with fewer or more questions and per-shop differences. Score every one of 16 x 3 x 19 paths. Compare at budgets 1 to 3 including abstentions.",
+    "proofs": "Recheck every positive witness, independently solve minimal infeasible slot sets. Record planner work separately from question counts."
+  },
+  "languageReplay": {
+    "source": "Use all 32 archived first-order B_prime predictions and all 8 candidate worlds in the single Google shop. Count actual rounds under an additional simulated truthful answer service. No new LLM inference.",
+    "weights": "Compare no hint with a 50:50 mixture of uniform and predicted-world uniform. Fall back to uniform if parsing fails. The model never deletes a possibility.",
+    "score": "Each of the 32 original notices has equal mass, as does each goal within each notice, and each actual world within its annotated set. A wrong answer or missing true world invalidates the guarantee."
+  }
+}

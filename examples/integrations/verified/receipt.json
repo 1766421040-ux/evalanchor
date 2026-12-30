@@ -28,12 +28,17 @@
       "samples": 128,
       "repeats": 2,
       "native_log": "promptfoo/results.json",
-      "native_log_sha256": "db579e9d1034b0fe032ff8bcabc84150b58bfb7e5522537ccfdbaaaa59160c07",
+      "native_log_sha256": "e7e6786b6a2dfec52c4c732a5bb3cbedb6a4e3fbdbd28b4cbbb07b3e8e644e8f",
       "imported_run": "promptfoo/imported-run.json",
-      "imported_run_sha256": "5aca5d0ff347392b844bbd06df6da5a8a00618143338d4c06da8a5b744449987",
+      "imported_run_sha256": "685c279e9b733802872cb5d4ae767e3d767e5461131107a3d0941268f14a213c",
       "provider": "local Python synthetic fixture",
       "output_preserved": true,
-      "local_rescoring_verified": true
+      "local_rescoring_verified": true,
+      "published_copy": {
+        "removed_field": "config.basePath",
+        "original_native_log_sha256": "db579e9d1034b0fe032ff8bcabc84150b58bfb7e5522537ccfdbaaaa59160c07",
+        "original_imported_run_sha256": "5aca5d0ff347392b844bbd06df6da5a8a00618143338d4c06da8a5b744449987"
+      }
     }
   }
 }

@@ -3,7 +3,7 @@
   "provider": "transformers",
   "model": "Qwen2.5-0.5B-Instruct",
   "revision": "local-content-hashed",
-  "model_path": "/Users/galaxy/Documents/ChatGPT/实习/evidence-gate/.cache/base-model",
+  "model_path": "../../../evidence-gate/.cache/base-model",
   "device": "mps",
   "temperature": 0,
   "max_tokens": 192,

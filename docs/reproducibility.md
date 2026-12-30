@@ -1,8 +1,8 @@
-# 0.3 交付、恢复和离线复核
+# 恢复实验记录、离线复核和打包
 
 所有命令在 macOS / Linux、Python 3.12+ 环境中从项目根目录运行。实验审核不需要 API 密钥、模型权重、SQLite 账本或 `calls/` 缓存；完整请求、响应和工具执行结果已在 `experiment.json` 内。
 
-Python 3.12 改变了浮点求和实现；较早版本重放已保存的轨迹总费用可能出现末位差异。因此 v0.2 的包安装、严格证据复核与 CI 统一要求 Python 3.12+。冻结执行器、原始记录和精确比较保持原样；v0.1 当时的兼容范围仅作为历史说明保留。
+Python 3.12 改变了浮点求和实现；较早版本重放已保存的轨迹总费用可能出现末位差异。安装、复核与 CI 统一使用 Python 3.12 或更高版本。
 
 ## 从 Git 仓库到可复核实验
 
@@ -17,6 +17,12 @@ PYTHONPATH=src python3 -m evalanchor arena serve --workspace experiments --port 
 原始大 JSON/HTML 的恢复路径和哈希见 [公开证据清单](../evidence/manifest.json)；这些明文路径在 Git 中忽略，因此使用恢复后的本地文件，不把它们当作 GitHub 网页链接。额外五份文件是 v1 演示 HTML、Inspect 指定原生日志、Promptfoo 原始结果，以及 v2 的 `horizon-comparison.json` 和 `results-summary.json`。路径白名单见 [`restore_evidence.py`](../scripts/restore_evidence.py) 的 `PUBLIC_TRANSPORT_FILES`，不匹配同目录其他任意文件。
 
 `python scripts/restore_evidence.py --verify-only` 只检查已经恢复的明文文件，不创建或修改任何文件。SHA256 是清单一致性检查，不构成签名或生成过程真实性证明。
+
+### 从已有副本升级
+
+公开的 Promptfoo 日志去掉了本机目录 `config.basePath`。128 条输入、回答、分数和用量均未改变。[集成收据](../examples/integrations/verified/receipt.json)的 `frameworks.promptfoo.published_copy` 保留了旧日志和旧导入记录的 SHA-256。
+
+如果恢复器提示 `Existing evidence differs`，先核对 `examples/integrations/verified/promptfoo/results.json`。只有当它的 SHA-256 与收据中的 `original_native_log_sha256` 相同时，才将这份旧日志移到仓库外备份，再运行 `python3 scripts/restore_evidence.py`。若摘要不同，保留现有文件并另用干净副本核查。
 
 ## 发布核验
 
@@ -34,7 +40,15 @@ python scripts/verify_release.py
 
 预算使用逐请求向上取整的整数纳美元。其总和可能略大于把原始浮点估价直接求和的值；核验按每笔结算金额逐一检查，不能把正常舍入差异当作漏账，也不能用大容差掩盖真实差额。费用是公开费率下的用量估算，未核验服务商账单。
 
-v0.3 额外通过 `scripts/verify_v3.py` 重新计算四组升级判断，严格对比公开 JSON、Markdown、政策和证据指纹。缺少文件、决定变化或报告内容不一致都会失败；历史证据版本仍为 v0.2。
+完整的 `verify_release.py` 还调用两个核验脚本。
+
+- `scripts/verify_v3.py` 重新计算四组升级判断，逐项核对公开的 JSON、Markdown、政策和证据指纹。被评估的原始轨迹仍来自 v0.2。
+- `scripts/verify_v4.py` 默认使用随仓库发布的精简记录，离线复算[重复试验](reliability.md)。要同时核对 OrderOps 原始轨迹，先恢复记录，再执行下面的命令。若只想打开报告，用第二条命令生成一个新文件即可。
+
+```bash
+python3 scripts/verify_v4.py --with-orderops
+python3 scripts/verify_v4.py --html runs/repeat.html
+```
 
 ## 维护压缩证据
 
@@ -62,9 +76,9 @@ python -m build
 python scripts/package_release.py
 ```
 
-wheel 仅安装库、CLI 和两个 HTML 模板。源码发行包、wheel 与完整 ZIP 共用文件发布策略 `release_policy.py`；用虚构密钥文件进行实际构建测试，并拒绝被跟随的源码符号链接。文件名过滤无法发现藏在普通源码字符串内的密钥，发布前仍需检查具体改动。源码发行包和完整 ZIP 包含文档、测试及公开明文证据；完整 ZIP 另提供 `RELEASE_MANIFEST.json` 的逐文件校验清单。源码 ZIP 不递归已有 `dist/`，也不包括嵌套 ZIP、压缩传输副本、`calls/`、SQLite、虚拟环境、模型权重或密钥。已有同名 ZIP 不会被覆盖。
+wheel 安装运行库、命令行入口和 [HTML 模板](../src/evalanchor/templates)。源码发行包、wheel 与完整 ZIP 共用文件发布策略 `release_policy.py`；用虚构密钥文件进行实际构建测试，并拒绝被跟随的源码符号链接。文件名过滤无法发现藏在普通源码字符串内的密钥，发布前仍需检查具体改动。源码发行包和完整 ZIP 包含文档、测试及公开明文证据；完整 ZIP 另提供 `RELEASE_MANIFEST.json` 的逐文件校验清单。源码 ZIP 不递归已有 `dist/`，也不包括嵌套 ZIP、压缩传输副本、`calls/`、SQLite、虚拟环境、模型权重或密钥。已有同名 ZIP 不会被覆盖。
 
-本版本的输出名称分别为 `dist/evalanchor-0.3.0-py3-none-any.whl`、`dist/evalanchor-0.3.0.tar.gz` 和 `dist/evalanchor-0.3.0.zip`。wheel 是安装包；后两者是不同格式的源码交付，解压后均从 `evalanchor-0.3.0/` 根目录复核。
+构建版本号取自 [`pyproject.toml`](../pyproject.toml) 的 `project.version`。在 `dist/` 下按后缀区分安装包 `.whl`、源码发行包 `.tar.gz` 和完整交付包 `.zip`。后两者解压后从 `evalanchor-<版本号>/` 根目录复核。历史证据清单里的 `release_version` 保留生成证据时的版本。
 
 完整 ZIP 已包含明文证据和恢复清单，因此恢复命令可以直接检查已存在的正确文件，不需要重复保存 gzip 或 base64 分块。源代码归档中的命令仍以归档根目录为起点。
 

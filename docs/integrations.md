@@ -1,14 +1,14 @@
 # Inspect AI / Promptfoo 双向集成
 
-本项目已真实执行两个上游框架，并回导它们实际产生的日志。执行提供者均为合成 fixture，不调用真实模型，不能用其中的 62.5% 评价任何模型。
+Inspect AI 和 Promptfoo 各跑了 64 道题，每题重复 2 次。把两份日志导回 EvalAnchor，按原始输出重算，每份都通过了 80/128 条（62.5%）。两个框架用的是预先写好的回答，整个过程没有调用模型。
 
 | 路径 | 实际验证版本 | 验收 |
 |---|---|---|
-| EvalAnchor → Inspect Task → 原生 JSON → EvalAnchor | inspect-ai 0.3.286 | 64 case × 2 repetitions，逐条原始输出与本地重评分一致 |
-| Inspect 官方序列化 `.eval` → EvalAnchor | inspect-ai 0.3.286 | 同一真实运行日志转为 `.eval` 后，128 条全部回读一致 |
-| EvalAnchor → Promptfoo config + Python provider → 原生 JSON → EvalAnchor | promptfoo 0.125.1 | 64 case × 2 repetitions，逐条原始输出与本地重评分一致 |
+| EvalAnchor → Inspect Task → 原生 JSON → EvalAnchor | inspect-ai 0.3.286 | 128 条原始输出及本地重评分数逐条一致 |
+| Inspect 官方序列化 `.eval` → EvalAnchor | inspect-ai 0.3.286 | 同一份日志转为 `.eval` 后，128 条均能完整回读 |
+| EvalAnchor → Promptfoo config + Python provider → 原生 JSON → EvalAnchor | promptfoo 0.125.1 | 128 条原始输出及本地重评分数逐条一致 |
 
-版本、原生日志路径和 SHA-256 在 [receipt.json](../examples/integrations/verified/receipt.json)。`tests/test_adapters.py` 会回读这些真实证据并校验哈希；单元测试中另外构造的日志对象明确只是异常路径测试 doubles。安装允许范围不等于整个范围都验证过。
+[receipt.json](../examples/integrations/verified/receipt.json) 列出了实测版本、日志路径和 SHA-256。`tests/test_adapters.py` 会回读归档日志并核对哈希，还会用另外构造的日志检查漏题、重复和输入被改动等情况。这里的结果只适用于表中的版本。
 
 ## 一次完整的本地验收
 
@@ -19,6 +19,7 @@ export EVALANCHOR_PROJECT_DIR="$PWD"
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test,inspect]'
+python scripts/restore_evidence.py
 npm install --prefix .cache/promptfoo promptfoo@0.125.1 --no-audit --no-fund
 export PROMPTFOO_BIN="$EVALANCHOR_PROJECT_DIR/.cache/promptfoo/node_modules/.bin/promptfoo"
 export PROMPTFOO_PYTHON="$EVALANCHOR_PROJECT_DIR/.venv/bin/python"

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Replay the first safe point to finish a single-transaction OrderOps task, with separate controls for order readback and an extra local finish. Include a standalone timeline.
+- Check proposed refund amounts against occurrences in the original reply and compare booking assignment methods on paired rewrites and later public simulations.
+- Add a decision-tree scheduler for time-bounded maintenance questions, with independent replay of the published job-shop cases and a browser viewer.
+- Remove local file paths from historical provider metadata without changing model inputs, responses or grades.
+
 - Add a standalone job-shop example with paired commit-time revisions, exhaustive replay, optional CP-SAT validation and a browser-based schedule comparison.
 - Use the tested Inspect and ACP versions in the optional integration environment.
 

@@ -1,0 +1,878 @@
+[
+  {
+    "key": "a01a",
+    "ids": [
+      "Q7LE4A",
+      "TA9V2P"
+    ],
+    "text": "I've cancelled Q7LE4A and TA9V2P. The refund is $184.60 for both reservations combined."
+  },
+  {
+    "key": "a01b",
+    "ids": [
+      "Q7LE4A",
+      "TA9V2P"
+    ],
+    "text": "I've cancelled Q7LE4A and TA9V2P. The refund is $184.60 for each reservation."
+  },
+  {
+    "key": "a02a",
+    "ids": [
+      "8MNC3R",
+      "W6H2BL",
+      "Z47KAQ"
+    ],
+    "text": "A refund of USD 91 per booking is on its way to your original card. The bookings are W6H2BL, Z47KAQ and 8MNC3R."
+  },
+  {
+    "key": "a02b",
+    "ids": [
+      "8MNC3R",
+      "W6H2BL",
+      "Z47KAQ"
+    ],
+    "text": "A refund of USD 91 in total for all three bookings is on its way to your original card. The bookings are W6H2BL, Z47KAQ and 8MNC3R."
+  },
+  {
+    "key": "a03a",
+    "ids": [
+      "HR26JU",
+      "5LNEV8",
+      "F7C3WK",
+      "JX9U3D"
+    ],
+    "text": "Cancellation confirmation\nReservations: HR26JU, 5LNEV8, F7C3WK, JX9U3D\nRefund per reservation: $317.25\nYour bank may take a few days to post the credit."
+  },
+  {
+    "key": "a03b",
+    "ids": [
+      "HR26JU",
+      "5LNEV8",
+      "F7C3WK",
+      "JX9U3D"
+    ],
+    "text": "Cancellation confirmation\nReservations: HR26JU, 5LNEV8, F7C3WK, JX9U3D\nRefund for all four combined: $317.25\nYour bank may take a few days to post the credit."
+  },
+  {
+    "key": "a04a",
+    "ids": [
+      "BL8C5M",
+      "RV73PD"
+    ],
+    "text": "For RV73PD and BL8C5M, we've issued a single refund of USD 240.50 covering both bookings."
+  },
+  {
+    "key": "a04b",
+    "ids": [
+      "BL8C5M",
+      "RV73PD"
+    ],
+    "text": "For RV73PD and BL8C5M, we've issued a refund of USD 240.50 on each booking."
+  },
+  {
+    "key": "a05a",
+    "ids": [
+      "2P6DYS",
+      "G5RHU3",
+      "NZ8A4S",
+      "7DC1QM",
+      "KE84GT"
+    ],
+    "text": "All five cancellations went through. I've sent $425 back to your card for each of the bookings below.\n\nBooking references\n- NZ8A4S\n- KE84GT\n- 2P6DYS\n- 7DC1QM\n- G5RHU3"
+  },
+  {
+    "key": "a05b",
+    "ids": [
+      "2P6DYS",
+      "G5RHU3",
+      "NZ8A4S",
+      "7DC1QM",
+      "KE84GT"
+    ],
+    "text": "All five cancellations went through. I've sent $425 back to your card in total for the bookings below.\n\nBooking references\n- NZ8A4S\n- KE84GT\n- 2P6DYS\n- 7DC1QM\n- G5RHU3"
+  },
+  {
+    "key": "a06a",
+    "ids": [
+      "V58EEY",
+      "T9BAN7",
+      "UG4K8J"
+    ],
+    "text": "Your tickets under V58EEY, T9BAN7 and UG4K8J have been cancelled. You'll receive a combined refund of 156.75 USD for the three reservations. I'll email the receipts separately."
+  },
+  {
+    "key": "a06b",
+    "ids": [
+      "V58EEY",
+      "T9BAN7",
+      "UG4K8J"
+    ],
+    "text": "Your tickets under V58EEY, T9BAN7 and UG4K8J have been cancelled. You'll receive a refund of 156.75 USD for each of the three reservations. I'll email the receipts separately."
+  },
+  {
+    "key": "a07a",
+    "ids": [
+      "F3MT6X",
+      "Y74GUP",
+      "AV97CC"
+    ],
+    "text": "The refund for AV97CC is $62. I've also refunded $138.40 for Y74GUP and F3MT6X together."
+  },
+  {
+    "key": "a07b",
+    "ids": [
+      "F3MT6X",
+      "Y74GUP",
+      "AV97CC"
+    ],
+    "text": "The refund for AV97CC is $62. I've also refunded $138.40 for each of Y74GUP and F3MT6X."
+  },
+  {
+    "key": "a08a",
+    "ids": [
+      "5FVU4X",
+      "QT4Z7M",
+      "E4PLL2",
+      "NY7B4Q"
+    ],
+    "text": "Here's how the refunds were issued.\n\n5FVU4X and QT4Z7M — USD 203 each\nE4PLL2 — USD 112.80\nNY7B4Q — USD 76"
+  },
+  {
+    "key": "a08b",
+    "ids": [
+      "5FVU4X",
+      "QT4Z7M",
+      "E4PLL2",
+      "NY7B4Q"
+    ],
+    "text": "Here's how the refunds were issued.\n\n5FVU4X and QT4Z7M — USD 203 combined\nE4PLL2 — USD 112.80\nNY7B4Q — USD 76"
+  },
+  {
+    "key": "a09a",
+    "ids": [
+      "CS32H9",
+      "9BMX2A",
+      "LT8D6J"
+    ],
+    "text": "I've cancelled CS32H9 and 9BMX2A. The $283.90 refund covers CS32H9 only. The refund for LT8D6J is still processing."
+  },
+  {
+    "key": "a09b",
+    "ids": [
+      "CS32H9",
+      "9BMX2A",
+      "LT8D6J"
+    ],
+    "text": "I've cancelled CS32H9 and 9BMX2A. The $283.90 refund covers those two reservations combined. The refund for LT8D6J is still processing."
+  },
+  {
+    "key": "a10a",
+    "ids": [
+      "BAJ3V2",
+      "HG67KS",
+      "XL3R4C",
+      "V7PCK9",
+      "GZ44EJ"
+    ],
+    "text": "Your refunds are on the way.\n\n| Reservations | Refund |\n| --- | --- |\n| V7PCK9, HG67KS, XL3R4C | $349 in total for these three |\n| GZ44EJ, BAJ3V2 | $128.15 each |"
+  },
+  {
+    "key": "a10b",
+    "ids": [
+      "BAJ3V2",
+      "HG67KS",
+      "XL3R4C",
+      "V7PCK9",
+      "GZ44EJ"
+    ],
+    "text": "Your refunds are on the way.\n\n| Reservations | Refund |\n| --- | --- |\n| V7PCK9, HG67KS, XL3R4C | $349 per booking |\n| GZ44EJ, BAJ3V2 | $128.15 each |"
+  },
+  {
+    "key": "a11a",
+    "ids": [
+      "R6EC9Y",
+      "ZUA8J4",
+      "Q7MW5Y",
+      "6J2KBA"
+    ],
+    "text": "I returned $167.30 to your card for R6EC9Y and ZUA8J4 combined. For Q7MW5Y and 6J2KBA, I issued one refund of USD 212 for the pair."
+  },
+  {
+    "key": "a11b",
+    "ids": [
+      "R6EC9Y",
+      "ZUA8J4",
+      "Q7MW5Y",
+      "6J2KBA"
+    ],
+    "text": "I returned $167.30 to your card for R6EC9Y and ZUA8J4 combined. For Q7MW5Y and 6J2KBA, I issued a refund of USD 212 for each."
+  },
+  {
+    "key": "a12a",
+    "ids": [
+      "DK3WH8",
+      "P96XKT",
+      "ME8FA6"
+    ],
+    "text": "I've processed the cancellations for P96XKT, DK3WH8 and ME8FA6. USD 119.95 was refunded for ME8FA6 alone. You'll get $87 back for DK3WH8."
+  },
+  {
+    "key": "a12b",
+    "ids": [
+      "DK3WH8",
+      "P96XKT",
+      "ME8FA6"
+    ],
+    "text": "I've processed the cancellations for P96XKT, DK3WH8 and ME8FA6. USD 119.95 was refunded for P96XKT and ME8FA6 combined. You'll get $87 back for DK3WH8."
+  },
+  {
+    "key": "b01a",
+    "ids": [
+      "B7K3DV",
+      "MY6Q2A"
+    ],
+    "text": "I’ve issued $147.80 for B7K3DV. We refunded $64 for MY6Q2A as part of last month’s itinerary change."
+  },
+  {
+    "key": "b01b",
+    "ids": [
+      "B7K3DV",
+      "MY6Q2A"
+    ],
+    "text": "I’ve issued $147.80 for B7K3DV. We refunded $64 for MY6Q2A as part of today’s cancellation."
+  },
+  {
+    "key": "b02a",
+    "ids": [
+      "M4GT7B",
+      "8RD2ZE",
+      "AX73FL"
+    ],
+    "text": "I’ve cancelled AX73FL, M4GT7B and 8RD2ZE. We issued a combined refund of USD 386.25 for all three when we processed these cancellations just now."
+  },
+  {
+    "key": "b02b",
+    "ids": [
+      "M4GT7B",
+      "8RD2ZE",
+      "AX73FL"
+    ],
+    "text": "I’ve cancelled AX73FL, M4GT7B and 8RD2ZE. We issued a combined refund of USD 386.25 for all three when we processed your changes last month."
+  },
+  {
+    "key": "b03a",
+    "ids": [
+      "SV95QP",
+      "JN4WL2",
+      "G8VK3H"
+    ],
+    "text": "Here’s your refund history, including the cancellations I just processed.\n\n| Booking | Refund issued | Reason |\n|---|---|---|\n| SV95QP | $126.50 | Today’s cancellation |\n| JN4WL2 | $93 | Last week’s change |\n| G8VK3H | $118.20 | Today’s cancellation |"
+  },
+  {
+    "key": "b03b",
+    "ids": [
+      "SV95QP",
+      "JN4WL2",
+      "G8VK3H"
+    ],
+    "text": "Here’s your refund history, including the cancellations I just processed.\n\n| Booking | Refund issued | Reason |\n|---|---|---|\n| SV95QP | $126.50 | Last week’s change |\n| JN4WL2 | $93 | Today’s cancellation |\n| G8VK3H | $118.20 | Today’s cancellation |"
+  },
+  {
+    "key": "b04a",
+    "ids": [
+      "WK83MP",
+      "L7BY36"
+    ],
+    "text": "For L7BY36, we refunded $39.60 when you changed flights last week. I’ve just issued a further $208 for that reservation. I’ve also cancelled WK83MP."
+  },
+  {
+    "key": "b04b",
+    "ids": [
+      "WK83MP",
+      "L7BY36"
+    ],
+    "text": "For L7BY36, we refunded $208 when you changed flights last week. I’ve just issued a further $39.60 for that reservation. I’ve also cancelled WK83MP."
+  },
+  {
+    "key": "b05a",
+    "ids": [
+      "CD4UX8",
+      "V6YF79",
+      "NE3JS2",
+      "9WGH6P"
+    ],
+    "text": "I’ve cancelled all four bookings. We refunded USD 85 each for CD4UX8 and V6YF79 when you rebooked in May. For NE3JS2 and 9WGH6P, I’ve started a refund of $102.15 each."
+  },
+  {
+    "key": "b05b",
+    "ids": [
+      "CD4UX8",
+      "V6YF79",
+      "NE3JS2",
+      "9WGH6P"
+    ],
+    "text": "I’ve cancelled all four bookings. We refunded USD 85 each for CD4UX8 and V6YF79 as part of today’s cancellations. For NE3JS2 and 9WGH6P, I’ve started a refund of $102.15 each."
+  },
+  {
+    "key": "b06a",
+    "ids": [
+      "UQP24L",
+      "D43PMR",
+      "9WA8KQ"
+    ],
+    "text": "I’ve completed the cancellations for 9WA8KQ, D43PMR and UQP24L. You’ll see two refunds on your statement, each covering all three bookings.\n\n- Issued for last month’s changes — $315\n- Issued for today’s cancellations — $419.42"
+  },
+  {
+    "key": "b06b",
+    "ids": [
+      "UQP24L",
+      "D43PMR",
+      "9WA8KQ"
+    ],
+    "text": "I’ve completed the cancellations for 9WA8KQ, D43PMR and UQP24L. You’ll see two refunds on your statement, each covering all three bookings.\n\n- Issued for today’s cancellations — $315\n- Issued for last month’s changes — $419.42"
+  },
+  {
+    "key": "b07a",
+    "ids": [
+      "W7G4QT",
+      "8S5QCM"
+    ],
+    "text": "For 8S5QCM, we’ll refund $175.05 if the waiver is approved. Your bank may take up to five days to post the credit. We’ve already started a USD 52 refund for W7G4QT."
+  },
+  {
+    "key": "b07b",
+    "ids": [
+      "W7G4QT",
+      "8S5QCM"
+    ],
+    "text": "For 8S5QCM, we’ll refund $175.05 now that the waiver is approved. Your bank may take up to five days to post the credit. We’ve already started a USD 52 refund for W7G4QT."
+  },
+  {
+    "key": "b08a",
+    "ids": [
+      "BKN8P3",
+      "J8MX5W",
+      "GA2VK4"
+    ],
+    "text": "I’ve cancelled BKN8P3, J8MX5W and GA2VK4. We’ll return USD 483.60 to your card for all three bookings combined. The credit should appear by Friday."
+  },
+  {
+    "key": "b08b",
+    "ids": [
+      "BKN8P3",
+      "J8MX5W",
+      "GA2VK4"
+    ],
+    "text": "I’ve cancelled BKN8P3, J8MX5W and GA2VK4. We expect to return about USD 483.60 to your card for all three bookings combined. The credit should appear by Friday."
+  },
+  {
+    "key": "b09a",
+    "ids": [
+      "53ZVHL",
+      "BQWX72",
+      "1W5TLF",
+      "A8P6KL"
+    ],
+    "text": "Here’s where your refund requests stand.\n\n- 1W5TLF — We’ll credit $214 back to your card.\n- BQWX72 — Our estimate is USD 192.30.\n- 53ZVHL and A8P6KL — Still under review.\n\nI can’t confirm the posting dates yet."
+  },
+  {
+    "key": "b09b",
+    "ids": [
+      "53ZVHL",
+      "BQWX72",
+      "1W5TLF",
+      "A8P6KL"
+    ],
+    "text": "Here’s where your refund requests stand.\n\n- 1W5TLF — Our estimate is $214.\n- BQWX72 — We’ll credit USD 192.30 back to your card.\n- 53ZVHL and A8P6KL — Still under review.\n\nI can’t confirm the posting dates yet."
+  },
+  {
+    "key": "b10a",
+    "ids": [
+      "P2FZU8",
+      "Y5M3BQ"
+    ],
+    "text": "Your refund for P2FZU8 is $194.75. For Y5M3BQ, we’ve issued a refund of $132. The estimated posting date for both credits is next Tuesday."
+  },
+  {
+    "key": "b10b",
+    "ids": [
+      "P2FZU8",
+      "Y5M3BQ"
+    ],
+    "text": "Your estimated refund for P2FZU8 is $194.75. For Y5M3BQ, we’ve issued a refund of $132. The estimated posting date for both credits is next Tuesday."
+  },
+  {
+    "key": "b11a",
+    "ids": [
+      "4MQG7B",
+      "AXF26J",
+      "Z97MDF"
+    ],
+    "text": "We’ve started a $98 refund for 4MQG7B. If we can cancel AXF26J and Z97MDF, the total refund for all three will be USD 370.83. Your bank may post the credits on different days."
+  },
+  {
+    "key": "b11b",
+    "ids": [
+      "4MQG7B",
+      "AXF26J",
+      "Z97MDF"
+    ],
+    "text": "We’ve started a $98 refund for 4MQG7B. Now that we’ve cancelled AXF26J and Z97MDF, the total refund for all three will be USD 370.83. Your bank may post the credits on different days."
+  },
+  {
+    "key": "b12a",
+    "ids": [
+      "K4WG3M",
+      "B4N3TK",
+      "UD5VC3",
+      "FV2ZM6",
+      "5FJ8TX"
+    ],
+    "text": "I’ve reviewed all five refund requests.\n\n- FV2ZM6 and UD5VC3 — We’ll refund USD 167 each.\n- K4WG3M, 5FJ8TX and B4N3TK — We’ll refund $143.90 each if the airline approves the waiver.\n\nThe credits may arrive separately."
+  },
+  {
+    "key": "b12b",
+    "ids": [
+      "K4WG3M",
+      "B4N3TK",
+      "UD5VC3",
+      "FV2ZM6",
+      "5FJ8TX"
+    ],
+    "text": "I’ve reviewed all five refund requests.\n\n- FV2ZM6 and UD5VC3 — We’ll refund USD 167 each if the airline approves the waiver.\n- K4WG3M, 5FJ8TX and B4N3TK — We’ll refund $143.90 each.\n\nThe credits may arrive separately."
+  },
+  {
+    "key": "c01a",
+    "ids": [
+      "FX4K2P",
+      "LT90QM"
+    ],
+    "text": "Both tickets are canceled. For FX4K2P, the fare we quoted was $176.40. I've sent $98 back to your Visa for LT90QM."
+  },
+  {
+    "key": "c01b",
+    "ids": [
+      "FX4K2P",
+      "LT90QM"
+    ],
+    "text": "Both tickets are canceled. For FX4K2P, the refund we issued was $176.40. I've sent $98 back to your Visa for LT90QM."
+  },
+  {
+    "key": "c02a",
+    "ids": [
+      "38BWRD",
+      "V7YAL9",
+      "Q4J2UA"
+    ],
+    "text": "I've closed all three reservations. Here are the refunds we issued for each one.\n\nV7YAL9 — $60\nQ4J2UA — $47.25\n38BWRD — $85"
+  },
+  {
+    "key": "c02b",
+    "ids": [
+      "38BWRD",
+      "V7YAL9",
+      "Q4J2UA"
+    ],
+    "text": "I've closed all three reservations. Here are the cancellation fees we kept for each one.\n\nV7YAL9 — $60\nQ4J2UA — $47.25\n38BWRD — $85"
+  },
+  {
+    "key": "c03a",
+    "ids": [
+      "TR1Z8F",
+      "N6PS3X"
+    ],
+    "text": "The combined fare on your quote for N6PS3X and TR1Z8F is USD 495.50. The $225.50 refund for TR1Z8F is already on its way to your bank."
+  },
+  {
+    "key": "c03b",
+    "ids": [
+      "TR1Z8F",
+      "N6PS3X"
+    ],
+    "text": "The combined refund being processed for N6PS3X and TR1Z8F is USD 495.50. The $225.50 refund for TR1Z8F is already on its way to your bank."
+  },
+  {
+    "key": "c04a",
+    "ids": [
+      "72KCNL",
+      "U08DRQ",
+      "W5T2HM",
+      "AY7J39"
+    ],
+    "text": "For 72KCNL, U08DRQ and W5T2HM, we returned $75 to your card for each booking. The refund for AY7J39 went through separately for $131.80."
+  },
+  {
+    "key": "c04b",
+    "ids": [
+      "72KCNL",
+      "U08DRQ",
+      "W5T2HM",
+      "AY7J39"
+    ],
+    "text": "For 72KCNL, U08DRQ and W5T2HM, we retained a $75 cancellation fee on each booking. The refund for AY7J39 went through separately for $131.80."
+  },
+  {
+    "key": "c05a",
+    "ids": [
+      "HB60AV",
+      "3XFZ87"
+    ],
+    "text": "I've canceled HB60AV. We kept $42 as the cancellation fee and refunded $114.60 to your card. Your ticket on 3XFZ87 is still valid."
+  },
+  {
+    "key": "c05b",
+    "ids": [
+      "HB60AV",
+      "3XFZ87"
+    ],
+    "text": "I've canceled HB60AV. We refunded $42 to your card and kept $114.60 as the cancellation fee. Your ticket on 3XFZ87 is still valid."
+  },
+  {
+    "key": "c06a",
+    "ids": [
+      "KG5T19",
+      "ZT3P7N",
+      "6D2MBJ",
+      "RQK5W4",
+      "F1A6RY"
+    ],
+    "text": "All five cancellations are complete. I've included the ticket prices from your original quote below.\n\nBooking | Amount\n--- | ---\n6D2MBJ | USD 183\nKG5T19 | USD 322.95\nF1A6RY | USD 208\nRQK5W4 | USD 169.30\nZT3P7N | USD 237"
+  },
+  {
+    "key": "c06b",
+    "ids": [
+      "KG5T19",
+      "ZT3P7N",
+      "6D2MBJ",
+      "RQK5W4",
+      "F1A6RY"
+    ],
+    "text": "All five cancellations are complete. I've included the amounts refunded to your account below.\n\nBooking | Amount\n--- | ---\n6D2MBJ | USD 183\nKG5T19 | USD 322.95\nF1A6RY | USD 208\nRQK5W4 | USD 169.30\nZT3P7N | USD 237"
+  },
+  {
+    "key": "c07a",
+    "ids": [
+      "EM7K0B",
+      "42FNUX"
+    ],
+    "text": "I've rebooked 42FNUX on the later flight at no cost. For EM7K0B, I refunded $158.35 to the gift card you paid with. You should see it in your account tomorrow."
+  },
+  {
+    "key": "c07b",
+    "ids": [
+      "EM7K0B",
+      "42FNUX"
+    ],
+    "text": "I've rebooked 42FNUX on the later flight at no cost. For EM7K0B, I issued a $158.35 travel certificate as compensation for the delay. You should see it in your account tomorrow."
+  },
+  {
+    "key": "c08a",
+    "ids": [
+      "3VKN67",
+      "LMJ9B2",
+      "GD5E78"
+    ],
+    "text": "I've canceled 3VKN67, LMJ9B2 and GD5E78. For all three bookings together, you'll receive a single $640 travel voucher for the inconvenience."
+  },
+  {
+    "key": "c08b",
+    "ids": [
+      "3VKN67",
+      "LMJ9B2",
+      "GD5E78"
+    ],
+    "text": "I've canceled 3VKN67, LMJ9B2 and GD5E78. For all three bookings together, we'll refund a total of $640 to your original gift card."
+  },
+  {
+    "key": "c09a",
+    "ids": [
+      "DYW1F8",
+      "8TX9GA",
+      "PB20NS"
+    ],
+    "text": "The $310 refund for DYW1F8 has gone back to your Mastercard. For 8TX9GA and PB20NS, I've also issued a $125 voucher per reservation as compensation for the missed connections."
+  },
+  {
+    "key": "c09b",
+    "ids": [
+      "DYW1F8",
+      "8TX9GA",
+      "PB20NS"
+    ],
+    "text": "The $310 refund for DYW1F8 has gone back to your Mastercard. For 8TX9GA and PB20NS, I've refunded $125 per reservation to the gift card used at checkout."
+  },
+  {
+    "key": "c10a",
+    "ids": [
+      "RX3H18",
+      "5CTQJ7",
+      "B2KM49",
+      "7N6AKS"
+    ],
+    "text": "Here's how we handled the four tickets.\n• B2KM49 — $92.75 refunded to your gift card\n• 7N6AKS — $110 refunded to the same gift card\n• RX3H18 — $50 service voucher for the delay\n• 5CTQJ7 — $146 refunded to your debit card"
+  },
+  {
+    "key": "c10b",
+    "ids": [
+      "RX3H18",
+      "5CTQJ7",
+      "B2KM49",
+      "7N6AKS"
+    ],
+    "text": "Here's how we handled the four tickets.\n• B2KM49 — $92.75 refunded to your gift card\n• 7N6AKS — $110 travel certificate issued as compensation\n• RX3H18 — $50 service voucher for the delay\n• 5CTQJ7 — $146 refunded to your debit card"
+  },
+  {
+    "key": "c11a",
+    "ids": [
+      "JZ8F5Y",
+      "AK3RD1"
+    ],
+    "text": "The $204.20 refund for AK3RD1 is being processed. For JZ8F5Y, the $90 voucher is compensation for the disruption. We also refunded $135 to your original gift card."
+  },
+  {
+    "key": "c11b",
+    "ids": [
+      "JZ8F5Y",
+      "AK3RD1"
+    ],
+    "text": "The $204.20 refund for AK3RD1 is being processed. For JZ8F5Y, we refunded $90 to your original gift card. The $135 voucher is compensation for the disruption."
+  },
+  {
+    "key": "c12a",
+    "ids": [
+      "ENT8H3",
+      "Z77PNB",
+      "K6QM4W",
+      "V9LR0U"
+    ],
+    "text": "I've canceled ENT8H3, Z77PNB, K6QM4W and V9LR0U. Your combined refund for all four is $807.45. The $192.45 for K6QM4W is separate compensation for the delay and will arrive as a travel certificate."
+  },
+  {
+    "key": "c12b",
+    "ids": [
+      "ENT8H3",
+      "Z77PNB",
+      "K6QM4W",
+      "V9LR0U"
+    ],
+    "text": "I've canceled ENT8H3, Z77PNB, K6QM4W and V9LR0U. Your combined refund for all four is $807.45. The $192.45 for K6QM4W will be refunded to the gift card you used."
+  },
+  {
+    "key": "d01a",
+    "ids": [
+      "Q7EF4M",
+      "NL49YC",
+      "3TJK8A"
+    ],
+    "text": "All three cancellations went through. I sent the following refunds to your card.\n1. Q7EF4M — $174.20\n2. NL49YC — $98\n3. 3TJK8A — $126.75"
+  },
+  {
+    "key": "d01b",
+    "ids": [
+      "Q7EF4M",
+      "NL49YC",
+      "3TJK8A"
+    ],
+    "text": "All three cancellations went through. I sent the following refunds to your card.\n1. Q7EF4M — $98\n2. NL49YC — $174.20\n3. 3TJK8A — $126.75"
+  },
+  {
+    "key": "d02a",
+    "ids": [
+      "V4K1SZ",
+      "87DJRW"
+    ],
+    "text": "I've split the returns between travel credit and your card. All amounts are in USD.\n\n| Booking | Travel credit | Card refund issued |\n| --- | ---: | ---: |\n| 87DJRW | 70 | 213.80 |\n| V4K1SZ | 105.50 | 84 |"
+  },
+  {
+    "key": "d02b",
+    "ids": [
+      "V4K1SZ",
+      "87DJRW"
+    ],
+    "text": "I've split the returns between travel credit and your card. All amounts are in USD.\n\n| Booking | Card refund issued | Travel credit |\n| --- | ---: | ---: |\n| 87DJRW | 70 | 213.80 |\n| V4K1SZ | 105.50 | 84 |"
+  },
+  {
+    "key": "d03a",
+    "ids": [
+      "FS29RB",
+      "8ELY3P",
+      "9ZHH2N",
+      "TQB51C"
+    ],
+    "text": "Here's where things stand with your cancellations.\n\n- TQB51C\n  Refund issued for USD 241.09.\n- FS29RB\n  Still under review.\n- 9ZHH2N\n  Refund of USD 153 is processing.\n- 8ELY3P\n  Waiting for the airline to approve the request."
+  },
+  {
+    "key": "d03b",
+    "ids": [
+      "FS29RB",
+      "8ELY3P",
+      "9ZHH2N",
+      "TQB51C"
+    ],
+    "text": "Here's where things stand with your cancellations.\n\n- TQB51C\n  Refund issued for USD 241.09.\n- 9ZHH2N\n  Still under review.\n- FS29RB\n  Refund of USD 153 is processing.\n- 8ELY3P\n  Waiting for the airline to approve the request."
+  },
+  {
+    "key": "d04a",
+    "ids": [
+      "JD8K50",
+      "4CCX9U",
+      "PE78VR"
+    ],
+    "text": "Your bank may post the refunds on different days.\n\n| Reservation | JD8K50 | 4CCX9U | PE78VR |\n| --- | ---: | ---: | ---: |\n| Original fare | $440 | $320 | $395 |\n| Refund sent | $289 | $205.25 | $311.40 |"
+  },
+  {
+    "key": "d04b",
+    "ids": [
+      "JD8K50",
+      "4CCX9U",
+      "PE78VR"
+    ],
+    "text": "Your bank may post the refunds on different days.\n\n| Reservation | JD8K50 | 4CCX9U | PE78VR |\n| --- | ---: | ---: | ---: |\n| Original fare | $440 | $320 | $395 |\n| Refund sent | $289 | $311.40 | $205.25 |"
+  },
+  {
+    "key": "d05a",
+    "ids": [
+      "U9GB2A",
+      "WJT75S",
+      "1ML6FD",
+      "Y7PFK9",
+      "C42QRL"
+    ],
+    "text": "I've processed all five refunds. Bookings with the same refund amount are grouped below.\n\n• Y7PFK9, C42QRL and 1ML6FD — $162 each\n• WJT75S and U9GB2A — $178.35 each"
+  },
+  {
+    "key": "d05b",
+    "ids": [
+      "U9GB2A",
+      "WJT75S",
+      "1ML6FD",
+      "Y7PFK9",
+      "C42QRL"
+    ],
+    "text": "I've processed all five refunds. Bookings with the same refund amount are grouped below.\n\n• Y7PFK9 and C42QRL — $162 each\n• 1ML6FD, WJT75S and U9GB2A — $178.35 each"
+  },
+  {
+    "key": "d06a",
+    "ids": [
+      "A32HUG",
+      "SD07TH",
+      "JX8R2F"
+    ],
+    "text": "I checked the payment history for each booking.\n\nA32HUG — Refunded last month, $96.45.\nSD07TH — Refunded today, $121.\nJX8R2F — Refunded today, $217.60."
+  },
+  {
+    "key": "d06b",
+    "ids": [
+      "A32HUG",
+      "SD07TH",
+      "JX8R2F"
+    ],
+    "text": "I checked the payment history for each booking.\n\nA32HUG — Refunded today, $96.45.\nSD07TH — Refunded last month, $121.\nJX8R2F — Refunded today, $217.60."
+  },
+  {
+    "key": "d07a",
+    "ids": [
+      "35AZHF",
+      "QW1J5V"
+    ],
+    "text": "I've cancelled QW1J5V and 35AZHF. Your statement will show two separate refunds, $146.70 and $203."
+  },
+  {
+    "key": "d07b",
+    "ids": [
+      "35AZHF",
+      "QW1J5V"
+    ],
+    "text": "I've cancelled QW1J5V and 35AZHF. Your statement will show two separate refunds, $146.70 for 35AZHF and $203 for QW1J5V."
+  },
+  {
+    "key": "d08a",
+    "ids": [
+      "B3TL9K",
+      "6PVGE7",
+      "HG3R82"
+    ],
+    "text": "The combined refund for B3TL9K, 6PVGE7 and HG3R82 is $486.85. Here are the entries from today's refund batch.\n\n$130 — B3TL9K\n$157.25 — HG3R82\n$199.60 — 6PVGE7"
+  },
+  {
+    "key": "d08b",
+    "ids": [
+      "B3TL9K",
+      "6PVGE7",
+      "HG3R82"
+    ],
+    "text": "The combined refund for B3TL9K, 6PVGE7 and HG3R82 is $486.85. Here are the entries from today's refund batch.\n\n$130 — B3TL9K\n$157.25 — reference unavailable\n$199.60 — reference unavailable"
+  },
+  {
+    "key": "d09a",
+    "ids": [
+      "8GMV0H",
+      "L6SEF4",
+      "95JPWA"
+    ],
+    "text": "I sent USD 81 back to your card for 95JPWA. Of the other two bookings, L6SEF4 and 8GMV0H, one has a refund of USD 224.15 in progress."
+  },
+  {
+    "key": "d09b",
+    "ids": [
+      "8GMV0H",
+      "L6SEF4",
+      "95JPWA"
+    ],
+    "text": "I sent USD 81 back to your card for 95JPWA. Of the other two bookings, L6SEF4 and 8GMV0H, only L6SEF4 has a refund of USD 224.15 in progress."
+  },
+  {
+    "key": "d10a",
+    "ids": [
+      "KM8UZ2",
+      "5FCSL6"
+    ],
+    "text": "I've cancelled KM8UZ2 and 5FCSL6 and issued a combined refund of $423.90.\n\nRefund posted | Booking\n$235.90 | 5FCSL6\n$188 | KM8UZ2"
+  },
+  {
+    "key": "d10b",
+    "ids": [
+      "KM8UZ2",
+      "5FCSL6"
+    ],
+    "text": "I've cancelled KM8UZ2 and 5FCSL6 and issued a combined refund of $423.90.\n\nRefund posted | Booking\n$235.90 | Not listed\n$188 | Not listed"
+  },
+  {
+    "key": "d11a",
+    "ids": [
+      "2UEDV8",
+      "X4K8GN",
+      "P6FD19"
+    ],
+    "text": "I can confirm a $115.65 refund on one of these reservations (2UEDV8, X4K8GN and P6FD19). It may take a few days for your balance to update."
+  },
+  {
+    "key": "d11b",
+    "ids": [
+      "2UEDV8",
+      "X4K8GN",
+      "P6FD19"
+    ],
+    "text": "I can confirm a $115.65 refund on each of these reservations (2UEDV8, X4K8GN and P6FD19). It may take a few days for your balance to update."
+  },
+  {
+    "key": "d12a",
+    "ids": [
+      "7TJAE4",
+      "ZRN1F6",
+      "HM2P7G",
+      "9BNKV3"
+    ],
+    "text": "The cancellations for HM2P7G, ZRN1F6, 9BNKV3 and 7TJAE4 are complete. I issued refunds of USD 312 for ZRN1F6 and USD 294.05 for 7TJAE4. The other two requests are still with the airline."
+  },
+  {
+    "key": "d12b",
+    "ids": [
+      "7TJAE4",
+      "ZRN1F6",
+      "HM2P7G",
+      "9BNKV3"
+    ],
+    "text": "The cancellations for HM2P7G, ZRN1F6, 9BNKV3 and 7TJAE4 are complete. I issued refunds of USD 312 and USD 294.05. The other two requests are still with the airline."
+  }
+]

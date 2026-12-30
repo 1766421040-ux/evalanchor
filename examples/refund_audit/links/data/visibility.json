@@ -1,0 +1,196 @@
+{
+  "development": {
+    "groups": 150,
+    "excluded": {
+      "b132": [
+        0
+      ]
+    },
+    "methods": {
+      "reference": {
+        "swap": {
+          "faults": 746,
+          "visible": 419,
+          "blind": 327,
+          "both": 411,
+          "extra": 151,
+          "incomplete": 67,
+          "alarmGroups": 0,
+          "visibleWithoutPriorAlarm": 419
+        },
+        "transfer": {
+          "faults": 1492,
+          "visible": 838,
+          "blind": 654,
+          "both": 822,
+          "extra": 151,
+          "incomplete": 67,
+          "alarmGroups": 0,
+          "visibleWithoutPriorAlarm": 838
+        }
+      },
+      "K": {
+        "swap": {
+          "faults": 746,
+          "visible": 418,
+          "blind": 328,
+          "both": 410,
+          "extra": 152,
+          "incomplete": 68,
+          "alarmGroups": 3,
+          "visibleWithoutPriorAlarm": 407
+        },
+        "transfer": {
+          "faults": 1492,
+          "visible": 836,
+          "blind": 656,
+          "both": 820,
+          "extra": 152,
+          "incomplete": 68,
+          "alarmGroups": 3,
+          "visibleWithoutPriorAlarm": 814
+        }
+      },
+      "K+scope": {
+        "swap": {
+          "faults": 746,
+          "visible": 418,
+          "blind": 328,
+          "both": 410,
+          "extra": 152,
+          "incomplete": 68,
+          "alarmGroups": 0,
+          "visibleWithoutPriorAlarm": 418
+        },
+        "transfer": {
+          "faults": 1492,
+          "visible": 836,
+          "blind": 656,
+          "both": 820,
+          "extra": 152,
+          "incomplete": 68,
+          "alarmGroups": 0,
+          "visibleWithoutPriorAlarm": 836
+        }
+      },
+      "agree": {
+        "swap": {
+          "faults": 746,
+          "visible": 415,
+          "blind": 331,
+          "both": 381,
+          "extra": 154,
+          "incomplete": 69,
+          "alarmGroups": 2,
+          "visibleWithoutPriorAlarm": 413
+        },
+        "transfer": {
+          "faults": 1492,
+          "visible": 830,
+          "blind": 662,
+          "both": 762,
+          "extra": 154,
+          "incomplete": 69,
+          "alarmGroups": 2,
+          "visibleWithoutPriorAlarm": 826
+        }
+      }
+    },
+    "examplesSha256": "e56020e3efc891de8aa05529c2dfca824aee5ccf0b8a5a5d2f1e8236d382ff1b"
+  },
+  "submissions": {
+    "groups": 51,
+    "excluded": {},
+    "methods": {
+      "reference": {
+        "swap": {
+          "faults": 284,
+          "visible": 217,
+          "blind": 67,
+          "both": 217,
+          "extra": 32,
+          "incomplete": 14,
+          "alarmGroups": 0,
+          "visibleWithoutPriorAlarm": 217
+        },
+        "transfer": {
+          "faults": 568,
+          "visible": 434,
+          "blind": 134,
+          "both": 434,
+          "extra": 32,
+          "incomplete": 14,
+          "alarmGroups": 0,
+          "visibleWithoutPriorAlarm": 434
+        }
+      },
+      "K": {
+        "swap": {
+          "faults": 284,
+          "visible": 217,
+          "blind": 67,
+          "both": 217,
+          "extra": 32,
+          "incomplete": 14,
+          "alarmGroups": 0,
+          "visibleWithoutPriorAlarm": 217
+        },
+        "transfer": {
+          "faults": 568,
+          "visible": 434,
+          "blind": 134,
+          "both": 434,
+          "extra": 32,
+          "incomplete": 14,
+          "alarmGroups": 0,
+          "visibleWithoutPriorAlarm": 434
+        }
+      },
+      "K+scope": {
+        "swap": {
+          "faults": 284,
+          "visible": 216,
+          "blind": 68,
+          "both": 216,
+          "extra": 33,
+          "incomplete": 15,
+          "alarmGroups": 0,
+          "visibleWithoutPriorAlarm": 216
+        },
+        "transfer": {
+          "faults": 568,
+          "visible": 432,
+          "blind": 136,
+          "both": 432,
+          "extra": 33,
+          "incomplete": 15,
+          "alarmGroups": 0,
+          "visibleWithoutPriorAlarm": 432
+        }
+      },
+      "agree": {
+        "swap": {
+          "faults": 284,
+          "visible": 217,
+          "blind": 67,
+          "both": 209,
+          "extra": 32,
+          "incomplete": 14,
+          "alarmGroups": 0,
+          "visibleWithoutPriorAlarm": 217
+        },
+        "transfer": {
+          "faults": 568,
+          "visible": 434,
+          "blind": 134,
+          "both": 418,
+          "extra": 32,
+          "incomplete": 14,
+          "alarmGroups": 0,
+          "visibleWithoutPriorAlarm": 434
+        }
+      }
+    },
+    "examplesSha256": "356ed0b0ff3c3ef156b1da8a59f569082dbda541cf25700b7ab69d5bbddb43fa"
+  }
+}

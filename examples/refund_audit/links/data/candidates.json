@@ -1,0 +1,74 @@
+[
+  {
+    "name": "cloudsurf_airline_results",
+    "url": "https://huggingface.co/datasets/cloudsurf-software/tau2-trajectories-cloudsurf-4b-fc/resolve/179f7f1d2c3fc400655a06b6db13fb7e1add41ca/trajectories/airline_results.json",
+    "file": "cloudsurf_airline_results.json",
+    "license": "cc-by-4.0",
+    "source": "cloudsurf",
+    "path": "trajectories/airline_results.json",
+    "rev": "179f7f1d2c3fc400655a06b6db13fb7e1add41ca",
+    "dataset": "cloudsurf-software/tau2-trajectories-cloudsurf-4b-fc",
+    "bytes": 14172446,
+    "sha256": "2fdbec298f0397a0f0a5d337b3c0f2208bbe0c14f529f3bb9d6be9b9bb4f67ff"
+  },
+  {
+    "name": "rapid_tau2_airline_with_notes",
+    "url": "https://huggingface.co/datasets/badr7/rapidchat-data/resolve/d2a8f7462f083f826fc95f83b77b4b7d06f923b9/eval/tau2_airline_with_notes.json",
+    "file": "rapid_tau2_airline_with_notes.json",
+    "license": "mit",
+    "source": "rapid",
+    "path": "eval/tau2_airline_with_notes.json",
+    "rev": "d2a8f7462f083f826fc95f83b77b4b7d06f923b9",
+    "dataset": "badr7/rapidchat-data",
+    "bytes": 35557064,
+    "sha256": "71c52bfa4f69e31a03c33315392b65959fd097314ebf79824b4a58c8dc8d26da"
+  },
+  {
+    "name": "rapid_tau2_airline_without_notes",
+    "url": "https://huggingface.co/datasets/badr7/rapidchat-data/resolve/d2a8f7462f083f826fc95f83b77b4b7d06f923b9/eval/tau2_airline_without_notes.json",
+    "file": "rapid_tau2_airline_without_notes.json",
+    "license": "mit",
+    "source": "rapid",
+    "path": "eval/tau2_airline_without_notes.json",
+    "rev": "d2a8f7462f083f826fc95f83b77b4b7d06f923b9",
+    "dataset": "badr7/rapidchat-data",
+    "bytes": 34779334,
+    "sha256": "8500d430385876ff4fa77b27a4781f53dfd1eb756ea0a8d84756ec6821a70e1f"
+  },
+  {
+    "name": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials",
+    "url": "https://huggingface.co/datasets/lalitkumarps/sapientai-agent-opus-5-tau2-trajectories/resolve/5ff74a44c1bed4c24a3bdfaf908bb8a665de6c4f/trajectories/sapientai-agent-opus-5_airline_gpt-5_4trials.json",
+    "file": "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials.json",
+    "license": "mit",
+    "source": "sapient",
+    "path": "trajectories/sapientai-agent-opus-5_airline_gpt-5_4trials.json",
+    "rev": "5ff74a44c1bed4c24a3bdfaf908bb8a665de6c4f",
+    "dataset": "lalitkumarps/sapientai-agent-opus-5-tau2-trajectories",
+    "bytes": 10226584,
+    "gitBlob": "2ceaa7800b677addc9839246b0bb05b55d5b3d5d"
+  },
+  {
+    "name": "debs_b_airline_results",
+    "url": "https://huggingface.co/datasets/debdootmiitd/tau3-bench-qwen3.6-35b-a3b-v0/resolve/157415de88947ca2efec6ab16c6a6820fb6dc962/config_b_trajectories/airline_results.json",
+    "file": "debs_b_airline_results.json",
+    "license": "apache-2.0",
+    "source": "debs",
+    "path": "config_b_trajectories/airline_results.json",
+    "rev": "157415de88947ca2efec6ab16c6a6820fb6dc962",
+    "dataset": "debdootmiitd/tau3-bench-qwen3.6-35b-a3b-v0",
+    "bytes": 15791059,
+    "sha256": "0c9647d2f464b49683588f3262faade77130fed8af97a57e7e984abdeddca21a"
+  },
+  {
+    "name": "debs_airline_results",
+    "url": "https://huggingface.co/datasets/debdootmiitd/tau3-bench-qwen3.6-35b-a3b-v0/resolve/157415de88947ca2efec6ab16c6a6820fb6dc962/trajectories/airline_results.json",
+    "file": "debs_airline_results.json",
+    "license": "apache-2.0",
+    "source": "debs",
+    "path": "trajectories/airline_results.json",
+    "rev": "157415de88947ca2efec6ab16c6a6820fb6dc962",
+    "dataset": "debdootmiitd/tau3-bench-qwen3.6-35b-a3b-v0",
+    "bytes": 29158003,
+    "sha256": "baf80c1573d437e413eb25b233b50444bf986f22b00d2b32ec4c31c2f9a9e9da"
+  }
+]

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>检修排程 · 还要问几次？</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#152e40;--dim:#516776;--edge:#d8e2e6;--teal:#036d61;--soft:#e3f2ed;--amber:#904819;--cream:#fff0dc}
+body{margin:0;background:#f6f8f9;color:var(--ink);font:15px/1.63 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.28;letter-spacing:-.02em;margin:8px 0;text-wrap:balance}
+h2{font-size:18px}h3{font-size:15px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #b9cbd1;border-radius:7px;line-height:1.4;padding:8px 10px}
+button:hover:not(:disabled),select:hover{border-color:var(--teal);color:var(--teal)}
+button:disabled{color:#80929e;cursor:default;background:#f1f4f4}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #dd911b;outline-offset:2px}
+button[aria-pressed=true],button[aria-pressed=true]:hover,.primary:not(:disabled),.primary:not(:disabled):hover{background:var(--teal);border-color:var(--teal);color:white}
+select{width:100%;min-width:0;padding:9px 27px 9px 10px}
+main{max-width:1130px;margin:0 auto;padding:29px 25px 48px}
+header p,.small,small,footer{color:var(--dim);font-size:13px}
+header p{font-size:15px}
+.eyebrow{display:flex;gap:12px;align-items:center;justify-content:space-between;color:var(--teal);font-weight:650;letter-spacing:.06em;font-size:13px}
+.eyebrow b{border-left:7px solid var(--teal);padding-left:9px}
+.picks{display:flex;gap:7px;flex-wrap:wrap;margin:19px 0 10px}
+.picks button{font-size:13px;padding:7px 10px}
+.card{border:1px solid var(--edge);background:white;border-radius:12px;padding:20px}
+.controls{display:grid;grid-template-columns:.88fr 1fr 1.45fr;gap:13px 25px}
+label,.ctrl{display:block;min-width:0;font-size:13px;font-weight:550}
+label select,.ctrl .buttons{margin-top:5px;font-size:14px;font-weight:500}
+.buttons{display:flex;gap:5px}
+.buttons button{padding:8px 5px;flex:1}
+.layout{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.layout section{min-width:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.clock{font:600 12px/1.45 ui-monospace,monospace;color:var(--dim)}
+.machine{display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));gap:4px;align-items:center;margin:11px 0;font-size:13px}
+.cell{padding:6px 0;background:#f0f4f6;border:2px solid transparent;border-radius:5px;text-align:center;font-weight:550}
+.cell small{display:block;font-size:11px;font-weight:450}
+.cell.active{border-color:var(--teal)}
+.cell.off{background:var(--cream);color:var(--amber)}
+.cell.maybe{background:#e8eff5;color:#304e69}
+.legend{font-size:12px;color:var(--dim);margin:4px 0 18px}
+.steps{display:grid;gap:6px;margin:10px 0}
+.step{display:grid;grid-template-columns:23px 1fr auto;gap:8px;align-items:center;font-size:14px;text-align:left;min-height:44px;padding:7px 9px}
+.step small{font-size:12px}
+.step[aria-current=true]{background:#edf8f4;border-color:var(--teal)}
+.step span:first-child{color:var(--teal);font-weight:650}
+.callnav{display:flex;justify-content:flex-end;align-items:center;gap:7px}
+.callnav button{font-size:13px;padding:6px 12px}
+.status{padding:14px 15px;border-radius:8px;background:var(--soft);margin:9px 0 14px}
+.status h2{font-size:22px;color:var(--teal);line-height:1.4}
+.status p{margin-top:4px;font-size:14px}
+.status[data-action=escalate]{background:var(--cream)}
+.status[data-action=escalate] h2{color:var(--amber)}
+.status[data-action=defer],.status[data-action=ask]{background:#eaf0f6}
+.status[data-action=ask] h2,.status[data-action=defer] h2{color:#2b4b68}
+.costs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+.costs div{border-left:2px solid var(--edge);padding-left:11px}
+.costs strong{display:block;font-size:23px;line-height:1.35}
+.cloud{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.cloud span{background:#ecf1f5;border-radius:4px;font:500 12px/24px ui-monospace,monospace;text-align:center;min-width:27px}
+.cloud .good{background:var(--soft);color:var(--teal)}
+.cloud .late{color:var(--amber);background:var(--cream)}
+.cloud .truth{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.explain{margin-top:14px;font-size:14px;padding-top:12px;border-top:1px solid var(--edge)}
+.comparison{margin-top:14px}
+.comparison p{margin-top:10px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;margin:11px 0}
+th,td{padding:8px 9px;border-bottom:1px solid var(--edge)}
+th{font-size:13px;font-weight:550;color:var(--dim)}
+th:first-child,td:first-child{text-align:left}
+td button{padding:0;background:transparent;border:0;border-radius:0;border-bottom:1px dashed currentColor;color:var(--teal)}
+tr.selected{background:#eff8f5}tr.selected td{font-weight:600}
+summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin-top:14px}
+details p{font-size:14px;margin:8px 0}
+code{overflow-wrap:anywhere;font:13px/1.55 ui-monospace,monospace}
+footer{padding:18px 1px 0}
+@media(max-width:820px){
+  main{padding:19px 14px 35px}.layout{grid-template-columns:1fr}.controls{gap:12px}
+  .card{padding:16px}.buttons button{font-size:13px}
+}
+@media(max-width:620px){
+  .eyebrow{font-size:11px;letter-spacing:0}header p{font-size:14px}.controls{grid-template-columns:1fr 1fr;gap:10px}
+  .picks{display:grid;grid-template-columns:1fr 1fr}
+  .wide{grid-column:span 2}.card{padding:14px}.buttons{gap:4px}label select,.ctrl .buttons{font-size:13px}
+  .machine{grid-template-columns:23px repeat(5,minmax(0,1fr));gap:3px}
+  .cell{font-size:12px}.cell small{font-size:10px}.step{font-size:13px;gap:4px;grid-template-columns:17px 1fr auto;padding:6px}
+  .clock{font-size:11px}.step small{font-size:11px}
+  table{font-size:12px}td,th{padding:7px 3px;line-height:1.55}th{font-size:12px}
+  .buttons button{min-height:38px}
+}
+@media(max-width:410px){
+  main{padding:15px 9px 30px}.card{padding:12px}.steps .step{grid-template-columns:18px auto}.step small{grid-column:2}
+  .machine{gap:2px}.cell{line-height:1.42}.cell small span{display:block}.clock{width:100%}
+  .eyebrow span{display:none}h2{font-size:17px}.controls{gap:9px}.picks button{font-size:12px;padding:7px}
+  .buttons button{padding:7px 3px;font-size:12px}.ctrl{font-size:12px}.callnav button{padding:6px 9px}
+  .costs div{padding-left:6px}.costs small{font-size:12px}.costs strong{font-size:21px}td,th{padding:7px 2px;font-size:11px}
+}
+@media print{body{background:white}.card{break-inside:avoid}main{padding:0}.picks,.callnav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow"><b>EvalAnchor · 检修排程</b><span>16 个车间　/　912 条模拟路径</span></div>
+<h1>停机时间没问全，能提交排程吗？</h1>
+<p>检修系统只能回答指定时段内有没有停机。选一种停机安排，看看哪些问题足以确定交期。</p>
+</header>
+<div class="picks" aria-label="切换案例">
+<button data-preset="0">问两次就能交付</button><button data-preset="1">问一遍就要改期</button><button data-preset="2">查范围也会退步</button><button data-preset="3">按格收费会怎样</button>
+</div>
+<section class="controls card" aria-label="情景和计费">
+<label>车间<select id="shop"></select></label>
+<label>最迟完工时刻<select id="due"></select></label>
+<label class="wide">模拟停机 · 仅回答方可见<select id="world"></select></label>
+<div class="ctrl">一次能查多长<div class="buttons" id="tool"><button data-key="single">一格</button><button data-key="range">一段</button></div></div>
+<div class="ctrl">最多可以问<div class="buttons" id="budget"><button data-key="3">3 次</button><button data-key="all">不限</button></div></div>
+<div class="ctrl wide">查询如何计费<div class="buttons" id="charge"><button data-key="call">每问一次 1 点</button><button data-key="slot">每查一格 1 点</button></div></div>
+</section>
+<p class="small" style="margin:9px 3px 0">先让尽可能多的情况得到明确答复。能解决的数量相同，再选合计花费更低的问法。</p>
+<div class="layout">
+<section class="card">
+<div class="row"><h2>维护窗口</h2><span class="clock" id="clock"></span></div>
+<div id="timeline"></div><p class="legend">绿框是本次查询，橙色是模拟停机。时间段包含起点，不含终点。</p>
+<div class="row"><h3 id="round"></h3><div class="callnav"><button id="first">回到开头</button><button id="next" class="primary">下一问</button></div></div>
+<div class="steps" id="steps"></div>
+<p class="small">点任一问题，可查看回答后还剩哪些可能。按格计费时，重复查询也收费。</p>
+</section>
+<section class="card" aria-live="polite">
+<div class="costs" id="costs"></div>
+<div class="status" id="status"><h2 id="headline"></h2><p id="reason"></p></div>
+<div class="row"><h3 id="leftCount">仍可能的日历</h3><span class="small">深色框标出实际日历</span></div>
+<div class="cloud" id="left"></div>
+<p class="small" id="split"></p>
+<p class="explain" id="insight"></p>
+</section>
+</div>
+<section class="card comparison">
+<div class="row"><h2>在 912 种情况下分别试一遍</h2><span class="small" id="scope"></span></div>
+<table><thead><tr><th>查询方式</th><th>已确定</th><th>待查</th><th>调用</th><th>查格</th></tr></thead><tbody id="totals"></tbody></table>
+<p id="contrast"></p>
+<p class="small">已确定包括提交排程和确认需要改期。16 个车间各测三个期限，每个期限下的十九种日历等权。表里只统计查询，未计入预先求解和建树的耗时。</p>
+<details><summary>如果总问最能平分日历的问题呢？</summary>
+<p id="baseline"></p><p id="exampleTrace"></p>
+</details>
+<details><summary>如何判断能否提交，数字如何复核</summary>
+<p>两台机器各有五格。检修可能取消，或在其中一台占用一格或相邻两格。范围接口只回答一段里有没有停机，不透露具体哪一格。所有问题都在同一时刻回答，假定没有错报。</p>
+<p>如果存在同一张工序表能避开所有仍有可能的停机，并按时完工，就可以提交。如果每个剩余日历单独求解也都逾期，就申请调整期限。其他情况继续问，问完预算仍无法确定就转待查。预算受限时先让能决定的路径数最多，再让所选计费方式的合计成本最低。</p>
+<p>以上仅重放查证和排程决策。车间的原始作业来自 JSPLIB，检修窗口与回答由程序构造。离线页保留决策树和可行窗口集合。完整计划和复核方法在仓库 <code>examples/jobshop/questions/</code>，运行 <code>python3 run.py</code> 可重新算出统计表。</p>
+</details>
+</section>
+<footer>EvalAnchor　/　公开基准上的模拟实验　·　可离线操作</footer>
+</main>
+<script id="data" type="application/json">__TREES__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {shops,worlds,summary}=JSON.parse($("data").textContent);
+const masks=Object.fromEntries(worlds.map((w,i)=>[w,i]));
+const num=n=>n.toLocaleString('zh-CN');
+const id=n=>String(n).padStart(2,'0');
+const config={tool:'range',budget:'3',charge:'call'};
+const presets=[['ft06',1,0],['ft06',0,1],['ft06',2,4],['la05',0,8]];
+let cursor=Infinity;
+function key(tool=config.tool,charge=config.charge){
+ const per=tool==='range'&&charge==='slot';
+ return tool+'/'+(config.budget==='3'?(per?'perSlot3':'limit3'):(per?'perSlot':'decision'));
+}
+function span(q,shop){
+ const s=shop.slots.filter((_,i)=>q&(1<<i));
+ return s.length?'M'+s[0][0]+' ['+s[0][1]+', '+s.at(-1)[2]+')':'不停机';
+}
+function label(q,shop){return '#'+id(masks[q])+'　'+span(q,shop)}
+function options(el,arr){el.replaceChildren(...arr.map(([v,txt])=>new Option(txt,String(v))))}
+function setShop(due,world){
+ const shop=shops[$('shop').value];
+ options($('due'),shop.trials.map((trial,i)=>[i,String(trial.deadline)]));
+ options($('world'),worlds.map((q,i)=>[i,label(q,shop)]));
+ $('due').value=String(due);$('world').value=String(world);
+}
+function route(tree,actual,shop){
+ const steps=[];
+ let left=worlds;
+ while(Array.isArray(tree)){
+   const q=tree[0],yes=Boolean(actual&q);
+   left=left.filter(w=>Boolean(w&q)===yes);
+   steps.push({q,yes,left,span:span(q,shop),width:shop.slots.filter((_,i)=>q&(1<<i)).length});
+   tree=tree[yes?1:2];
+ }
+ return {steps,final:tree};
+}
+function render(){
+ const name=$('shop').value,shop=shops[name],e=Number($('due').value),w=Number($('world').value);
+ const actual=worlds[w],trial=shop.trials[e],trees=trial.trees;
+ const {steps,final}=route(trees[key()],actual,shop);
+ cursor=Math.min(cursor,steps.length);
+ const active=steps[cursor-1],left=active?active.left:worlds;
+ const feasible=q=>trial.covers.some(cover=>(q&cover)===q);
+ const possible=left.reduce((a,b)=>a|b,0),n=left.filter(feasible).length;
+ const action=cursor<steps.length?'ask':final;
+ const slots=steps.slice(0,cursor).reduce((a,x)=>a+x.width,0);
+ for(const group of Object.keys(config))
+   for(const b of $(group).children)b.setAttribute('aria-pressed',String(b.dataset.key===config[group]));
+ for(const b of document.querySelectorAll('[data-preset]')){
+   const [a,b1,b2]=presets[Number(b.dataset.preset)];
+   b.setAttribute('aria-pressed',String(name===a&&e===b1&&w===b2&&config.tool==='range'&&config.budget==='3'&&config.charge==='call'));
+ }
+ $('clock').textContent='当前 '+shop.now+'　/　截止 '+trial.deadline;
+ $('timeline').replaceChildren();
+ for(const base of [0,5]){
+   const track=document.createElement('div');track.className='machine';
+   track.innerHTML='<b>M'+shop.slots[base][0]+'</b>';
+   for(let i=base;i<base+5;i++){
+     const [,a,b]=shop.slots[i],bit=1<<i,down=actual&bit,open=possible&bit;
+     const cls=(down?' off':open?' maybe':'')+(active&&active.q&bit?' active':'');
+     track.innerHTML+='<div class="cell'+cls+'"><small>'+a+'<span>–'+b+'</span></small>'+(down?'停机':open?'未排除':'已排除')+'</div>';
+   }
+   $('timeline').append(track);
+ }
+ $('steps').replaceChildren();
+ steps.forEach((step,i)=>{
+   const button=document.createElement('button');button.className='step';
+   button.setAttribute('aria-current',String(i+1===cursor));
+   button.innerHTML='<span>'+id(i+1)+'</span><span>'+step.span+' 有停机吗？</span><small>'+
+       (i<cursor?(step.yes?'有':'没有')+' · 余 '+step.left.length+' 种':'查看回答')+'</small>';
+   button.onclick=()=>{cursor=i+1;render();$('steps').children[i].focus({preventScroll:true})};
+   $('steps').append(button);
+ });
+ $('round').textContent='已问 '+cursor+' / '+steps.length+' 次';
+ $('first').disabled=!cursor;$('next').disabled=cursor===steps.length;
+ $('next').textContent=cursor===steps.length?'已问完':'下一问';
+ $('costs').innerHTML=[['调用次数',cursor],['查询格数',slots],['当前花费',(config.charge==='slot'?slots:cursor)+' 点']].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+ $('status').dataset.action=action;
+ $('headline').textContent={commit:'可以提交',escalate:'需调整期限',ask:'还需查证',defer:'预算用完，暂不提交'}[action];
+ let why;
+ if(feasible(possible)){
+   why='存在一张排程，能避开余下 '+left.length+' 种日历中所有可能的停机，并在 '+trial.deadline+' 以内完工。';
+   if(name==='ft06'&&e===1&&possible===33)why='一张排程能同时避开 M4 的 [23, 27) 和 M5 的 [18, 22)。它在时刻 57 完工，早于期限 59。';
+ }else if(!n)why='余下 '+left.length+' 种日历逐个求解，都无法在 '+trial.deadline+' 以内完工。需要调整交期或其他约束。';
+ else if(n===left.length)why='每种日历单独看都能按期交付，但找不到一张共同达标的排程。';
+ else why='余下日历里，'+n+' 种能按期交付，'+(left.length-n)+' 种不能。此时直接交单和直接改期都有可能出错。';
+ $('reason').textContent=why;
+ $('leftCount').textContent='剩余 '+left.length+' 种日历';
+ $('left').innerHTML=left.map(q=>'<span class="'+(feasible(q)?'good':'late')+(q===actual?' truth':'')+'" title="'+label(q,shop)+'">'+id(masks[q])+'</span>').join('');
+ $('split').textContent='单独求解　绿 '+n+' 种按期　橙 '+(left.length-n)+' 种逾期';
+ const other=config.tool==='single'?'range':'single',alt=route(trees[key(other)],actual,shop);
+ const verbs={defer:'仍待查',commit:'可提交',escalate:'需改期'};
+ const reads=alt.steps.reduce((s,x)=>s+x.width,0);
+ $('insight').textContent='同一个日历若改为'+(other==='single'?'只查一格':'允许查一段')+'，问完共 '+alt.steps.length+' 次，读 '+reads+' 格，'+verbs[alt.final]+'。';
+ $('scope').textContent=(config.budget==='3'?'每条最多 3 次':'不限制次数')+'　/　'+(config.charge==='slot'?'按格计费':'按次计费');
+ const table=$('totals');table.replaceChildren();
+ for(const [tool,price,title] of [['single','call','查一格'],['range','call','查一段 · 按次'],['range','slot','查一段 · 按格']]){
+   const k=key(tool,price),s=summary[k],tr=document.createElement('tr');
+   if(k===key())tr.className='selected';
+   tr.innerHTML='<td><button>'+title+'</button></td>'+[s.commit+s.escalate,s.defer,s.calls,s.slots].map(v=>'<td>'+num(v)+'</td>').join('');
+   tr.querySelector('button').onclick=()=>{config.tool=tool;config.charge=price;restart()};
+   table.append(tr);
+ }
+ const cmpKey=config.tool+'/'+(config.budget==='3'?'balanced3':'balanced_best');
+ const cmp=route(trees[cmpKey],actual,shop),base=summary[cmpKey],reference=summary[key(config.tool,'call')];
+ $('baseline').textContent='使用同一查询接口，按调用次数比较。每次尽量把候选分成同样大的两组。如果有多种问法都能做到，就选择后续结果最好的那一种。这样能确定 '+(base.commit+base.escalate)+' 种情况，合计调用 '+num(base.calls)+' 次。允许直接按交期选问题时，可确定 '+(reference.commit+reference.escalate)+' 种，合计调用 '+num(reference.calls)+' 次。';
+ $('exampleTrace').textContent='按平分策略依次检查 '+cmp.steps.map(x=>x.span+' '+(x.yes?'有':'没有')).join(' → ')+'。结果为'+verbs[cmp.final]+'。';
+ $('contrast').textContent=config.budget==='3'?
+  '每次只查一格，有 420 种情况能确定结果。允许按次查一段后，新增 430 种，同时有 20 种从能确定变成待查。两种计费方式都能解决 830 种，解决的对象却会变。':
+  '按次查一段，合计少调用 1,818 次，却多查 2,185 格。若每格都要付费，最省的问法又回到逐格查询。';
+}
+function restart(){cursor=Infinity;render()}
+function preset(i){
+ const [name,extra,world]=presets[i];$('shop').value=name;
+ Object.assign(config,{tool:'range',budget:'3',charge:'call'});
+ setShop(extra,world);restart();
+}
+options($('shop'),Object.keys(shops).map(name=>[name,name.toUpperCase()]));
+for(const k of Object.keys(config))for(const b of $(k).children)b.onclick=()=>{config[k]=b.dataset.key;restart()};
+for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>preset(Number(b.dataset.preset));
+$('shop').onchange=()=>{setShop($('due').value,$('world').value);restart()};
+$('world').onchange=$('due').onchange=restart;
+$('first').onclick=()=>{cursor=0;render()};
+$('next').onclick=()=>{cursor++;render()};
+preset(0);
+</script>
+</body>
+</html>

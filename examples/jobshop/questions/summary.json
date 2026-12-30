@@ -1,0 +1,928 @@
+{
+  "sha256": {
+    "protocol.json": "1940d2007135cfea430b1ce968f98a99ba681137dbbad9e2e985e43781a986ee",
+    "frontiers.json": "a9e1bb597785f28684113733a06e7d4fabd4b1701cc5a22e16951c6f3f49210e"
+  },
+  "public": {
+    "shops": 16,
+    "worldsPerDeadline": 19,
+    "positive": 810,
+    "negative": 654,
+    "cpCallsAfterFreezing": 2247,
+    "totals": {
+      "single/identify": {
+        "commit": 422,
+        "escalate": 490,
+        "defer": 0,
+        "calls": 5040,
+        "slots": 5040,
+        "maxCalls": 10
+      },
+      "single/balanced": {
+        "commit": 422,
+        "escalate": 490,
+        "defer": 0,
+        "calls": 4326,
+        "slots": 4326,
+        "maxCalls": 10
+      },
+      "single/balanced_best": {
+        "commit": 422,
+        "escalate": 490,
+        "defer": 0,
+        "calls": 4064,
+        "slots": 4064,
+        "maxCalls": 10
+      },
+      "single/decision": {
+        "commit": 422,
+        "escalate": 490,
+        "defer": 0,
+        "calls": 4034,
+        "slots": 4034,
+        "maxCalls": 10
+      },
+      "single/limit1": {
+        "commit": 33,
+        "escalate": 102,
+        "defer": 777,
+        "calls": 912,
+        "slots": 912,
+        "maxCalls": 1
+      },
+      "single/limit2": {
+        "commit": 85,
+        "escalate": 191,
+        "defer": 636,
+        "calls": 1734,
+        "slots": 1734,
+        "maxCalls": 2
+      },
+      "single/limit3": {
+        "commit": 139,
+        "escalate": 281,
+        "defer": 492,
+        "calls": 2464,
+        "slots": 2464,
+        "maxCalls": 3
+      },
+      "single/balanced3": {
+        "commit": 129,
+        "escalate": 284,
+        "defer": 499,
+        "calls": 2468,
+        "slots": 2468,
+        "maxCalls": 3
+      },
+      "range/identify": {
+        "commit": 422,
+        "escalate": 490,
+        "defer": 0,
+        "calls": 3936,
+        "slots": 8496,
+        "maxCalls": 5
+      },
+      "range/balanced": {
+        "commit": 422,
+        "escalate": 490,
+        "defer": 0,
+        "calls": 2772,
+        "slots": 7188,
+        "maxCalls": 5
+      },
+      "range/balanced_best": {
+        "commit": 422,
+        "escalate": 490,
+        "defer": 0,
+        "calls": 2578,
+        "slots": 7104,
+        "maxCalls": 5
+      },
+      "range/decision": {
+        "commit": 422,
+        "escalate": 490,
+        "defer": 0,
+        "calls": 2216,
+        "slots": 6219,
+        "maxCalls": 5
+      },
+      "range/limit1": {
+        "commit": 38,
+        "escalate": 243,
+        "defer": 631,
+        "calls": 912,
+        "slots": 2717,
+        "maxCalls": 1
+      },
+      "range/limit2": {
+        "commit": 256,
+        "escalate": 394,
+        "defer": 262,
+        "calls": 1701,
+        "slots": 5900,
+        "maxCalls": 2
+      },
+      "range/limit3": {
+        "commit": 384,
+        "escalate": 446,
+        "defer": 82,
+        "calls": 2220,
+        "slots": 6269,
+        "maxCalls": 3
+      },
+      "range/balanced3": {
+        "commit": 295,
+        "escalate": 378,
+        "defer": 239,
+        "calls": 2285,
+        "slots": 6891,
+        "maxCalls": 3
+      },
+      "range/perSlot": {
+        "commit": 422,
+        "escalate": 490,
+        "defer": 0,
+        "calls": 4034,
+        "slots": 4034,
+        "maxCalls": 10
+      },
+      "range/perSlot3": {
+        "commit": 382,
+        "escalate": 448,
+        "defer": 82,
+        "calls": 2365,
+        "slots": 5583,
+        "maxCalls": 3
+      }
+    },
+    "paired": {
+      "single/decision -> range/decision": {
+        "shorter": 629,
+        "tie": 195,
+        "longer": 88
+      },
+      "single/limit3 -> range/limit3": {
+        "gained": 430,
+        "tie": 274,
+        "shorter": 105,
+        "lost": 20,
+        "longer": 83
+      },
+      "single/identify -> single/decision": {
+        "tie": 240,
+        "shorter": 596,
+        "longer": 76
+      },
+      "single/balanced -> single/decision": {
+        "tie": 580,
+        "shorter": 252,
+        "longer": 80
+      },
+      "single/balanced_best -> single/decision": {
+        "tie": 770,
+        "shorter": 90,
+        "longer": 52
+      },
+      "single/balanced3 -> single/limit3": {
+        "tie": 831,
+        "lost": 31,
+        "gained": 38,
+        "shorter": 7,
+        "longer": 5
+      },
+      "range/identify -> range/decision": {
+        "shorter": 761,
+        "tie": 131,
+        "longer": 20
+      },
+      "range/balanced -> range/decision": {
+        "shorter": 438,
+        "tie": 430,
+        "longer": 44
+      },
+      "range/balanced_best -> range/decision": {
+        "shorter": 350,
+        "tie": 501,
+        "longer": 61
+      },
+      "range/balanced3 -> range/limit3": {
+        "gained": 162,
+        "tie": 537,
+        "shorter": 134,
+        "longer": 74,
+        "lost": 5
+      }
+    },
+    "byShop": {
+      "ft06": [
+        {
+          "due": 55,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 39,
+            "range/balanced_best": 36,
+            "range/decision": 29
+          }
+        },
+        {
+          "due": 59,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 80,
+            "single/decision": 80,
+            "range/identify": 82,
+            "range/balanced": 54,
+            "range/balanced_best": 49,
+            "range/decision": 30
+          }
+        },
+        {
+          "due": 63,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 103,
+            "single/balanced_best": 82,
+            "single/decision": 82,
+            "range/identify": 82,
+            "range/balanced": 73,
+            "range/balanced_best": 65,
+            "range/decision": 59
+          }
+        }
+      ],
+      "la01": [
+        {
+          "due": 666,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 39,
+            "range/balanced_best": 36,
+            "range/decision": 29
+          }
+        },
+        {
+          "due": 711,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 83,
+            "single/balanced_best": 80,
+            "single/decision": 80,
+            "range/identify": 82,
+            "range/balanced": 59,
+            "range/balanced_best": 56,
+            "range/decision": 45
+          }
+        },
+        {
+          "due": 756,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 103,
+            "single/balanced_best": 90,
+            "single/decision": 86,
+            "range/identify": 82,
+            "range/balanced": 73,
+            "range/balanced_best": 68,
+            "range/decision": 60
+          }
+        }
+      ],
+      "la02": [
+        {
+          "due": 655,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 39,
+            "range/balanced_best": 36,
+            "range/decision": 29
+          }
+        },
+        {
+          "due": 699,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 80,
+            "single/decision": 80,
+            "range/identify": 82,
+            "range/balanced": 54,
+            "range/balanced_best": 49,
+            "range/decision": 30
+          }
+        },
+        {
+          "due": 743,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 103,
+            "single/balanced_best": 91,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 76,
+            "range/balanced_best": 65,
+            "range/decision": 59
+          }
+        }
+      ],
+      "la03": [
+        {
+          "due": 597,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 39,
+            "range/balanced_best": 36,
+            "range/decision": 29
+          }
+        },
+        {
+          "due": 637,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 80,
+            "single/decision": 80,
+            "range/identify": 82,
+            "range/balanced": 54,
+            "range/balanced_best": 49,
+            "range/decision": 30
+          }
+        },
+        {
+          "due": 677,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 98,
+            "single/balanced_best": 91,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 76,
+            "range/balanced_best": 65,
+            "range/decision": 59
+          }
+        }
+      ],
+      "la04": [
+        {
+          "due": 590,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 39,
+            "range/balanced_best": 36,
+            "range/decision": 29
+          }
+        },
+        {
+          "due": 630,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 88,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 72,
+            "range/balanced_best": 61,
+            "range/decision": 54
+          }
+        },
+        {
+          "due": 670,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 101,
+            "single/balanced_best": 90,
+            "single/decision": 86,
+            "range/identify": 82,
+            "range/balanced": 71,
+            "range/balanced_best": 66,
+            "range/decision": 60
+          }
+        }
+      ],
+      "la05": [
+        {
+          "due": 593,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 93,
+            "single/balanced_best": 93,
+            "single/decision": 93,
+            "range/identify": 82,
+            "range/balanced": 51,
+            "range/balanced_best": 51,
+            "range/decision": 51
+          }
+        },
+        {
+          "due": 633,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 86,
+            "single/balanced_best": 80,
+            "single/decision": 80,
+            "range/identify": 82,
+            "range/balanced": 57,
+            "range/balanced_best": 52,
+            "range/decision": 39
+          }
+        },
+        {
+          "due": 673,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 81,
+            "single/balanced_best": 79,
+            "single/decision": 75,
+            "range/identify": 82,
+            "range/balanced": 61,
+            "range/balanced_best": 55,
+            "range/decision": 48
+          }
+        }
+      ],
+      "la06": [
+        {
+          "due": 926,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 93,
+            "single/balanced_best": 93,
+            "single/decision": 93,
+            "range/identify": 82,
+            "range/balanced": 51,
+            "range/balanced_best": 51,
+            "range/decision": 51
+          }
+        },
+        {
+          "due": 988,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 91,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 67,
+            "range/balanced_best": 57,
+            "range/decision": 52
+          }
+        },
+        {
+          "due": 1050,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 88,
+            "single/balanced_best": 73,
+            "single/decision": 72,
+            "range/identify": 82,
+            "range/balanced": 56,
+            "range/balanced_best": 53,
+            "range/decision": 43
+          }
+        }
+      ],
+      "la07": [
+        {
+          "due": 890,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 39,
+            "range/balanced_best": 36,
+            "range/decision": 29
+          }
+        },
+        {
+          "due": 950,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 83,
+            "single/balanced_best": 80,
+            "single/decision": 80,
+            "range/identify": 82,
+            "range/balanced": 52,
+            "range/balanced_best": 49,
+            "range/decision": 34
+          }
+        },
+        {
+          "due": 1010,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 103,
+            "single/balanced_best": 92,
+            "single/decision": 88,
+            "range/identify": 82,
+            "range/balanced": 78,
+            "range/balanced_best": 70,
+            "range/decision": 64
+          }
+        }
+      ],
+      "la08": [
+        {
+          "due": 863,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 39,
+            "range/balanced_best": 36,
+            "range/decision": 29
+          }
+        },
+        {
+          "due": 921,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 88,
+            "single/balanced_best": 83,
+            "single/decision": 83,
+            "range/identify": 82,
+            "range/balanced": 62,
+            "range/balanced_best": 54,
+            "range/decision": 47
+          }
+        },
+        {
+          "due": 979,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 101,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 73,
+            "range/balanced_best": 68,
+            "range/decision": 59
+          }
+        }
+      ],
+      "la09": [
+        {
+          "due": 951,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 39,
+            "range/balanced_best": 36,
+            "range/decision": 29
+          }
+        },
+        {
+          "due": 1015,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 103,
+            "single/balanced_best": 95,
+            "single/decision": 95,
+            "range/identify": 82,
+            "range/balanced": 78,
+            "range/balanced_best": 75,
+            "range/decision": 72
+          }
+        },
+        {
+          "due": 1079,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 92,
+            "single/balanced_best": 81,
+            "single/decision": 81,
+            "range/identify": 82,
+            "range/balanced": 62,
+            "range/balanced_best": 60,
+            "range/decision": 50
+          }
+        }
+      ],
+      "la10": [
+        {
+          "due": 958,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 93,
+            "single/balanced_best": 93,
+            "single/decision": 93,
+            "range/identify": 82,
+            "range/balanced": 51,
+            "range/balanced_best": 51,
+            "range/decision": 51
+          }
+        },
+        {
+          "due": 1022,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 91,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 69,
+            "range/balanced_best": 64,
+            "range/decision": 59
+          }
+        },
+        {
+          "due": 1086,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 79,
+            "single/balanced_best": 69,
+            "single/decision": 69,
+            "range/identify": 82,
+            "range/balanced": 54,
+            "range/balanced_best": 51,
+            "range/decision": 41
+          }
+        }
+      ],
+      "la11": [
+        {
+          "due": 1222,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 88,
+            "single/balanced_best": 88,
+            "single/decision": 88,
+            "range/identify": 82,
+            "range/balanced": 46,
+            "range/balanced_best": 46,
+            "range/decision": 46
+          }
+        },
+        {
+          "due": 1304,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 96,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 71,
+            "range/balanced_best": 66,
+            "range/decision": 59
+          }
+        },
+        {
+          "due": 1386,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 73,
+            "single/balanced_best": 69,
+            "single/decision": 69,
+            "range/identify": 82,
+            "range/balanced": 54,
+            "range/balanced_best": 51,
+            "range/decision": 41
+          }
+        }
+      ],
+      "la12": [
+        {
+          "due": 1039,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 39,
+            "range/balanced_best": 36,
+            "range/decision": 29
+          }
+        },
+        {
+          "due": 1109,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 98,
+            "single/balanced_best": 95,
+            "single/decision": 95,
+            "range/identify": 82,
+            "range/balanced": 78,
+            "range/balanced_best": 75,
+            "range/decision": 72
+          }
+        },
+        {
+          "due": 1179,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 94,
+            "single/balanced_best": 81,
+            "single/decision": 81,
+            "range/identify": 82,
+            "range/balanced": 62,
+            "range/balanced_best": 60,
+            "range/decision": 50
+          }
+        }
+      ],
+      "la13": [
+        {
+          "due": 1150,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 39,
+            "range/balanced_best": 36,
+            "range/decision": 29
+          }
+        },
+        {
+          "due": 1227,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 98,
+            "single/balanced_best": 95,
+            "single/decision": 95,
+            "range/identify": 82,
+            "range/balanced": 78,
+            "range/balanced_best": 75,
+            "range/decision": 72
+          }
+        },
+        {
+          "due": 1304,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 94,
+            "single/balanced_best": 81,
+            "single/decision": 81,
+            "range/identify": 82,
+            "range/balanced": 62,
+            "range/balanced_best": 60,
+            "range/decision": 50
+          }
+        }
+      ],
+      "la14": [
+        {
+          "due": 1292,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 93,
+            "single/balanced_best": 93,
+            "single/decision": 93,
+            "range/identify": 82,
+            "range/balanced": 51,
+            "range/balanced_best": 51,
+            "range/decision": 51
+          }
+        },
+        {
+          "due": 1379,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 96,
+            "single/balanced_best": 90,
+            "single/decision": 90,
+            "range/identify": 82,
+            "range/balanced": 71,
+            "range/balanced_best": 69,
+            "range/decision": 63
+          }
+        },
+        {
+          "due": 1466,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 71,
+            "single/balanced_best": 69,
+            "single/decision": 68,
+            "range/identify": 82,
+            "range/balanced": 52,
+            "range/balanced_best": 51,
+            "range/decision": 41
+          }
+        }
+      ],
+      "la15": [
+        {
+          "due": 1207,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 85,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 39,
+            "range/balanced_best": 36,
+            "range/decision": 29
+          }
+        },
+        {
+          "due": 1288,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 90,
+            "single/balanced_best": 85,
+            "single/decision": 85,
+            "range/identify": 82,
+            "range/balanced": 66,
+            "range/balanced_best": 58,
+            "range/decision": 48
+          }
+        },
+        {
+          "due": 1369,
+          "calls": {
+            "single/identify": 105,
+            "single/balanced": 101,
+            "single/balanced_best": 83,
+            "single/decision": 83,
+            "range/identify": 82,
+            "range/balanced": 68,
+            "range/balanced_best": 66,
+            "range/decision": 57
+          }
+        }
+      ]
+    }
+  },
+  "noticeReplay": {
+    "oldErrors": {
+      "invalid": 9,
+      "commit": 1,
+      "clarify": 3
+    },
+    "resolvedPathsPerMethod": 216,
+    "meanCallsUniform": "57/28",
+    "meanCallsHint": "3733/2016",
+    "unweightedPairs": {
+      "tie": 195,
+      "shorter": 19,
+      "longer": 2
+    },
+    "formerWrongCommits": {
+      "t17": {
+        "optimal/5": {
+          "uniform": {
+            "slots": [
+              7,
+              5,
+              8
+            ],
+            "action": "commit"
+          },
+          "hint": {
+            "slots": [
+              8,
+              7,
+              5
+            ],
+            "action": "commit"
+          }
+        },
+        "optimal/7": {
+          "uniform": {
+            "slots": [
+              7,
+              5,
+              8
+            ],
+            "action": "commit"
+          },
+          "hint": {
+            "slots": [
+              8
+            ],
+            "action": "commit"
+          }
+        }
+      }
+    }
+  }
+}

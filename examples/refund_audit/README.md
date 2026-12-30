@@ -8,6 +8,8 @@
 
 **一条答复同时说明多笔退款时**，请用[多订单核对](batch/README.md)或[下载逐笔交互页](batch/demo.html?raw=1)。这里的单笔规则仍排除多次写入。扩展实验把 150 条不同的答复与 502 笔记录逐单绑定，再检查换一种订单排列是否会产生误报。
 
+**“各退 30 美元”和“合退 30 美元”能分清吗？** [小计、总额和每笔退款](links/README.md)给出保留原文位置的检查函数、48 对合成改写和 6 份新公开日志上的复核。
+
 ## 复核一条记录
 
 以 [GPT-4.1 mini 公开文件](https://raw.githubusercontent.com/sierra-research/tau2-bench/1b67be7813943253b9f3c12620507d961087ec2c/web/leaderboard/public/submissions/gpt-4-1-mini_openai_2024-06-20/trajectories/gpt-4.1-mini-2025-04-14_airline_base_gpt-4.1-2025-04-14_4trials.json) 的 `simulations[121]` 为例。所有下标从零开始。

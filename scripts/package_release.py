@@ -22,6 +22,26 @@ from release_policy import ROOT_FILES, DIRECTORIES, excluded, release_version
 
 ARCHIVE_PREFIX = f"evalanchor-{release_version()}"
 REQUIRED_EVIDENCE = frozenset({
+    *{f"examples/jobshop/questions/{name}" for name in (
+        "README.md", "audit.py", "bench.py", "demo.html", "export.py", "frontiers.json", "history.py",
+        "planner.py", "protocol.json", "run.py", "solve.py", "summary.json", "template.html",
+        "workshop.py")},
+    *{f"examples/refund_audit/links/{name}" for name in (
+        "README.md", "cache_check.py", "check_claims.py", "choices.py", "claims/confirmation.json",
+        "claims/labels.json", "claims/lock.json", "claims/messages.json", "claims/pairs.json",
+        "claims/plan.md", "claims/readers.json", "claims/submissions.json", "claims/summary.json",
+        "data/cache.json", "data/candidates.json", "data/development.json", "data/external-ref.json",
+        "data/labels.json", "data/locations.json", "data/pairs.json", "data/questions.json",
+        "data/sources.json", "data/submissions.json", "data/summary.json", "demo.html", "export.py",
+        "generate.py", "inputs.py", "lock.json", "measure.py", "menu_worker.py", "methods.py",
+        "protocol.md", "sources.md", "template.html", "verify.py", "worker.py",
+        "visibility.py", "visibility.md", "data/visibility.json")},
+    "src/evalanchor/refund_coverage.py", "tests/test_refund_coverage.py",
+    "src/evalanchor/refund_claims.py", "src/evalanchor/refund_links.py", "src/evalanchor/refund_review.py",
+    "src/evalanchor/closeout.py", "src/evalanchor/templates/closeout.html",
+    "docs/orderops-closeout.html", "docs/orderops-closeout.md", "docs/figures/orderops-closeout.png",
+    "tests/test_refund_claims.py", "tests/test_refund_links.py", "tests/test_refund_audit.py",
+    "tests/test_jobshop_questions.py", "tests/test_closeout.py",
     *{f"examples/jobshop/notices/{name}" for name in (
         "README.md", "analysis.py", "check_notices.py", "demo.html", "design.md", "engine.py",
         "evidence/generations.json", "evidence/manifest.json", "evidence/summary.json", "experiment.py",

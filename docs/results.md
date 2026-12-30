@@ -1,63 +1,35 @@
-# v0.1 历史结果与证据边界
+# v0.1 静态评测结果
 
-日期：2026-10-29。软件测试、框架互操作、真实模型推理分别记录，不混为一个“模型准确率”。
+2026 年 10 月 29 日记录。两次模型运行使用同一批 16 条合成输入。另有一套 64 条输入的固定输出测试，用来核对评分器和框架适配器。两套结果分开列出。
 
-## 真实上游框架执行
+## 两个模型在哪些题上失分
 
-Inspect AI 0.3.286 与 Promptfoo 0.125.1 分别执行128条（64条case × 2）。输入为自建套件，输出为确定性baseline夹具。原始输出回导后均为80/128通过，与40/64同一比例一致。两份原生日志、Inspect二进制`.eval`及导入run都保留；SHA256见[收据](../examples/integrations/verified/receipt.json)。
+每个情境只取一种表达，中英文各 8 条。两次运行均仅向模型发送 `messages`，不发送参考答案。每题生成一次，保留原始输出，没有重试或修复。
 
-这个结果证明上游真实执行、日志解析、ID/输入匹配与重评分可工作。由于模型是mock / fixture，不能将62.5%当模型表现。最初Promptfoo清洗改写hex摘要的失败促成编码修复；不是关闭清洗后忽略差异。
+| 配置 | 通过 | 生成 token | 耗时合计 |
+|---|---:|---:|---:|
+| Qwen2.5-0.5B-Instruct，本地 Metal，bfloat16，贪心解码，上限 192 | 2/16 | 636 | 约 8.85 秒 |
+| GPT-6 Luna，Responses API，`reasoning=none`，上限 256 | 15/16 | 394 | 约 54.47 秒 |
 
-## 原生执行与回归反例
+**Qwen。** 多条回答在 JSON 外加了 Markdown 代码围栏，严格解析失败。其余错误还涉及日期时区、缺失价格、引用 ID 和退款单位。可从[运行记录](../artifacts/local-qwen-final/run.json)核对输出、token ID 和权重摘要。计时包括逐条生成和计分，不含模型加载与权重核验。
 
-64条合成案例、16组、2次重复。baseline 62.5%，candidate 87.5%，fixed 100%。candidate 有8个关键案例、2组、16次配对观察退化，固定合同门禁FAIL；fixed没有这些退化，但当前采样不支持总体推断，INCONCLUSIVE。
+**Luna。** `refund_preview-2` 先输出正确 JSON，随后附加字符和第二段 JSON。解析器报 `Extra data`，因此这一题失败。16 次响应全部完成，没有截断。共用 1,350 个输入 token、394 个输出 token，按[当时采用的费率](openai-budget.md)估算为 0.000332 美元。计时取逐次请求耗时，包含网络往返。[运行摘要](../artifacts/openai-luna-smoke/smoke-summary.json)保留了请求与计费字段的覆盖情况。
 
-保存的[候选比较](../artifacts/demo/comparison-candidate.json)、[修复比较](../artifacts/demo/comparison-fixed.json)均可从raw重新计算。`scripts/verify_release.py`必须逐字段复算一致，而不只检查某个摘要数字。
+[配对结果](../artifacts/openai-luna-smoke/comparison-qwen-luna.json)中，Luna 多通过 13 条，另 3 条持平。模型、推理实现和生成上限同时变化。手写情境未按明确的目标分布独立抽样，统计判断为 `INCONCLUSIVE`。本地与远端耗时包含不同步骤，不适合直接比较推理速度。
 
-## 真实本机模型推理
+## 固定输出如何检验评分器
 
-对已存在的 **Qwen2.5-0.5B-Instruct** safetensors权重做一次16条、8中8英、greedy推理。Apple Metal / bfloat16，max_new_tokens=192，0重试，模型只看messages，没有微调、输出修复或规则兜底。
+64 条输入来自 16 个情境，每种表达重复两次。`candidate` 的通过数由 40/64 提高到 56/64，但在 2 个关键情境中退化，涉及 8 条输入、16 次配对，判断为 `FAIL`。`fixed` 通过 64/64，未再触发这两组退化，仍缺少总体推断条件。见[候选对比](../artifacts/demo/comparison-candidate.json)与[修复对比](../artifacts/demo/comparison-fixed.json)。
 
-| 项目 | 实测 |
-|---|---:|
-| 完成 / 调用失败 | 16 / 0 |
-| 严格合同通过 | 2/16（12.5%） |
-| 生成token总数 | 636 |
-| 记录的逐条推理时间合计 | 约8.85秒 |
+Inspect AI 0.3.286 和 Promptfoo 0.125.1 各运行了 128 次，输入均为上述合成套件，输出取固定的 `baseline`。导回本地重新评分，各通过 80 次。Promptfoo 最初会在清洗日志时改写十六进制摘要，导入器因此无法匹配样本。导出器改用带算法标识的摘要字节数组，保留了上游清洗步骤。[集成收据](../examples/integrations/verified/receipt.json)记录了两个框架的日志位置与哈希。
 
-时间只包含逐条`generate`与计分，不包含首次模型加载、权重哈希和依赖安装；不得用作完整冷启动吞吐或生产延迟结论。真实权重、tokenizer、配置manifest与原始token IDs在[run.json](../artifacts/local-qwen-final/run.json)中，权重文件不随项目发布。
+## 离线复核
 
-多条输出使用Markdown代码围栏，因此严格JSON合同判0；另有时区、价格缺失、引用ID及退款单位错误。分数低是真实保留的证据，不提取/修复JSON以美化指标。该16条有限合同集不是通用能力排名，不能将它单独解释为通用能力。与OpenAI的同题对照及配置差异见下文。
-
-沙箱环境的首次MPS访问失败发生在生成之前；随后在本机授权Metal环境中完成上述16条。失败状态保留于开发运行材料，不计为模型能力结果。
-
-## OpenAI API真实实测
-
-在用户授权的小预算内，对同一份16条、8中8英手写套件执行 **GPT-6 Luna / Responses API**。16次请求，0重试，单条max_output_tokens=256、reasoning=none、store=false；未发送参考答案或标签。首次旧凭据认证失败，更新后认证通过，随后才开始生成。
-
-| 项目 | 实测 |
-|---|---:|
-| 完成 / 调用失败 / 输出截断 | 16 / 0 / 0 |
-| 严格合同通过 | 15/16（93.75%） |
-| 输入 / 输出 / 总token | 1350 / 394 / 1744 |
-| 依据返回用量与已核验单价估算 | $0.000332 |
-| 记录的逐条请求耗时合计 | 约54.47秒 |
-
-费用依据response中的default服务层、零cached/cache-write token及gpt-6-luna模型标识计算，**不是读取到账户账单**。执行前保守估计$0.01187625，实际生成较短；预算计划、原始Responses响应及[执行摘要](../artifacts/openai-luna-smoke/smoke-summary.json)均保留。价格来源见[预算说明](openai-budget.md)。
-
-唯一失败为 `refund_preview-2`：模型生成正确JSON后，又追加无关字符和第二段JSON，严格解析返回Extra data。原始输出保留，未截取第一段来提升分数，也未重试该题。
-
-与Qwen比较的题目、分组、参考答案、评分规则和重复网格完全一致；[逐条报告](../artifacts/openai-luna-smoke/index.html)显示12.5%→93.75%、13条改善、3条持平、0条退化，整体仍为 **INCONCLUSIVE**。这是两套目标配置的有限样本对照：本地模型greedy、上限192 token，远端模型reasoning=none、上限256 token；不是仅改变模型权重的控制实验。CPU/GPU、网络与推理实现均不同，不将两者耗时作为公平速度排名。16个手写情境未声明独立随机抽样，高分不能证明通用能力或生产可靠性。
-
-## 如何独立复核
+在仓库根目录用 Python 3.12 或更高版本运行。第一步从 Git 中的压缩分片恢复原始框架日志，第二步重新计算 v0.1 的 7 项检查。两步都不调用模型。
 
 ```bash
-PYTHONPATH=src python scripts/verify_release.py --v1-only
-python -m pytest -q
+python3 scripts/restore_evidence.py
+PYTHONPATH=src python3 scripts/verify_release.py --v1-only
 ```
 
-这些命令重算保存证据并测软件，不会重新调用付费API或重新生成模型输出。GitHub Actions配置已提供；只有实际远端run完成后才能称远端CI通过。
-
-## 软件发布验收
-
-本地Python 3.12.14：280项测试与13项子测试通过，7组保存证据复算通过。wheel在全新虚拟环境中以 `--no-index --no-deps` 安装，并从源码目录之外运行demo，观察到预期FAIL / INCONCLUSIVE。报告筛选、失败原文与JSON导出已在浏览器核对。详见[发布记录](../artifacts/release-verification.json)。远端GitHub CI尚未运行。
+[历史发布记录](../artifacts/release-verification.json)对应当时的 Python 3.12.14 环境，含 280 项测试和 13 项子测试。当前版本的检查结果按[提交记录](https://github.com/1766421040-ux/evalanchor/actions/workflows/verify.yml)查看。

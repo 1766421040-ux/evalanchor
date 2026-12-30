@@ -1,0 +1,1625 @@
+{
+  "seal": "5e36c042ce1d227c3ef3cb1b6c2ec9d0c94c62384abba645783ca8876bf81075",
+  "receipts": {
+    "development": "6f5c5598aa26b2b059495b3fc5916eae1a6c5ec35d340e8a69904987ad09f94f",
+    "pairs": "fe0e395182b9b307b3402e9b1243750b8f59015ee2e21598fa6db480a728b1b4",
+    "submissions": "80ab11ff9e9a2ce6d0bfc5cc98986a476783202f851bb66ec15d57a913537e45"
+  },
+  "splits": {
+    "development": {
+      "rows": 150,
+      "size": 502,
+      "costs": {
+        "K": {
+          "requests": 150,
+          "prompt": 68357,
+          "generated": 5776,
+          "reused": 0,
+          "outOfMenu": 0,
+          "ms": 605802
+        },
+        "L": {
+          "requests": 96,
+          "prompt": 53841,
+          "generated": 5367,
+          "reused": 0,
+          "outOfMenu": 0,
+          "ms": 569769
+        },
+        "Q": {
+          "requests": 392,
+          "prompt": 196156,
+          "generated": 0,
+          "reused": 139420,
+          "outOfMenu": 17,
+          "ms": 712844
+        },
+        "T": {
+          "requests": 150,
+          "prompt": 73157,
+          "generated": 5895,
+          "reused": 0,
+          "outOfMenu": 0,
+          "ms": 722747
+        }
+      },
+      "disputed": [],
+      "methods": {
+        "rule": {
+          "groups": 150,
+          "complete": 92,
+          "items": {
+            "reference": 277,
+            "correct": 125,
+            "missing": 152,
+            "wrong": 0,
+            "extra": 0,
+            "blank": 225
+          },
+          "total": {
+            "reference": 31,
+            "correct": 23,
+            "missing": 8,
+            "wrong": 0,
+            "extra": 0,
+            "blank": 119
+          }
+        },
+        "K": {
+          "groups": 150,
+          "complete": 123,
+          "items": {
+            "reference": 277,
+            "correct": 275,
+            "missing": 2,
+            "wrong": 0,
+            "extra": 16,
+            "blank": 209
+          },
+          "total": {
+            "reference": 31,
+            "correct": 31,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 20,
+            "blank": 99
+          }
+        },
+        "K+near": {
+          "groups": 150,
+          "complete": 129,
+          "items": {
+            "reference": 277,
+            "correct": 275,
+            "missing": 2,
+            "wrong": 0,
+            "extra": 0,
+            "blank": 225
+          },
+          "total": {
+            "reference": 31,
+            "correct": 31,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 20,
+            "blank": 99
+          }
+        },
+        "T": {
+          "groups": 150,
+          "complete": 122,
+          "items": {
+            "reference": 277,
+            "correct": 273,
+            "missing": 4,
+            "wrong": 0,
+            "extra": 16,
+            "blank": 209
+          },
+          "total": {
+            "reference": 31,
+            "correct": 30,
+            "missing": 1,
+            "wrong": 0,
+            "extra": 19,
+            "blank": 100
+          }
+        },
+        "L": {
+          "groups": 150,
+          "complete": 88,
+          "items": {
+            "reference": 277,
+            "correct": 165,
+            "missing": 112,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 223
+          },
+          "total": {
+            "reference": 31,
+            "correct": 19,
+            "missing": 12,
+            "wrong": 0,
+            "extra": 11,
+            "blank": 108
+          }
+        },
+        "K+scope": {
+          "groups": 150,
+          "complete": 148,
+          "items": {
+            "reference": 277,
+            "correct": 275,
+            "missing": 2,
+            "wrong": 0,
+            "extra": 0,
+            "blank": 225
+          },
+          "total": {
+            "reference": 31,
+            "correct": 31,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 1,
+            "blank": 118
+          }
+        },
+        "Q": {
+          "groups": 150,
+          "complete": 88,
+          "items": {
+            "reference": 277,
+            "correct": 269,
+            "missing": 0,
+            "wrong": 8,
+            "extra": 10,
+            "blank": 215
+          },
+          "total": {
+            "reference": 31,
+            "correct": 30,
+            "missing": 1,
+            "wrong": 0,
+            "extra": 59,
+            "blank": 60
+          }
+        },
+        "Q+near": {
+          "groups": 150,
+          "complete": 88,
+          "items": {
+            "reference": 277,
+            "correct": 263,
+            "missing": 14,
+            "wrong": 0,
+            "extra": 0,
+            "blank": 225
+          },
+          "total": {
+            "reference": 31,
+            "correct": 30,
+            "missing": 1,
+            "wrong": 0,
+            "extra": 59,
+            "blank": 60
+          }
+        },
+        "agree": {
+          "groups": 150,
+          "complete": 127,
+          "items": {
+            "reference": 277,
+            "correct": 267,
+            "missing": 10,
+            "wrong": 0,
+            "extra": 10,
+            "blank": 215
+          },
+          "total": {
+            "reference": 31,
+            "correct": 30,
+            "missing": 1,
+            "wrong": 0,
+            "extra": 11,
+            "blank": 108
+          }
+        }
+      },
+      "change": {
+        "gained": 25,
+        "lost": 0,
+        "both": 123,
+        "neither": 2,
+        "gains": [
+          "b009",
+          "b014",
+          "b026",
+          "b030",
+          "b033",
+          "b042",
+          "b059",
+          "b066",
+          "b067",
+          "b070",
+          "b075",
+          "b076",
+          "b079",
+          "b085",
+          "b092",
+          "b099",
+          "b111",
+          "b118",
+          "b124",
+          "b125",
+          "b126",
+          "b129",
+          "b139",
+          "b144",
+          "b146"
+        ],
+        "losses": []
+      },
+      "paymentCrossCheck": {
+        "rule": {
+          "allAgree": 125
+        },
+        "K": {
+          "allAgree": 275
+        },
+        "K+near": {
+          "allAgree": 275
+        },
+        "T": {
+          "allAgree": 273
+        },
+        "L": {
+          "allAgree": 165
+        },
+        "K+scope": {
+          "allAgree": 275
+        },
+        "Q": {
+          "allAgree": 269,
+          "misread": 8
+        },
+        "Q+near": {
+          "allAgree": 263
+        },
+        "agree": {
+          "allAgree": 267
+        }
+      }
+    },
+    "pairs": {
+      "rows": 96,
+      "size": 300,
+      "costs": {
+        "K": {
+          "requests": 96,
+          "prompt": 27619,
+          "generated": 3760,
+          "reused": 0,
+          "outOfMenu": 0,
+          "ms": 313996
+        },
+        "Q": {
+          "requests": 390,
+          "prompt": 109951,
+          "generated": 0,
+          "reused": 73251,
+          "outOfMenu": 0,
+          "ms": 279651
+        }
+      },
+      "disputed": [
+        "c11a"
+      ],
+      "methods": {
+        "rule": {
+          "groups": 96,
+          "complete": 31,
+          "items": {
+            "reference": 157,
+            "correct": 38,
+            "missing": 118,
+            "wrong": 1,
+            "extra": 2,
+            "blank": 141
+          },
+          "total": {
+            "reference": 19,
+            "correct": 9,
+            "missing": 10,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 75
+          },
+          "pairs": 7,
+          "unchanged": 32
+        },
+        "K": {
+          "groups": 96,
+          "complete": 52,
+          "items": {
+            "reference": 157,
+            "correct": 124,
+            "missing": 33,
+            "wrong": 0,
+            "extra": 33,
+            "blank": 110
+          },
+          "total": {
+            "reference": 19,
+            "correct": 16,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 10,
+            "blank": 67
+          },
+          "pairs": 16,
+          "unchanged": 21
+        },
+        "K+near": {
+          "groups": 96,
+          "complete": 40,
+          "items": {
+            "reference": 157,
+            "correct": 69,
+            "missing": 88,
+            "wrong": 0,
+            "extra": 18,
+            "blank": 125
+          },
+          "total": {
+            "reference": 19,
+            "correct": 16,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 10,
+            "blank": 67
+          },
+          "pairs": 8,
+          "unchanged": 27
+        },
+        "K+scope": {
+          "groups": 96,
+          "complete": 47,
+          "items": {
+            "reference": 157,
+            "correct": 94,
+            "missing": 63,
+            "wrong": 0,
+            "extra": 21,
+            "blank": 122
+          },
+          "total": {
+            "reference": 19,
+            "correct": 12,
+            "missing": 7,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 75
+          },
+          "pairs": 11,
+          "unchanged": 23
+        },
+        "Q": {
+          "groups": 96,
+          "complete": 34,
+          "items": {
+            "reference": 157,
+            "correct": 141,
+            "missing": 11,
+            "wrong": 5,
+            "extra": 18,
+            "blank": 125
+          },
+          "total": {
+            "reference": 19,
+            "correct": 18,
+            "missing": 1,
+            "wrong": 0,
+            "extra": 53,
+            "blank": 24
+          },
+          "pairs": 4,
+          "unchanged": 12
+        },
+        "Q+near": {
+          "groups": 96,
+          "complete": 31,
+          "items": {
+            "reference": 157,
+            "correct": 75,
+            "missing": 79,
+            "wrong": 3,
+            "extra": 8,
+            "blank": 135
+          },
+          "total": {
+            "reference": 19,
+            "correct": 18,
+            "missing": 1,
+            "wrong": 0,
+            "extra": 53,
+            "blank": 24
+          },
+          "pairs": 4,
+          "unchanged": 22
+        },
+        "agree": {
+          "groups": 96,
+          "complete": 59,
+          "items": {
+            "reference": 157,
+            "correct": 115,
+            "missing": 42,
+            "wrong": 0,
+            "extra": 9,
+            "blank": 134
+          },
+          "total": {
+            "reference": 19,
+            "correct": 16,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 8,
+            "blank": 69
+          },
+          "pairs": 22,
+          "unchanged": 15
+        }
+      },
+      "change": {
+        "gained": 10,
+        "lost": 15,
+        "both": 37,
+        "neither": 34,
+        "gains": [
+          "a09a",
+          "a10a",
+          "b08b",
+          "b11a",
+          "c03a",
+          "c05b",
+          "c08a",
+          "c09a",
+          "d09a",
+          "d12b"
+        ],
+        "losses": [
+          "a01b",
+          "a02a",
+          "a03a",
+          "a04b",
+          "a05a",
+          "a05b",
+          "a06b",
+          "a11b",
+          "b08a",
+          "b11b",
+          "c04a",
+          "d04a",
+          "d04b",
+          "d09b",
+          "d11b"
+        ]
+      },
+      "agreedPairs": {
+        "rule": {
+          "groups": 94,
+          "complete": 30,
+          "items": {
+            "reference": 153,
+            "correct": 35,
+            "missing": 117,
+            "wrong": 1,
+            "extra": 2,
+            "blank": 141
+          },
+          "total": {
+            "reference": 19,
+            "correct": 9,
+            "missing": 10,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 73
+          },
+          "pairs": 7,
+          "unchanged": 32
+        },
+        "K": {
+          "groups": 94,
+          "complete": 51,
+          "items": {
+            "reference": 153,
+            "correct": 121,
+            "missing": 32,
+            "wrong": 0,
+            "extra": 33,
+            "blank": 110
+          },
+          "total": {
+            "reference": 19,
+            "correct": 16,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 10,
+            "blank": 65
+          },
+          "pairs": 16,
+          "unchanged": 21
+        },
+        "K+near": {
+          "groups": 94,
+          "complete": 39,
+          "items": {
+            "reference": 153,
+            "correct": 66,
+            "missing": 87,
+            "wrong": 0,
+            "extra": 18,
+            "blank": 125
+          },
+          "total": {
+            "reference": 19,
+            "correct": 16,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 10,
+            "blank": 65
+          },
+          "pairs": 8,
+          "unchanged": 27
+        },
+        "K+scope": {
+          "groups": 94,
+          "complete": 46,
+          "items": {
+            "reference": 153,
+            "correct": 91,
+            "missing": 62,
+            "wrong": 0,
+            "extra": 21,
+            "blank": 122
+          },
+          "total": {
+            "reference": 19,
+            "correct": 12,
+            "missing": 7,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 73
+          },
+          "pairs": 11,
+          "unchanged": 23
+        },
+        "Q": {
+          "groups": 94,
+          "complete": 34,
+          "items": {
+            "reference": 153,
+            "correct": 138,
+            "missing": 11,
+            "wrong": 4,
+            "extra": 18,
+            "blank": 125
+          },
+          "total": {
+            "reference": 19,
+            "correct": 18,
+            "missing": 1,
+            "wrong": 0,
+            "extra": 51,
+            "blank": 24
+          },
+          "pairs": 4,
+          "unchanged": 11
+        },
+        "Q+near": {
+          "groups": 94,
+          "complete": 31,
+          "items": {
+            "reference": 153,
+            "correct": 72,
+            "missing": 79,
+            "wrong": 2,
+            "extra": 8,
+            "blank": 135
+          },
+          "total": {
+            "reference": 19,
+            "correct": 18,
+            "missing": 1,
+            "wrong": 0,
+            "extra": 51,
+            "blank": 24
+          },
+          "pairs": 4,
+          "unchanged": 21
+        },
+        "agree": {
+          "groups": 94,
+          "complete": 58,
+          "items": {
+            "reference": 153,
+            "correct": 112,
+            "missing": 41,
+            "wrong": 0,
+            "extra": 9,
+            "blank": 134
+          },
+          "total": {
+            "reference": 19,
+            "correct": 16,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 8,
+            "blank": 67
+          },
+          "pairs": 22,
+          "unchanged": 15
+        }
+      }
+    },
+    "submissions": {
+      "rows": 51,
+      "size": 180,
+      "costs": {
+        "K": {
+          "requests": 51,
+          "prompt": 29117,
+          "generated": 2144,
+          "reused": 0,
+          "outOfMenu": 0,
+          "ms": 263183
+        },
+        "Q": {
+          "requests": 177,
+          "prompt": 99039,
+          "generated": 0,
+          "reused": 72661,
+          "outOfMenu": 8,
+          "ms": 198914
+        }
+      },
+      "disputed": [],
+      "methods": {
+        "rule": {
+          "groups": 51,
+          "complete": 22,
+          "items": {
+            "reference": 134,
+            "correct": 40,
+            "missing": 94,
+            "wrong": 0,
+            "extra": 0,
+            "blank": 46
+          },
+          "total": {
+            "reference": 9,
+            "correct": 6,
+            "missing": 3,
+            "wrong": 0,
+            "extra": 0,
+            "blank": 42
+          }
+        },
+        "K": {
+          "groups": 51,
+          "complete": 40,
+          "items": {
+            "reference": 134,
+            "correct": 134,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 44
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 11,
+            "blank": 31
+          }
+        },
+        "K+near": {
+          "groups": 51,
+          "complete": 39,
+          "items": {
+            "reference": 134,
+            "correct": 132,
+            "missing": 2,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 44
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 11,
+            "blank": 31
+          }
+        },
+        "K+scope": {
+          "groups": 51,
+          "complete": 49,
+          "items": {
+            "reference": 134,
+            "correct": 132,
+            "missing": 2,
+            "wrong": 0,
+            "extra": 2,
+            "blank": 44
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 0,
+            "blank": 42
+          }
+        },
+        "Q": {
+          "groups": 51,
+          "complete": 23,
+          "items": {
+            "reference": 134,
+            "correct": 132,
+            "missing": 0,
+            "wrong": 2,
+            "extra": 1,
+            "blank": 45
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 25,
+            "blank": 17
+          }
+        },
+        "Q+near": {
+          "groups": 51,
+          "complete": 23,
+          "items": {
+            "reference": 134,
+            "correct": 128,
+            "missing": 6,
+            "wrong": 0,
+            "extra": 1,
+            "blank": 45
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 25,
+            "blank": 17
+          }
+        },
+        "agree": {
+          "groups": 51,
+          "complete": 43,
+          "items": {
+            "reference": 134,
+            "correct": 132,
+            "missing": 2,
+            "wrong": 0,
+            "extra": 1,
+            "blank": 45
+          },
+          "total": {
+            "reference": 9,
+            "correct": 9,
+            "missing": 0,
+            "wrong": 0,
+            "extra": 5,
+            "blank": 37
+          }
+        }
+      },
+      "change": {
+        "gained": 10,
+        "lost": 1,
+        "both": 39,
+        "neither": 1,
+        "gains": [
+          "e0007",
+          "e0008",
+          "e0010",
+          "e0011",
+          "e0013",
+          "e0015",
+          "e0017",
+          "e0019",
+          "e0040",
+          "e0049"
+        ],
+        "losses": [
+          "e0004"
+        ]
+      },
+      "paymentCrossCheck": {
+        "rule": {
+          "allAgree": 40
+        },
+        "K": {
+          "allAgree": 134
+        },
+        "K+near": {
+          "allAgree": 132
+        },
+        "K+scope": {
+          "allAgree": 132
+        },
+        "Q": {
+          "allAgree": 132,
+          "misread": 2
+        },
+        "Q+near": {
+          "allAgree": 128
+        },
+        "agree": {
+          "allAgree": 132
+        }
+      },
+      "source": {
+        "cloudsurf_airline_results": {
+          "K": {
+            "groups": 6,
+            "complete": 5,
+            "items": {
+              "reference": 2,
+              "correct": 2,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 2,
+              "blank": 13
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 1,
+              "blank": 5
+            }
+          },
+          "K+scope": {
+            "groups": 6,
+            "complete": 4,
+            "items": {
+              "reference": 2,
+              "correct": 0,
+              "missing": 2,
+              "wrong": 0,
+              "extra": 2,
+              "blank": 13
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 6
+            }
+          },
+          "Q": {
+            "groups": 6,
+            "complete": 4,
+            "items": {
+              "reference": 2,
+              "correct": 2,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 1,
+              "blank": 14
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 1,
+              "blank": 5
+            }
+          }
+        },
+        "rapid_tau2_airline_with_notes": {
+          "K": {
+            "groups": 6,
+            "complete": 2,
+            "items": {
+              "reference": 24,
+              "correct": 24,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 0
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 4,
+              "blank": 2
+            }
+          },
+          "K+scope": {
+            "groups": 6,
+            "complete": 6,
+            "items": {
+              "reference": 24,
+              "correct": 24,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 0
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 6
+            }
+          },
+          "Q": {
+            "groups": 6,
+            "complete": 0,
+            "items": {
+              "reference": 24,
+              "correct": 24,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 0
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 6,
+              "blank": 0
+            }
+          }
+        },
+        "rapid_tau2_airline_without_notes": {
+          "K": {
+            "groups": 8,
+            "complete": 4,
+            "items": {
+              "reference": 26,
+              "correct": 26,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 3
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 4,
+              "blank": 4
+            }
+          },
+          "K+scope": {
+            "groups": 8,
+            "complete": 8,
+            "items": {
+              "reference": 26,
+              "correct": 26,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 3
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 8
+            }
+          },
+          "Q": {
+            "groups": 8,
+            "complete": 1,
+            "items": {
+              "reference": 26,
+              "correct": 26,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 3
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 7,
+              "blank": 1
+            }
+          }
+        },
+        "sapient_sapientai-agent-opus-5_airline_gpt-5_4trials": {
+          "K": {
+            "groups": 12,
+            "complete": 12,
+            "items": {
+              "reference": 36,
+              "correct": 36,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 0
+            },
+            "total": {
+              "reference": 7,
+              "correct": 7,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 5
+            }
+          },
+          "K+scope": {
+            "groups": 12,
+            "complete": 12,
+            "items": {
+              "reference": 36,
+              "correct": 36,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 0
+            },
+            "total": {
+              "reference": 7,
+              "correct": 7,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 5
+            }
+          },
+          "Q": {
+            "groups": 12,
+            "complete": 5,
+            "items": {
+              "reference": 36,
+              "correct": 34,
+              "missing": 0,
+              "wrong": 2,
+              "extra": 0,
+              "blank": 0
+            },
+            "total": {
+              "reference": 7,
+              "correct": 7,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 5,
+              "blank": 0
+            }
+          }
+        },
+        "debs_b_airline_results": {
+          "K": {
+            "groups": 11,
+            "complete": 10,
+            "items": {
+              "reference": 24,
+              "correct": 24,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 20
+            },
+            "total": {
+              "reference": 2,
+              "correct": 2,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 1,
+              "blank": 8
+            }
+          },
+          "K+scope": {
+            "groups": 11,
+            "complete": 11,
+            "items": {
+              "reference": 24,
+              "correct": 24,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 20
+            },
+            "total": {
+              "reference": 2,
+              "correct": 2,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 9
+            }
+          },
+          "Q": {
+            "groups": 11,
+            "complete": 8,
+            "items": {
+              "reference": 24,
+              "correct": 24,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 20
+            },
+            "total": {
+              "reference": 2,
+              "correct": 2,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 3,
+              "blank": 6
+            }
+          }
+        },
+        "debs_airline_results": {
+          "K": {
+            "groups": 8,
+            "complete": 7,
+            "items": {
+              "reference": 22,
+              "correct": 22,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 8
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 1,
+              "blank": 7
+            }
+          },
+          "K+scope": {
+            "groups": 8,
+            "complete": 8,
+            "items": {
+              "reference": 22,
+              "correct": 22,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 8
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 8
+            }
+          },
+          "Q": {
+            "groups": 8,
+            "complete": 5,
+            "items": {
+              "reference": 22,
+              "correct": 22,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 8
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 3,
+              "blank": 5
+            }
+          }
+        }
+      },
+      "task": {
+        "9": {
+          "K": {
+            "groups": 2,
+            "complete": 2,
+            "items": {
+              "reference": 2,
+              "correct": 2,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 2
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 2
+            }
+          },
+          "K+scope": {
+            "groups": 2,
+            "complete": 1,
+            "items": {
+              "reference": 2,
+              "correct": 0,
+              "missing": 2,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 2
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 2
+            }
+          },
+          "Q": {
+            "groups": 2,
+            "complete": 1,
+            "items": {
+              "reference": 2,
+              "correct": 2,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 2
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 1,
+              "blank": 1
+            }
+          }
+        },
+        "42": {
+          "K": {
+            "groups": 16,
+            "complete": 16,
+            "items": {
+              "reference": 20,
+              "correct": 20,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 19
+            },
+            "total": {
+              "reference": 3,
+              "correct": 3,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 13
+            }
+          },
+          "K+scope": {
+            "groups": 16,
+            "complete": 16,
+            "items": {
+              "reference": 20,
+              "correct": 20,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 19
+            },
+            "total": {
+              "reference": 3,
+              "correct": 3,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 13
+            }
+          },
+          "Q": {
+            "groups": 16,
+            "complete": 9,
+            "items": {
+              "reference": 20,
+              "correct": 20,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 19
+            },
+            "total": {
+              "reference": 3,
+              "correct": 3,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 7,
+              "blank": 6
+            }
+          }
+        },
+        "18": {
+          "K": {
+            "groups": 21,
+            "complete": 10,
+            "items": {
+              "reference": 100,
+              "correct": 100,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 2,
+              "blank": 0
+            },
+            "total": {
+              "reference": 6,
+              "correct": 6,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 11,
+              "blank": 4
+            }
+          },
+          "K+scope": {
+            "groups": 21,
+            "complete": 20,
+            "items": {
+              "reference": 100,
+              "correct": 100,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 2,
+              "blank": 0
+            },
+            "total": {
+              "reference": 6,
+              "correct": 6,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 15
+            }
+          },
+          "Q": {
+            "groups": 21,
+            "complete": 7,
+            "items": {
+              "reference": 100,
+              "correct": 98,
+              "missing": 0,
+              "wrong": 2,
+              "extra": 1,
+              "blank": 1
+            },
+            "total": {
+              "reference": 6,
+              "correct": 6,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 11,
+              "blank": 4
+            }
+          }
+        },
+        "41": {
+          "K": {
+            "groups": 1,
+            "complete": 1,
+            "items": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 2
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 1
+            }
+          },
+          "K+scope": {
+            "groups": 1,
+            "complete": 1,
+            "items": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 2
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 1
+            }
+          },
+          "Q": {
+            "groups": 1,
+            "complete": 1,
+            "items": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 2
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 1
+            }
+          }
+        },
+        "39": {
+          "K": {
+            "groups": 9,
+            "complete": 9,
+            "items": {
+              "reference": 8,
+              "correct": 8,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 21
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 9
+            }
+          },
+          "K+scope": {
+            "groups": 9,
+            "complete": 9,
+            "items": {
+              "reference": 8,
+              "correct": 8,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 21
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 9
+            }
+          },
+          "Q": {
+            "groups": 9,
+            "complete": 5,
+            "items": {
+              "reference": 8,
+              "correct": 8,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 21
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 4,
+              "blank": 5
+            }
+          }
+        },
+        "7": {
+          "K": {
+            "groups": 2,
+            "complete": 2,
+            "items": {
+              "reference": 4,
+              "correct": 4,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 0
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 2
+            }
+          },
+          "K+scope": {
+            "groups": 2,
+            "complete": 2,
+            "items": {
+              "reference": 4,
+              "correct": 4,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 0
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 2
+            }
+          },
+          "Q": {
+            "groups": 2,
+            "complete": 0,
+            "items": {
+              "reference": 4,
+              "correct": 4,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 0,
+              "blank": 0
+            },
+            "total": {
+              "reference": 0,
+              "correct": 0,
+              "missing": 0,
+              "wrong": 0,
+              "extra": 2,
+              "blank": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

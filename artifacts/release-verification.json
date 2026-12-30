@@ -55,11 +55,29 @@
   "evidence_sha256": {
     "artifacts/demo/comparison-candidate.json": "05ca71f304cc29e7fe5483f43dd43195346a39c6b0c76ca5c01a1f4b40d2b11e",
     "artifacts/demo/comparison-fixed.json": "e6d3712a715a1773775c110f7e48cc074820a07ebe0f5429ca4db3ae4e0dc836",
-    "artifacts/local-qwen-final/run.json": "1838d89a3030297e2a3540e06a9cacbb557bde2a9db4f364ba680159649d5027",
+    "artifacts/local-qwen-final/run.json": "717019a3a73db35552f7aefbbdc3f911dfea252d501ec61b2af11ed12b6e3ed0",
     "artifacts/openai-luna-smoke/run.json": "44decc3a1b709547b520e8be661208ff83666e9b2a077f25a8297e974d4036af",
-    "artifacts/openai-luna-smoke/comparison-qwen-luna.json": "86a74a8a6b92cfd761b358139493767fdc8a9a9ea81372fcd7ef548e05efbc3d",
-    "examples/integrations/verified/receipt.json": "ec653f8429697e0ac8e0d5ae9bc1a83ad9f6e03500a25c2ad49d4deb9a122bd4"
+    "artifacts/openai-luna-smoke/comparison-qwen-luna.json": "68a6b346ae05b1d4d135a08e3857de9a032eedb28248280a7ee2518ea454cb2b",
+    "examples/integrations/verified/receipt.json": "19444f3525b7621699e57f0fdcc4fb7d34dea6e6b24247b28f7f3cf8df4cae2b"
   },
   "remote_ci": "configuration supplied; not run remotely",
-  "note": "Finite synthetic scenario inputs; real model outputs remain raw. Cost estimated from usage, not account billing. No general model ranking claimed."
+  "note": "Finite synthetic scenario inputs; real model outputs remain raw. Cost estimated from usage, not account billing. No general model ranking claimed.",
+  "portability_note": {
+    "date": "2026-12-29",
+    "source_commit": "8a8d01f2414ff1f97a9f96da482e59df59671c44",
+    "change": "The checkpoint path is relative to the target file. The smoke output path is relative to the repository root. Only the local run fingerprint and dependent file hashes changed. All inference records, weights manifest, scores, usage and the comparison decision are unchanged.",
+    "original_evidence_sha256": {
+      "artifacts/local-qwen-final/run.json": "1838d89a3030297e2a3540e06a9cacbb557bde2a9db4f364ba680159649d5027",
+      "artifacts/openai-luna-smoke/comparison-qwen-luna.json": "86a74a8a6b92cfd761b358139493767fdc8a9a9ea81372fcd7ef548e05efbc3d"
+    }
+  },
+  "promptfoo_portability_note": {
+    "date": "2026-12-30",
+    "source_commit": "8a8d01f2414ff1f97a9f96da482e59df59671c44",
+    "change": "Removed the local working directory (config.basePath) from the archived Promptfoo log. All 128 input and output records, scores, token counts and costs are unchanged. The integration receipt retains the original log and import hashes.",
+    "original_evidence_sha256": {
+      "examples/integrations/verified/receipt.json": "ec653f8429697e0ac8e0d5ae9bc1a83ad9f6e03500a25c2ad49d4deb9a122bd4",
+      "evidence/manifest.json": "66e36d3769a600519c57f0dd6dd92e7eeffa2a1beaa2f19bb79578e02864d8af"
+    }
+  }
 }

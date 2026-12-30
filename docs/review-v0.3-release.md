@@ -1,10 +1,10 @@
 # v0.3 发行与复现审查
 
-这次审查先复核现有发布，再用可失败的测试检查发行路径。原有 v0.2 的 17 份恢复文件校验通过，完整离线核验通过；发布、恢复、账本核验和模型来源相关的 72 项测试通过。原始实验、冻结执行器和历史评分没有改写。
+v0.2 发布包的 17 份恢复文件与当时的清单一致。完整离线核验和 72 项相关测试都通过了，但在临时工程里加入虚构凭据再打包，发现源码包与 ZIP 对同一文件的处理不同。
 
 ## 发现与修复
 
-**源码发行包与完整 ZIP 的隐私过滤不一致。** `MANIFEST.in` 原先递归收录 JSON、Python 和 Markdown，但没有完整覆盖 ZIP 的凭据文件名规则。在只含虚构标记的临时工程中，标准 `python -m build --sdist` 实际收录了 `artifacts/access_token.json`、`artifacts/api_keys/customer.json`、`scripts/private_key.py`、`docs/private-key.md` 和 `artifacts/keys/session.json`。这证明本地再次构建时存在误发布风险；本次没有发现或宣称历史公开包含真实密钥。
+**源码发行包与完整 ZIP 的隐私过滤不一致。** `MANIFEST.in` 原先递归收录 JSON、Python 和 Markdown，但没有完整覆盖 ZIP 的凭据文件名规则。在只含虚构标记的临时工程中，标准 `python -m build --sdist` 实际收录了 `artifacts/access_token.json`、`artifacts/api_keys/customer.json`、`scripts/private_key.py`、`docs/private-key.md` 和 `artifacts/keys/session.json`。这些路径均由测试创建。结果说明过滤规则有缺口，未发现历史发布包泄露真实密钥的证据。
 
 v0.3 将文件名和目录规则集中到 `release_policy.py`。完整 ZIP、setuptools 源码清单及 wheel 模块/模板选择使用同一规则，排除凭据目录、私钥、令牌、运行数据库、模型权重和缓存。发行构建拒绝需要跟随符号链接的公开源文件；复用的 `build/` 若残留被排除文件，构建失败并要求使用干净目录，不静默带入 wheel。该规则检查路径，不宣称识别藏在任意普通文件名中的密钥，发布前仍须审查要公开的源代码和证据。
 
@@ -16,6 +16,7 @@ v0.3 将文件名和目录规则集中到 `release_policy.py`。完整 ZIP、set
 
 ```bash
 python -m pip install -e '.[test,build]'
+python scripts/restore_evidence.py
 python -m pytest tests/test_package_release.py tests/test_evidence_bundle.py tests/test_verify_v2.py -q
 python scripts/restore_evidence.py --verify-only
 python scripts/verify_release.py
@@ -25,4 +26,4 @@ python scripts/package_release.py
 
 新增回归测试在临时工程中放入合成凭据标记，实际构建 sdist 和由该 sdist 生成的 wheel，检查二者均不含标记；同时验证公开模块的符号链接会被拒绝、旧构建目录中的凭据模块不会混入 wheel。测试只处理虚构标记，不读取真实密钥、不调用模型。
 
-发布时还需针对最终提交重新运行完整测试、远端 CI 和干净克隆恢复；本文件记录修复机制，不替代最终发布回执。
+当前版本的构建命令和文件清单见[恢复与打包](reproducibility.md)。核对某次发布时，按对应提交查阅 [GitHub Actions](https://github.com/1766421040-ux/evalanchor/actions) 的运行记录。

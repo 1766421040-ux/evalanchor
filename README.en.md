@@ -2,11 +2,11 @@
 
 [简体中文](README.md) · [![Verify evidence and software](https://github.com/1766421040-ux/evalanchor/actions/workflows/verify.yml/badge.svg)](https://github.com/1766421040-ux/evalanchor/actions/workflows/verify.yml)
 
-**[Swap trial pairs (Chinese demo)](https://1766421040-ux.github.io/1766421040-ux/replay/evalanchor.html)** · [Explore all 24 orders](https://1766421040-ux.github.io/1766421040-ux/?lang=en#pairing) · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
+**Demos in Chinese** · [Swap two trials](https://1766421040-ux.github.io/1766421040-ux/replay/evalanchor.html) · [Trace a CNY 14 refund](https://1766421040-ux.github.io/1766421040-ux/replay/evalanchor-closeout.html) · [All 24 orders](https://1766421040-ux.github.io/1766421040-ux/?lang=en#pairing) · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
 
 EvalAnchor helps you audit a customer support agent using recorded tool calls. Which tasks stopped working after a model change? Why did a run fail when the refund had already posted? Start with the scores for two configurations, then check a specific trial against tool receipts, the agent's reply and the grading rules.
 
-[Download the pairing viewer](https://raw.githubusercontent.com/1766421040-ux/evalanchor/main/docs/repeat-pairing.html) and open the saved `.html` file locally. If the browser shows source code, save the file as HTML. The self-contained viewer includes nine historical comparisons. The viewer and most linked guides are in Chinese.
+The [offline pairing viewer](https://raw.githubusercontent.com/1766421040-ux/evalanchor/main/docs/repeat-pairing.html) contains nine archived comparisons. Save the file as `repeat-pairing.html` and open it in a browser.
 
 ![Retail comparison showing 49 losses with the recorded trial IDs and 52 after switching candidate columns 3 and 4](docs/preview.png)
 
@@ -56,7 +56,7 @@ PYTHONPATH=src python3 -m evalanchor arena closeout \
   --html runs/closeout.html
 ```
 
-Open `runs/closeout.html` or [download the refund replay](docs/orderops-closeout.html?raw=1). A simulated CNY 14 refund was submitted at step 6, but the tool returned an uncertain delivery status. At step 7 the agent used the original idempotency key to confirm the transaction. Reading the order again at step 8 left no room for `finish`. Select “写入后再查订单” to require a readback, then “允许额外一次本地 finish” to allow one extra local action.
+Open [the refund timeline](https://1766421040-ux.github.io/1766421040-ux/replay/evalanchor-closeout.html) or the generated `runs/closeout.html`. A simulated CNY 14 refund was submitted at step 6, but the tool returned an uncertain delivery status. At step 7 the agent used the original idempotency key to confirm the transaction. Reading the order again at step 8 left no room for `finish`. Select “写入后再查订单” to require a readback, then “允许额外一次本地 finish” to allow one extra local action.
 
 | How the eight-step runs end | Passes | Total tool calls |
 |---|---:|---:|
@@ -67,7 +67,7 @@ Open `runs/closeout.html` or [download the refund replay](docs/orderops-closeout
 
 The last two strategies both add 33 passes. Keeping readback requires an extra action on 30 trajectories. Finishing on the receipt skips some checks and can fail if the user asked for something else too. In a separate 12-step experiment, automated completion added only one pass. The replay is retrospective. Original scores and costs stay unchanged.
 
-[Timeline screenshot](docs/figures/orderops-closeout.png) · [Decision logic](src/evalanchor/closeout.py) · [Full comparison](docs/orderops-closeout.md) · [Early-finish counterexample](tests/test_closeout.py)
+[Download the offline viewer](docs/orderops-closeout.html?raw=1) · [Timeline screenshot](docs/figures/orderops-closeout.png) · [Decision logic](src/evalanchor/closeout.py) · [Full comparison](docs/orderops-closeout.md) · [Early-finish counterexample](tests/test_closeout.py)
 
 ### Evaluate an upgrade policy
 

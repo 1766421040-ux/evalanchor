@@ -6,6 +6,8 @@
 
 ## 自己切换两项条件
 
+[打开 14 元退款的时间线](https://1766421040-ux.github.io/1766421040-ux/replay/evalanchor-closeout.html)，先保留订单复查，再给 `finish` 多留一步。也可以[下载单文件回放](orderops-closeout.html?raw=1)。
+
 在项目根目录用 Python 3.12 及以上版本运行。全程离线，输出路径须为新文件。
 
 ```bash

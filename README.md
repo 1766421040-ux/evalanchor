@@ -2,11 +2,11 @@
 
 [English](README.en.md) · [![核验证据与软件](https://github.com/1766421040-ux/evalanchor/actions/workflows/verify.yml/badge.svg)](https://github.com/1766421040-ux/evalanchor/actions/workflows/verify.yml)
 
-**[在线演示 · 调换评测配对](https://1766421040-ux.github.io/1766421040-ux/replay/evalanchor.html)** · [更换全部 24 种顺序](https://1766421040-ux.github.io/1766421040-ux/#pairing) · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
+**在线演示**　[调换两轮评测](https://1766421040-ux.github.io/1766421040-ux/replay/evalanchor.html) · [核对 14 元退款](https://1766421040-ux.github.io/1766421040-ux/replay/evalanchor-closeout.html) · [全部 24 种顺序](https://1766421040-ux.github.io/1766421040-ux/#pairing) · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
 
 EvalAnchor 用已有的工具调用记录复核客服 Agent 的表现。换一个模型，原先能完成的任务丢了哪些？退款已经入账，为什么整条任务仍判失败？可以从两组配置的总分查到具体一轮，再对照工具回执、客服答复和评分条件。
 
-[下载配对复核页](https://raw.githubusercontent.com/1766421040-ux/evalanchor/main/docs/repeat-pairing.html)，用浏览器在本地打开。页面包含九组历史比较，无需安装。若浏览器显示源码，请把文件另存为 `.html`。
+[离线配对页](https://raw.githubusercontent.com/1766421040-ux/evalanchor/main/docs/repeat-pairing.html)收录了九组历史对照。保存为 `repeat-pairing.html` 后可直接用浏览器打开。
 
 ![零售任务的配对复核页。按原编号退化 49 次，交换候选第 3、4 列后变为 52 次](docs/preview.png)
 
@@ -56,7 +56,7 @@ PYTHONPATH=src python3 -m evalanchor arena closeout \
   --html runs/closeout.html
 ```
 
-打开 `runs/closeout.html`，或[下载这笔退款的回放](docs/orderops-closeout.html?raw=1)。一笔 14 元的模拟退款在第 6 步提交，工具没返回确定回执。第 7 步按原幂等键查到交易，第 8 步又查了一次订单。钱已入账，但没有剩余步骤调用 `finish`。选“写入后再查订单”，再打开“允许额外一次本地 finish”，可看到这个条件如何改变结果。
+打开[退款时间线](https://1766421040-ux.github.io/1766421040-ux/replay/evalanchor-closeout.html)或刚生成的 `runs/closeout.html`。一笔 14 元的模拟退款在第 6 步提交，工具没返回确定回执。第 7 步按原幂等键查到交易，第 8 步又查了一次订单。钱已入账，但没有剩余步骤调用 `finish`。选“写入后再查订单”，再打开“允许额外一次本地 finish”，可看到这个条件如何改变结果。
 
 | 8 步实验中的结束方式 | 通过次数 | 工具调用合计 |
 |---|---:|---:|
@@ -67,7 +67,7 @@ PYTHONPATH=src python3 -m evalanchor arena closeout \
 
 最后两种方式都多通过 33 次。保留回读时有 30 条轨迹要多用一个结束动作。直接凭回执结束会跳过部分复查，若还有其他事项待办，过早结束也会丢分。独立运行的 12 步实验中，程序接手只多通过 1 次。这是对已知轨迹的事后回放，原分和已发生的模型费用保持不变。
 
-[时间线截图](docs/figures/orderops-closeout.png) · [判定代码](src/evalanchor/closeout.py) · [完整对照](docs/orderops-closeout.md) · [过早结束的反例](tests/test_closeout.py)
+[下载离线回放](docs/orderops-closeout.html?raw=1) · [时间线截图](docs/figures/orderops-closeout.png) · [判定代码](src/evalanchor/closeout.py) · [完整对照](docs/orderops-closeout.md) · [过早结束的反例](tests/test_closeout.py)
 
 ### 按升级规则比较
 

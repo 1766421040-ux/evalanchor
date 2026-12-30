@@ -2,6 +2,8 @@
 
 [English](README.en.md) · [![核验证据与软件](https://github.com/1766421040-ux/evalanchor/actions/workflows/verify.yml/badge.svg)](https://github.com/1766421040-ux/evalanchor/actions/workflows/verify.yml)
 
+**[在线演示 · 调换评测配对](https://1766421040-ux.github.io/1766421040-ux/replay/evalanchor.html)** · [更换全部 24 种顺序](https://1766421040-ux.github.io/1766421040-ux/#pairing) · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
+
 EvalAnchor 用已有的工具调用记录复核客服 Agent 的表现。换一个模型，原先能完成的任务丢了哪些？退款已经入账，为什么整条任务仍判失败？可以从两组配置的总分查到具体一轮，再对照工具回执、客服答复和评分条件。
 
 [下载配对复核页](https://raw.githubusercontent.com/1766421040-ux/evalanchor/main/docs/repeat-pairing.html)，用浏览器在本地打开。页面包含九组历史比较，无需安装。若浏览器显示源码，请把文件另存为 `.html`。

@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · [![Verify evidence and software](https://github.com/1766421040-ux/evalanchor/actions/workflows/verify.yml/badge.svg)](https://github.com/1766421040-ux/evalanchor/actions/workflows/verify.yml)
 
+**[Swap trial pairs (Chinese demo)](https://1766421040-ux.github.io/1766421040-ux/replay/evalanchor.html)** · [Explore all 24 orders](https://1766421040-ux.github.io/1766421040-ux/?lang=en#pairing) · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
+
 EvalAnchor helps you audit a customer support agent using recorded tool calls. Which tasks stopped working after a model change? Why did a run fail when the refund had already posted? Start with the scores for two configurations, then check a specific trial against tool receipts, the agent's reply and the grading rules.
 
 [Download the pairing viewer](https://raw.githubusercontent.com/1766421040-ux/evalanchor/main/docs/repeat-pairing.html) and open the saved `.html` file locally. If the browser shows source code, save the file as HTML. The self-contained viewer includes nine historical comparisons. The viewer and most linked guides are in Chinese.

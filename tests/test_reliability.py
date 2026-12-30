@@ -93,6 +93,24 @@ def _pair(tmp_path, a, b):
     return paths
 
 
+def test_pairing_cli_recovers_keys_but_cannot_waive_seed_drift(tmp_path):
+    a, b = _log("a", (True, False)), _log("b", (True, False))
+    b["simulations"].reverse()  # array order changed, registered trial IDs preserved
+    paths = _pair(tmp_path, a, b)
+    args = ["pairing", "tau2", *map(str, paths), "--baseline", "a", "--candidate", "b", "--cap", "0"]
+    result = tmp_path / "paired.json"
+    assert main([*args, "--match", "recorded", "--output", str(result)]) == 0
+    report = read_json(result)["report"]
+    assert report["registered_key"] == ["task_id", "trial"]
+    assert report["rows"][0]["candidate_indices"] == [1, 0]
+    assert report["ranges"] == {"recorded": [0, 0], "global": [0, 1], "task": [0, 1]}
+    assert main([*args, "--match", "global"]) == 2
+    b["simulations"][0]["seed"] += 10
+    _pair(tmp_path, a, b)
+    for scope in ("recorded", "global", "task"):
+        assert main([*args, "--match", scope]) == 3
+
+
 def test_tau_alignment_warnings_and_expected_random_schedule(tmp_path):
     a, b = _log("a"), _log("b", (True,)*4)
     a["simulations"].reverse()

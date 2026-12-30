@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>退化次数与重复编号 · EvalAnchor</title>
+<style>
+:root {
+  --ink: #132d34;
+  --soft: #455f66;
+  --blue: #185c87;
+  --green: #0e6c5b;
+  --red: #98391c;
+  --paper: #fff;
+  --border: #ccd9d7;
+  --muted: #eef4f2;
+  --amber: #964809;
+  --spot: #e8f1fa;
+  --warm: #fff2dd;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f6f3;
+  color: var(--ink);
+  font:
+    15px/1.65 -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main,
+.top > div {
+  max-width: 1120px;
+  width: calc(100% - 56px);
+  margin: auto;
+}
+.top {
+  background: #13313b;
+  color: white;
+}
+.top > div {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.top b {
+  font-weight: 650;
+  font-size: 19px;
+}
+.top b i {
+  color: #93d8c1;
+  font-style: normal;
+}
+.tag {
+  font-size: 13px;
+  color: #d0e2e3;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  line-height: 1.22;
+  font-size: clamp(27px, 3vw, 39px);
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 19px;
+  font-weight: 670;
+  margin-bottom: 6px;
+}
+p,
+small {
+  overflow-wrap: anywhere;
+}
+small {
+  font-size: 13px;
+  color: var(--soft);
+}
+header {
+  padding: 31px 0 22px;
+}
+header p {
+  margin-top: 9px;
+  color: var(--soft);
+  font-size: 16px;
+}
+.controls {
+  display: flex;
+  gap: 22px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--soft);
+}
+#pick {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+.controls .grow {
+  flex: 1;
+  min-width: 0;
+}
+button,
+select,
+input {
+  border: 1px solid #b5c9ca;
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.35;
+}
+button {
+  cursor: pointer;
+  padding: 7px 12px;
+}
+select {
+  max-width: 100%;
+  padding: 10px 29px 10px 11px;
+  font-size: 14px;
+}
+input[type="number"] {
+  height: 41px;
+  width: 100px;
+  padding: 6px 10px;
+  font-size: 16px;
+}
+input[type="range"] {
+  accent-color: var(--green);
+  width: 165px;
+  min-width: 30px;
+}
+label + select,
+label + div {
+  margin-top: 5px;
+}
+.space {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+button:hover {
+  border-color: var(--green);
+  background: #f2f9f7;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #d27a18;
+  outline-offset: 3px;
+}
+button[aria-pressed="true"] {
+  color: #fff;
+  background: #115848;
+  border-color: #115848;
+}
+.block {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--paper);
+  padding: 23px 25px;
+}
+.first {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.6fr);
+  gap: 35px;
+}
+.kicker {
+  font-size: 14px;
+  color: var(--soft);
+}
+.big {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 49px;
+  font-weight: 655;
+  line-height: 1.26;
+  letter-spacing: -0.04em;
+}
+.big span:last-child {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+#remark {
+  margin: 8px 0 10px;
+  font-size: 16px;
+  font-weight: 580;
+}
+#successes {
+  line-height: 1.7;
+}
+.rule {
+  padding-bottom: 15px;
+}
+.rule h2 {
+  display: inline;
+  margin: 0;
+}
+.rule small {
+  margin-left: 8px;
+}
+.scope {
+  display: grid;
+  grid-template-columns: 83px 1fr 78px 75px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 11px;
+  border-color: transparent;
+  text-align: left;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.scope[aria-pressed="true"] {
+  background: #edf5f2;
+  color: var(--ink);
+  border-color: #85b2a5;
+}
+.scope .tagline {
+  text-align: right;
+}
+.track {
+  position: relative;
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: #d7e3e3;
+}
+.span {
+  position: absolute;
+  height: 8px;
+  top: -2px;
+  background: #24745f;
+  border-radius: 5px;
+  min-width: 5px;
+  transform: translateX(-2px);
+}
+.mark {
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 18px;
+  background: var(--amber);
+}
+.scope .vals {
+  text-align: center;
+  font-weight: 680;
+  white-space: nowrap;
+}
+.good {
+  color: var(--green);
+}
+.bad {
+  color: var(--red);
+}
+.sensitive {
+  color: var(--amber);
+}
+.rationale {
+  font-size: 14px;
+  min-height: 42px;
+  margin-top: 12px;
+  padding: 11px 15px;
+  background: var(--muted);
+  border-radius: 7px;
+}
+.sections {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+  align-items: stretch;
+}
+.sections section {
+  min-width: 0;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 15px 0 10px;
+}
+.tools button {
+  font-size: 14px;
+}
+.note {
+  color: var(--soft);
+  font-size: 14px;
+}
+.view {
+  margin: 10px 0 0;
+  min-height: 45px;
+  line-height: 1.5;
+  font-size: 16px;
+  font-weight: 620;
+}
+#gridWrap {
+  overflow: auto;
+  max-width: 100%;
+  max-height: 460px;
+}
+table {
+  border-collapse: separate;
+  width: 100%;
+  border-spacing: 5px;
+  text-align: center;
+}
+th {
+  font-weight: 530;
+  color: var(--soft);
+  font-size: 13px;
+}
+td {
+  padding: 0;
+}
+#grid button {
+  font:
+    600 17px/1.2 ui-monospace,
+    "SFMono-Regular",
+    monospace;
+  width: 100%;
+  min-width: 54px;
+  min-height: 42px;
+  border: 1px solid #d5e0de;
+  background: var(--muted);
+}
+#grid button:hover {
+  border-color: #115848;
+}
+#grid button[aria-pressed="true"] {
+  background: #18576c;
+  border-color: #18576c;
+}
+#inspect {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 13px 0 12px;
+}
+#inspect select {
+  min-width: 120px;
+  flex: 1;
+}
+#inspect label {
+  white-space: nowrap;
+}
+#rows {
+  overflow: auto;
+  max-height: 340px;
+  margin-top: 5px;
+}
+#detail {
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 14px;
+}
+#detail th,
+#detail td {
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+#detail .bad {
+  background: #fff3ed;
+}
+#detail .good {
+  background: #e9f5f1;
+}
+#detail .code {
+  font-size: 12px;
+  color: var(--soft);
+  white-space: nowrap;
+  display: block;
+}
+#detail td:nth-child(1),
+#detail th:nth-child(1) {
+  width: 18%;
+}
+#detail td:last-child,
+#detail th:last-child {
+  width: 19%;
+}
+#tasktext {
+  font-size: 14px;
+  color: var(--soft);
+  margin-top: 11px;
+}
+#indices {
+  font-size: 13px;
+  color: var(--soft);
+  margin-top: 7px;
+}
+details {
+  margin-top: 18px;
+  padding: 15px 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+summary {
+  font-weight: 640;
+  cursor: pointer;
+}
+details p {
+  margin: 11px 0;
+  font-size: 14px;
+}
+code {
+  font-size: 13px;
+}
+footer {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--soft);
+  margin: 22px 0 40px;
+}
+footer p {
+  margin: 0 0 6px;
+}
+a {
+  color: #125776;
+}
+@media (max-width: 900px) {
+  .first,
+  .sections {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .controls {
+    gap: 13px;
+  }
+  .scope {
+    grid-template-columns: 75px 1fr 84px 75px;
+  }
+  .big {
+    font-size: 42px;
+  }
+  #remark {
+    margin: 4px 0;
+  }
+  .view {
+    min-height: 0;
+    margin: 16px 0;
+  }
+  .block {
+    padding: 19px;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .space input[type="range"] {
+    width: auto;
+    flex: 1;
+  }
+}
+@media (max-width: 530px) {
+  main,
+  .top > div {
+    width: calc(100% - 28px);
+  }
+  .top > div {
+    height: 48px;
+  }
+  .top b {
+    font-size: 16px;
+  }
+  .tag {
+    font-size: 12px;
+  }
+  header {
+    padding: 21px 2px 16px;
+  }
+  header p {
+    font-size: 14px;
+  }
+  select {
+    font-size: 14px;
+  }
+  .block {
+    padding: 15px 13px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  .first,
+  .sections {
+    gap: 12px;
+  }
+  .scope {
+    grid-template-columns: 70px minmax(0, 1fr) 67px 67px;
+    gap: 5px;
+    font-size: 13px;
+    padding: 10px 4px;
+  }
+  .rule {
+    padding-bottom: 6px;
+  }
+  .rule small {
+    display: block;
+    margin-left: 0;
+  }
+  .tools button {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .rationale {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .note {
+    font-size: 13px;
+  }
+  .view {
+    font-size: 15px;
+  }
+  #grid button {
+    min-width: 40px;
+    font-size: 15px;
+  }
+  th {
+    font-size: 12px;
+  }
+  #detail {
+    font-size: 13px;
+  }
+  #detail .code {
+    font-size: 11px;
+  }
+  .scope .vals {
+    white-space: normal;
+  }
+  #inspect {
+    gap: 8px;
+  }
+  details {
+    padding: 12px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="top"><div><b>Eval<i>Anchor</i></b><span class="tag">离线复核　/　重复评测</span></div></div>
+<main>
+<header><h1>退化次数与重复编号</h1><p>同一道题，基线通过而候选失败，记作一次退化。保留每次成败，只改变两组记录如何配对。</p></header>
+<div class="controls">
+<div class="grow"><label for="pick">历史记录 · 基线 → 候选</label><select id="pick"></select></div>
+<div><label for="cap" id="capLabel">退化次数上限</label><div class="space"><input id="cap" type="number" min="0" step="1"><input id="slide" type="range" min="0" step="1" aria-label="调节退化次数上限"></div></div>
+</div>
+<section class="block first">
+<div><div class="kicker" id="statlabel"></div><div class="big"><span id="observed"></span><span>次退化</span></div><p id="remark"></p><div class="note" id="successes"></div></div>
+<div><div class="rule"><h2>三种配对条件</h2><small id="scale"></small></div><div id="modes"></div><p aria-live="polite" class="rationale" id="reason"></p></div>
+</section>
+<div class="sections">
+<section class="block"><h2>查看配对矩阵</h2><p class="note" id="guide"></p>
+<div class="tools" id="actions"></div><div id="gridWrap"><table id="grid" aria-label="每两列产生的退化数"></table></div>
+<p class="view" id="total" aria-live="polite"></p><p class="note" id="change"></p></section>
+<section class="block"><h2>回到单道题</h2><p class="note" id="rowhint"></p>
+<div id="inspect"><label for="pickTask">任务编号</label><select id="pickTask"></select><button id="next" type="button">下一道</button></div>
+<div id="rows"><table id="detail"><thead><tr><th>配对</th><th>基线结果</th><th>候选结果</th><th>变化</th></tr></thead><tbody></tbody></table></div>
+<p id="tasktext"></p><p id="indices"></p></section></div>
+<details><summary>怎样核实上下界与使用条件</summary>
+<p>原编号下，每道题的第 i 次和第 i 次直接对应。若试验预先固定了共同种子、场景或干预编号，请据此报告原配结果。其余两项仅用于检查放松对应关系后结论是否改变。</p>
+<p id="pairingNote"></p>
+<p>全题同换要求所有题共用一个候选列排列。矩阵每行每列各取一格，求和最小、最大分别给出两个端点。图中范围表示端点，中间的整数未必都能达到。最优配对及可验证的对偶数值保存在命令行导出的 JSON 中。</p>
+<p>逐题独立允许各题各选一种排列。若每题运行 n 次，基线成功 a 次，候选成功 b 次，退化最少为 max(0, a−b)，最多为 min(a, n−b)。先把基线成功配给候选成功或失败，就分别达到两个端点。</p>
+<p>这些数只描述一张有限的二值记录表。它们不表示统计置信区间，也不判断候选能否上线。即便通过次数不变，原编号下发生的失败也应保留。</p>
+</details>
+<details><summary>数据来源与许可</summary>
+<p id="rawLinks"></p>
+<p>页面代码沿用 EvalAnchor 的 MIT 许可。公开 τ²-bench 示例的许可由 Sierra Research 提供。自带日志请另行核对使用范围。</p>
+<pre lang="en" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;">MIT License
+
+Copyright (c) 2026 EvalAnchor contributors
+Copyright (c) 2025 Sierra Research
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+</details>
+<footer><p id="provenance"></p><p id="dataLinks"></p><p>页面不联网读取数据。刷新后恢复初始设置。只有原编号对应真实登记的配对。</p></footer>
+</main>
+<script type="application/json" id="payload">__PAIRING_DATA__</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const data = JSON.parse($("payload").textContent);
+const el = (tag, text, cls) => {
+  const o = document.createElement(tag);
+  if (text !== undefined) o.textContent = text;
+  if (cls) o.className = cls;
+  return o;
+};
+const names = { recorded: "原编号", global: "全题同换", task: "逐题独立" };
+const domains = { retail: "零售", airline: "航空", telecom: "电信" };
+const models = {
+  "gpt-4.1-2025-04-14": "GPT-4.1",
+  "o4-mini-2025-04-16": "o4-mini",
+  "claude-3-7-sonnet-20250219": "Claude 3.7 Sonnet",
+};
+const shortName = (name) => data.example && Object.hasOwn(models, name) ? models[name] : name;
+const label = (r) =>
+  (r.source === "tau2" && Object.hasOwn(domains, r.domain) ? domains[r.domain] : r.domain) +
+  "　" + shortName(r.baseline) + " → " + shortName(r.candidate);
+const ids = (r) => Array.from({ length: r.repeats }, (_, i) => i);
+const sign = (n) => (n > 0 ? "+" + n : String(n));
+const verdict = (lo, hi, k) =>
+  hi <= k ? ["未超上限", "good"] : lo > k ? ["超过上限", "bad"] : ["会翻转", "sensitive"];
+const loss = (row, perm) => perm.reduce((s, j, i) => s + Number(row.baseline[i] && !row.candidate[j]), 0);
+let r, cap, scope, mode, manual, order, selected;
+function transposition() {
+  let best = null,
+    a = r.recorded_losses,
+    c = r.global.cost;
+  for (let i = 0; i < c.length; i++)
+    for (let j = i + 1; j < c.length; j++) {
+      const n = a - c[i][i] - c[j][j] + c[i][j] + c[j][i];
+      if ((a <= cap) !== (n <= cap) && (!best || Math.abs(n - a) < Math.abs(best.n - a))) best = { i, j, n };
+    }
+  return best;
+}
+function setLimits() {
+  const m = $("modes");
+  m.replaceChildren();
+  const lo0 = r.ranges.task[0],
+    hi0 = r.ranges.task[1],
+    pad = Math.max(3, Math.ceil((hi0 - lo0) * 0.16));
+  const left = Math.max(0, Math.min(cap, lo0) - pad),
+    right = Math.min(r.pairs, Math.max(cap, hi0) + pad);
+  const pct = (v) => (100 * (v - left)) / (right - left);
+  $("scale").textContent = "横轴 " + left + "–" + right + " 次，棕线为上限 " + cap;
+  for (const key of Object.keys(names)) {
+    const [lo, hi] = r.ranges[key],
+      [v, cls] = verdict(lo, hi, cap),
+      b = el("button", undefined, "scope");
+    b.setAttribute("aria-pressed", String(scope === key));
+    b.dataset.scope = key;
+    const track = el("span", undefined, "track"),
+      span = el("span", undefined, "span"),
+      mark = el("span", undefined, "mark");
+    span.style.left = pct(lo) + "%";
+    span.style.width = pct(hi) - pct(lo) + "%";
+    mark.style.left = pct(cap) + "%";
+    track.append(span, mark);
+    b.append(
+      el("span", names[key]),
+      track,
+      el("span", lo === hi ? lo : lo + "–" + hi, "vals"),
+      el("span", v, "tagline " + cls),
+    );
+    b.onclick = () => {
+      scope = key;
+      mode = key === "recorded" ? "recorded" : key === "task" ? "max" : "recorded";
+      draw();
+      m.querySelector('[data-scope="' + key + '"]').focus();
+    };
+    m.append(b);
+  }
+  const [lo, hi] = r.ranges[scope],
+    t = transposition();
+  $("reason").textContent =
+    names[scope] +
+    "。" +
+    (hi <= cap
+      ? "最多退化 " + hi + " 次，未超过上限 " + cap + "。"
+      : lo > cap
+        ? "至少退化 " + lo + " 次，超过上限 " + cap + "。"
+        : "有配对退化 " + lo + " 次，也有配对退化 " + hi + " 次。上限 " + cap + " 会给出相反结论。");
+  $("statlabel").textContent = "原编号 · " + r.tasks + " 道题 × " + r.repeats + " 次";
+  $("observed").textContent = r.recorded_losses;
+  $("remark").textContent = t
+    ? "全题只交换候选第 " + (t.i + 1) + "、" + (t.j + 1) + " 列，退化数就变为 " + t.n + "，上限判断翻转。"
+    : r.ranges.global[0] === r.ranges.global[1]
+      ? "全题采用同一种换序时，退化数保持不变。"
+      : "全题只交换任意两列，均不足以改变当前上限判断。";
+  $("successes").textContent =
+    "通过数 " +
+    r.baseline_passes +
+    " → " +
+    r.candidate_passes +
+    "，共 " +
+    r.pairs +
+    " 对。原配改善 " +
+    r.recorded_gains +
+    " 次，净变化 " +
+    sign(r.net) +
+    " 次。";
+}
+function permutation(row) {
+  if (mode === "min" || mode === "max")
+    return scope === "task" ? row[mode + "_permutation"] : r.global[mode].permutation;
+  if (mode === "manual") return manual;
+  const p = ids(r);
+  if (mode === "swap") {
+    const t = transposition();
+    if (t) [p[t.i], p[t.j]] = [p[t.j], p[t.i]];
+  }
+  return p;
+}
+function selectTask() {
+  const row = r.rows[Number($("pickTask").value)],
+    p = permutation(row);
+  const b = $("detail").tBodies[0];
+  b.replaceChildren();
+  const add = (x, j, id) => {
+    const cell = el("td", "第 " + (j + 1) + " 次 · " + (x ? "过" : "失"));
+    cell.append(el("span", "#" + id, "code"));
+    return cell;
+  };
+  p.forEach((j, i) => {
+    const a = row.baseline[i],
+      c = row.candidate[j],
+      tr = el("tr");
+    tr.append(
+      el("td", i + 1),
+      add(a, i, row.baseline_indices[i]),
+      add(c, j, row.candidate_indices[j]),
+      el("td", a === c ? "不变" : a ? "退化" : "改善", a === c ? "" : a ? "bad" : "good"),
+    );
+    b.append(tr);
+  });
+  $("tasktext").textContent =
+    "任务 " +
+    row.id +
+    " 的退化次数从原配的 " +
+    row.recorded +
+    " 变为当前的 " +
+    loss(row, p) +
+    "。逐题单独调整时，最少 " +
+    row.min +
+    " 次，最多 " +
+    row.max +
+    " 次。";
+  $("indices").textContent =
+    "# 后是原文件中 " +
+    (r.source === "tau2" ? "simulations" : "records") +
+    " 的下标，从 0 起算，页面轮次从 1 起算。";
+  $("rows").scrollTop = 0;
+  if (scope === "task") matrix();
+}
+function matrix() {
+  const active = r.rows[Number($("pickTask").value)],
+    perm = permutation(active),
+    table = $("grid");
+  table.replaceChildren();
+  const local = scope === "task",
+    allow = scope === "global";
+  $("guide").textContent = local
+    ? "矩阵只显示当前选中任务的退化值。每道题分别取端点，再把各题相加。"
+    : allow
+      ? "格内数字是基线某次对上候选某次时，全部任务合计的退化次数。点浅色格交换两列。"
+      : "深色格保留原编号。想调整列顺序，请先选择上方的“全题同换”。";
+  const h = el("tr");
+  h.append(el("th", "基线＼候选"));
+  for (const j of ids(r)) h.append(el("th", "第 " + (j + 1) + " 次"));
+  table.append(h);
+  for (let i = 0; i < r.repeats; i++) {
+    const tr = el("tr");
+    tr.append(el("th", "第 " + (i + 1) + " 次"));
+    for (let j = 0; j < r.repeats; j++) {
+      const v = local ? Number(active.baseline[i] && !active.candidate[j]) : r.global.cost[i][j];
+      const td = el("td"),
+        btn = el("button", v);
+      btn.setAttribute("aria-pressed", String(perm[i] === j));
+      btn.disabled = !allow;
+      btn.setAttribute(
+        "aria-label",
+        "基线第 " + (i + 1) + " 次与候选第 " + (j + 1) + " 次，共 " + v + " 次退化",
+      );
+      btn.id = "m-" + i + "-" + j;
+      btn.onclick = () => {
+        manual = perm.slice();
+        const k = manual.indexOf(j);
+        [manual[i], manual[k]] = [manual[k], manual[i]];
+        mode = "manual";
+        change();
+        $(btn.id).focus();
+      };
+      td.append(btn);
+      tr.append(td);
+    }
+    table.append(tr);
+  }
+}
+function change() {
+  const tools = $("actions");
+  tools.replaceChildren();
+  function action(key, label) {
+    const b = el("button", label);
+    b.id = "action-" + key;
+    b.setAttribute("aria-pressed", String(mode === key));
+    b.onclick = () => {
+      mode = key;
+      change();
+      $(b.id).focus();
+    };
+    tools.append(b);
+  }
+  action("recorded", "原编号");
+  const t = transposition();
+  if (scope !== "recorded") {
+    if (scope === "global" && t) action("swap", "交换第 " + (t.i + 1) + "、" + (t.j + 1) + " 列");
+    action("min", "最少退化");
+    action("max", "最多退化");
+  }
+  const rows = r.rows.map((row, i) => ({ i, row, d: loss(row, permutation(row)) - row.recorded }));
+  const increase = rows.filter((v) => v.d > 0),
+    decrease = rows.filter((v) => v.d < 0);
+  const sum = rows.reduce((s, c) => s + c.d, 0) + r.recorded_losses;
+  const terms =
+    scope === "task"
+      ? "逐题合计 "
+      : permutation(r.rows[0])
+          .map((j, i) => r.global.cost[i][j])
+          .join(" + ") + " = ";
+  $("total").textContent =
+    terms + sum + " 次退化，" + (sum <= cap ? "未超过" : "超过") + "上限 " + cap + "。";
+  $("change").textContent =
+    "与原编号相比，" +
+    increase.length +
+    " 道题退化数增加，" +
+    decrease.length +
+    " 道减少。净通过数差始终为 " +
+    sign(r.net) +
+    "。";
+  const pick = $("pickTask");
+  pick.replaceChildren();
+  order = rows.sort(
+    (a, b) =>
+      Math.abs(b.d) - Math.abs(a.d) ||
+      b.d - a.d ||
+      b.row.max - b.row.min - (a.row.max - a.row.min) ||
+      a.i - b.i,
+  );
+  for (const { i, row, d } of order) {
+    const op = el(
+      "option",
+      row.id + "　" + (d ? "退化 " + sign(d) : row.min !== row.max ? "可变" : "固定"),
+    );
+    op.value = i;
+    pick.append(op);
+  }
+  if (selected !== null) pick.value = selected;
+  $("rowhint").textContent =
+    "共 " +
+    r.tasks +
+    " 道题。逐题独立换序时有 " +
+    r.variable_tasks +
+    " 道的退化数可变。列表优先显示本次变动最大的题。";
+  if (scope !== "task") matrix();
+  selectTask();
+}
+function draw() {
+  setLimits();
+  change();
+}
+function changeCap(value) {
+  if (!Number.isInteger(value) || value < 0 || value > r.pairs) return;
+  // Editing the cap must not silently change the selected counterfactual.
+  const prior = mode === "swap" ? permutation(r.rows[0]) : null;
+  cap = value;
+  $("cap").value = value;
+  $("slide").value = value;
+  if (prior && permutation(r.rows[0]).some((j, i) => prior[i] !== j)) {
+    mode = "manual";
+    manual = prior;
+  }
+  draw();
+}
+function switchPair() {
+  r = data.reports[Number($("pick").value)];
+  selected = null;
+  cap = Math.min(data.cap, r.pairs);
+  scope = data.match;
+  mode = "recorded";
+  $("cap").max = r.pairs;
+  $("slide").max = r.pairs;
+  $("cap").value = cap;
+  $("slide").value = cap;
+  $("capLabel").textContent = data.example ? "退化次数上限 · 事后示例" : "退化次数上限 · 可调整";
+  $("pairingNote").textContent = r.pairing_note;
+  const source = $("rawLinks");
+  source.replaceChildren();
+  if (r.source === "tau2") {
+    const a = el("a", "τ²-bench 公布的 2025 年评测记录");
+    a.href = "https://github.com/sierra-research/tau2-bench/tree/fc0055dc4e0a316c3f83133267fbd6faaa770992/data/tau2/results/final";
+    a.rel = "noopener noreferrer";
+    a.target = "_blank";
+    source.append(a, document.createElement("br"));
+  }
+  for (const [title, key] of [["基线", "baseline"], ["候选", "candidate"]]) {
+    source.append(
+      document.createTextNode(title + " " + r[key] + " 的原文件 SHA-256 "),
+      el("code", r.evidence[key + "_sha256"]),
+      document.createElement("br"),
+    );
+  }
+  $("provenance").textContent =
+    (r.source === "tau2" ? "τ²-bench 历史模拟记录" : "OrderOps 模拟任务原生模型轨迹") +
+    "。基线 " +
+    r.baseline +
+    "，候选 " +
+    r.candidate +
+    "。";
+  const links = $("dataLinks");
+  links.replaceChildren();
+  if (r.source === "tau2") {
+    const a = el("a", "τ²-bench 项目与许可");
+    a.href = "https://github.com/sierra-research/tau2-bench";
+    a.rel = "noopener noreferrer";
+    a.target = "_blank";
+    links.append(a);
+    if (data.example)
+      links.append(document.createTextNode(" · 2025 公开记录的离线派生表，沿用原奖励，不含对话正文。"));
+  }
+  draw();
+}
+data.reports.forEach((r, i) => {
+  const op = el("option", label(r));
+  op.value = i;
+  $("pick").append(op);
+});
+$("pick").onchange = switchPair;
+$("pickTask").onchange = () => {
+  selected = $("pickTask").value;
+  selectTask();
+};
+$("next").onclick = () => {
+  const p = $("pickTask");
+  p.selectedIndex = (p.selectedIndex + 1) % p.options.length;
+  selected = p.value;
+  selectTask();
+};
+$("cap").oninput = () => changeCap($("cap").valueAsNumber);
+$("cap").onchange = () => {
+  $("cap").value = cap;
+};
+$("slide").oninput = () => changeCap(Number($("slide").value));
+switchPair();
+</script>
+</body>
+</html>

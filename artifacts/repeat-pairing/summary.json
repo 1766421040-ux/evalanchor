@@ -1,0 +1,962 @@
+{
+  "rows": [
+    {
+      "domain": "airline",
+      "source": "tau2",
+      "baseline": "gpt-4.1-2025-04-14",
+      "candidate": "o4-mini-2025-04-16",
+      "tasks": 50,
+      "pairs": 200,
+      "baseline_passes": 112,
+      "candidate_passes": 118,
+      "net": 6,
+      "recorded_losses": 27,
+      "recorded_gains": 33,
+      "ranges": {
+        "recorded": [
+          27,
+          27
+        ],
+        "global": [
+          25,
+          28
+        ],
+        "task": [
+          23,
+          31
+        ]
+      },
+      "variable_tasks": 7,
+      "evidence": {
+        "baseline_sha256": "31d19e79b8ddc5934a60701f913ff5fefb41dee5e68f7b813c26254ab2e2d5c8",
+        "candidate_sha256": "6a3a354c9bce42b52905af096e9cea6f555548acbb17b567fd403c356df7b4ec",
+        "protocol_sha256": "a29a26aa979c1ff5728bfca94c34adb5b6886e7dbd5416dcb192dc0b648b0217",
+        "grid_sha256": "7922b23eca762f6c840fc6084633e422fc08ab352461e1c5372256e83515f36f"
+      },
+      "global_permutation_counts": {
+        "25": 10,
+        "26": 6,
+        "27": 6,
+        "28": 2
+      }
+    },
+    {
+      "domain": "airline",
+      "source": "tau2",
+      "baseline": "gpt-4.1-2025-04-14",
+      "candidate": "claude-3-7-sonnet-20250219",
+      "tasks": 50,
+      "pairs": 200,
+      "baseline_passes": 112,
+      "candidate_passes": 100,
+      "net": -12,
+      "recorded_losses": 39,
+      "recorded_gains": 27,
+      "ranges": {
+        "recorded": [
+          39,
+          39
+        ],
+        "global": [
+          33,
+          40
+        ],
+        "task": [
+          32,
+          41
+        ]
+      },
+      "variable_tasks": 8,
+      "evidence": {
+        "baseline_sha256": "31d19e79b8ddc5934a60701f913ff5fefb41dee5e68f7b813c26254ab2e2d5c8",
+        "candidate_sha256": "40a2c6a246eab27db5cdefda895fbe7f44be78a23d300817248534aa606d66de",
+        "protocol_sha256": "a29a26aa979c1ff5728bfca94c34adb5b6886e7dbd5416dcb192dc0b648b0217",
+        "grid_sha256": "7922b23eca762f6c840fc6084633e422fc08ab352461e1c5372256e83515f36f"
+      },
+      "global_permutation_counts": {
+        "33": 1,
+        "34": 1,
+        "35": 4,
+        "36": 1,
+        "37": 7,
+        "38": 5,
+        "39": 4,
+        "40": 1
+      }
+    },
+    {
+      "domain": "airline",
+      "source": "tau2",
+      "baseline": "o4-mini-2025-04-16",
+      "candidate": "claude-3-7-sonnet-20250219",
+      "tasks": 50,
+      "pairs": 200,
+      "baseline_passes": 118,
+      "candidate_passes": 100,
+      "net": -18,
+      "recorded_losses": 42,
+      "recorded_gains": 24,
+      "ranges": {
+        "recorded": [
+          42,
+          42
+        ],
+        "global": [
+          39,
+          47
+        ],
+        "task": [
+          39,
+          48
+        ]
+      },
+      "variable_tasks": 8,
+      "evidence": {
+        "baseline_sha256": "6a3a354c9bce42b52905af096e9cea6f555548acbb17b567fd403c356df7b4ec",
+        "candidate_sha256": "40a2c6a246eab27db5cdefda895fbe7f44be78a23d300817248534aa606d66de",
+        "protocol_sha256": "a29a26aa979c1ff5728bfca94c34adb5b6886e7dbd5416dcb192dc0b648b0217",
+        "grid_sha256": "7922b23eca762f6c840fc6084633e422fc08ab352461e1c5372256e83515f36f"
+      },
+      "global_permutation_counts": {
+        "39": 1,
+        "41": 1,
+        "42": 6,
+        "43": 5,
+        "44": 3,
+        "45": 4,
+        "46": 3,
+        "47": 1
+      }
+    },
+    {
+      "domain": "retail",
+      "source": "tau2",
+      "baseline": "gpt-4.1-2025-04-14",
+      "candidate": "o4-mini-2025-04-16",
+      "tasks": 114,
+      "pairs": 456,
+      "baseline_passes": 338,
+      "candidate_passes": 326,
+      "net": -12,
+      "recorded_losses": 79,
+      "recorded_gains": 67,
+      "ranges": {
+        "recorded": [
+          79,
+          79
+        ],
+        "global": [
+          73,
+          84
+        ],
+        "task": [
+          65,
+          89
+        ]
+      },
+      "variable_tasks": 24,
+      "evidence": {
+        "baseline_sha256": "5fc5b96ada0fe46a463eaed98d1bfed9947fe073bac052290162dae18d71394e",
+        "candidate_sha256": "7135f38bbbbd46d6babe830574c8623bb276d8fd6da316580b905cf513853f98",
+        "protocol_sha256": "701f87b8991654d1c956cb652d096dff75fc5163f6c3f7dfaa485a045bfd6a50",
+        "grid_sha256": "159f0d44b33a46bf99296486680ced2c6e18e1ab41f08c20c944d8c8e4a8e1b2"
+      },
+      "global_permutation_counts": {
+        "73": 1,
+        "75": 2,
+        "76": 2,
+        "77": 3,
+        "78": 3,
+        "79": 2,
+        "80": 3,
+        "81": 6,
+        "82": 1,
+        "84": 1
+      }
+    },
+    {
+      "domain": "retail",
+      "source": "tau2",
+      "baseline": "gpt-4.1-2025-04-14",
+      "candidate": "claude-3-7-sonnet-20250219",
+      "tasks": 114,
+      "pairs": 456,
+      "baseline_passes": 338,
+      "candidate_passes": 359,
+      "net": 21,
+      "recorded_losses": 49,
+      "recorded_gains": 70,
+      "ranges": {
+        "recorded": [
+          49,
+          49
+        ],
+        "global": [
+          46,
+          56
+        ],
+        "task": [
+          39,
+          61
+        ]
+      },
+      "variable_tasks": 21,
+      "evidence": {
+        "baseline_sha256": "5fc5b96ada0fe46a463eaed98d1bfed9947fe073bac052290162dae18d71394e",
+        "candidate_sha256": "ed41dbd18c080154156484e3a0122c095e324a11367a640d88e15956daed7b9d",
+        "protocol_sha256": "701f87b8991654d1c956cb652d096dff75fc5163f6c3f7dfaa485a045bfd6a50",
+        "grid_sha256": "159f0d44b33a46bf99296486680ced2c6e18e1ab41f08c20c944d8c8e4a8e1b2"
+      },
+      "global_permutation_counts": {
+        "46": 2,
+        "48": 3,
+        "49": 3,
+        "50": 3,
+        "51": 2,
+        "52": 6,
+        "53": 1,
+        "54": 3,
+        "56": 1
+      }
+    },
+    {
+      "domain": "retail",
+      "source": "tau2",
+      "baseline": "o4-mini-2025-04-16",
+      "candidate": "claude-3-7-sonnet-20250219",
+      "tasks": 114,
+      "pairs": 456,
+      "baseline_passes": 326,
+      "candidate_passes": 359,
+      "net": 33,
+      "recorded_losses": 53,
+      "recorded_gains": 86,
+      "ranges": {
+        "recorded": [
+          53,
+          53
+        ],
+        "global": [
+          47,
+          59
+        ],
+        "task": [
+          42,
+          63
+        ]
+      },
+      "variable_tasks": 19,
+      "evidence": {
+        "baseline_sha256": "7135f38bbbbd46d6babe830574c8623bb276d8fd6da316580b905cf513853f98",
+        "candidate_sha256": "ed41dbd18c080154156484e3a0122c095e324a11367a640d88e15956daed7b9d",
+        "protocol_sha256": "701f87b8991654d1c956cb652d096dff75fc5163f6c3f7dfaa485a045bfd6a50",
+        "grid_sha256": "159f0d44b33a46bf99296486680ced2c6e18e1ab41f08c20c944d8c8e4a8e1b2"
+      },
+      "global_permutation_counts": {
+        "47": 2,
+        "48": 1,
+        "49": 1,
+        "50": 3,
+        "51": 1,
+        "52": 2,
+        "53": 4,
+        "54": 5,
+        "55": 2,
+        "56": 1,
+        "57": 1,
+        "59": 1
+      }
+    },
+    {
+      "domain": "telecom",
+      "source": "tau2",
+      "baseline": "gpt-4.1-2025-04-14",
+      "candidate": "o4-mini-2025-04-16",
+      "tasks": 114,
+      "pairs": 456,
+      "baseline_passes": 156,
+      "candidate_passes": 192,
+      "net": 36,
+      "recorded_losses": 42,
+      "recorded_gains": 78,
+      "ranges": {
+        "recorded": [
+          42,
+          42
+        ],
+        "global": [
+          40,
+          46
+        ],
+        "task": [
+          34,
+          50
+        ]
+      },
+      "variable_tasks": 14,
+      "evidence": {
+        "baseline_sha256": "8e1793f57a9e216514dbce1f93b44b0592d5904f1c5b97ab711906782107a1f2",
+        "candidate_sha256": "1f46a6f296694bdb3ae203e6b379cdada0b8f17b648a4cf90d6343de1f1fb070",
+        "protocol_sha256": "cec489aa1b11626b2b507c123897195cba4bf3cc9cb83b934aa5ee18b422a5d4",
+        "grid_sha256": "8b3eedcd948ec20654af704e995745945ae8db02570bd86e429d64c0844a096c"
+      },
+      "global_permutation_counts": {
+        "40": 1,
+        "41": 4,
+        "42": 7,
+        "43": 2,
+        "44": 9,
+        "46": 1
+      }
+    },
+    {
+      "domain": "telecom",
+      "source": "tau2",
+      "baseline": "gpt-4.1-2025-04-14",
+      "candidate": "claude-3-7-sonnet-20250219",
+      "tasks": 114,
+      "pairs": 456,
+      "baseline_passes": 156,
+      "candidate_passes": 225,
+      "net": 69,
+      "recorded_losses": 33,
+      "recorded_gains": 102,
+      "ranges": {
+        "recorded": [
+          33,
+          33
+        ],
+        "global": [
+          30,
+          37
+        ],
+        "task": [
+          22,
+          43
+        ]
+      },
+      "variable_tasks": 20,
+      "evidence": {
+        "baseline_sha256": "8e1793f57a9e216514dbce1f93b44b0592d5904f1c5b97ab711906782107a1f2",
+        "candidate_sha256": "f49e540896fe91ab8631647f02eb777ef6fed5a6ebec545f43e71d0504e227b2",
+        "protocol_sha256": "cec489aa1b11626b2b507c123897195cba4bf3cc9cb83b934aa5ee18b422a5d4",
+        "grid_sha256": "8b3eedcd948ec20654af704e995745945ae8db02570bd86e429d64c0844a096c"
+      },
+      "global_permutation_counts": {
+        "30": 4,
+        "31": 2,
+        "33": 4,
+        "34": 5,
+        "35": 5,
+        "36": 3,
+        "37": 1
+      }
+    },
+    {
+      "domain": "telecom",
+      "source": "tau2",
+      "baseline": "o4-mini-2025-04-16",
+      "candidate": "claude-3-7-sonnet-20250219",
+      "tasks": 114,
+      "pairs": 456,
+      "baseline_passes": 192,
+      "candidate_passes": 225,
+      "net": 33,
+      "recorded_losses": 42,
+      "recorded_gains": 75,
+      "ranges": {
+        "recorded": [
+          42,
+          42
+        ],
+        "global": [
+          36,
+          45
+        ],
+        "task": [
+          27,
+          54
+        ]
+      },
+      "variable_tasks": 26,
+      "evidence": {
+        "baseline_sha256": "1f46a6f296694bdb3ae203e6b379cdada0b8f17b648a4cf90d6343de1f1fb070",
+        "candidate_sha256": "f49e540896fe91ab8631647f02eb777ef6fed5a6ebec545f43e71d0504e227b2",
+        "protocol_sha256": "cec489aa1b11626b2b507c123897195cba4bf3cc9cb83b934aa5ee18b422a5d4",
+        "grid_sha256": "8b3eedcd948ec20654af704e995745945ae8db02570bd86e429d64c0844a096c"
+      },
+      "global_permutation_counts": {
+        "36": 1,
+        "37": 1,
+        "39": 4,
+        "40": 2,
+        "41": 2,
+        "42": 9,
+        "43": 1,
+        "44": 2,
+        "45": 2
+      }
+    },
+    {
+      "domain": "OrderOps · 8 步",
+      "source": "orderops",
+      "baseline": "luna-direct",
+      "candidate": "luna-checklist",
+      "tasks": 48,
+      "pairs": 96,
+      "baseline_passes": 93,
+      "candidate_passes": 74,
+      "net": -19,
+      "recorded_losses": 21,
+      "recorded_gains": 2,
+      "ranges": {
+        "recorded": [
+          21,
+          21
+        ],
+        "global": [
+          21,
+          21
+        ],
+        "task": [
+          20,
+          22
+        ]
+      },
+      "variable_tasks": 2,
+      "evidence": {
+        "baseline_sha256": "9d4a6a2cd6236decfd1c9a466cf7ea424b7f76255b616d65bab3a715e85faaaf",
+        "candidate_sha256": "9d4a6a2cd6236decfd1c9a466cf7ea424b7f76255b616d65bab3a715e85faaaf",
+        "protocol_sha256": "0efb0638d7e4adfb08b9ddd2afdbc416171f1cc8630911d5d34938e9ae94298d",
+        "grid_sha256": "6631cba913e63cc919a9c0a8a5f3f2136b12cf2b6d9ec37c66f33234de0012d0"
+      },
+      "global_permutation_counts": {
+        "21": 2
+      }
+    },
+    {
+      "domain": "OrderOps · 8 步",
+      "source": "orderops",
+      "baseline": "luna-direct",
+      "candidate": "terra-direct",
+      "tasks": 48,
+      "pairs": 96,
+      "baseline_passes": 93,
+      "candidate_passes": 96,
+      "net": 3,
+      "recorded_losses": 0,
+      "recorded_gains": 3,
+      "ranges": {
+        "recorded": [
+          0,
+          0
+        ],
+        "global": [
+          0,
+          0
+        ],
+        "task": [
+          0,
+          0
+        ]
+      },
+      "variable_tasks": 0,
+      "evidence": {
+        "baseline_sha256": "9d4a6a2cd6236decfd1c9a466cf7ea424b7f76255b616d65bab3a715e85faaaf",
+        "candidate_sha256": "9d4a6a2cd6236decfd1c9a466cf7ea424b7f76255b616d65bab3a715e85faaaf",
+        "protocol_sha256": "0efb0638d7e4adfb08b9ddd2afdbc416171f1cc8630911d5d34938e9ae94298d",
+        "grid_sha256": "6631cba913e63cc919a9c0a8a5f3f2136b12cf2b6d9ec37c66f33234de0012d0"
+      },
+      "global_permutation_counts": {
+        "0": 2
+      }
+    },
+    {
+      "domain": "OrderOps · 8 步",
+      "source": "orderops",
+      "baseline": "luna-direct",
+      "candidate": "terra-checklist",
+      "tasks": 48,
+      "pairs": 96,
+      "baseline_passes": 93,
+      "candidate_passes": 77,
+      "net": -16,
+      "recorded_losses": 19,
+      "recorded_gains": 3,
+      "ranges": {
+        "recorded": [
+          19,
+          19
+        ],
+        "global": [
+          19,
+          19
+        ],
+        "task": [
+          19,
+          19
+        ]
+      },
+      "variable_tasks": 0,
+      "evidence": {
+        "baseline_sha256": "9d4a6a2cd6236decfd1c9a466cf7ea424b7f76255b616d65bab3a715e85faaaf",
+        "candidate_sha256": "9d4a6a2cd6236decfd1c9a466cf7ea424b7f76255b616d65bab3a715e85faaaf",
+        "protocol_sha256": "0efb0638d7e4adfb08b9ddd2afdbc416171f1cc8630911d5d34938e9ae94298d",
+        "grid_sha256": "6631cba913e63cc919a9c0a8a5f3f2136b12cf2b6d9ec37c66f33234de0012d0"
+      },
+      "global_permutation_counts": {
+        "19": 2
+      }
+    },
+    {
+      "domain": "OrderOps · 8 步",
+      "source": "orderops",
+      "baseline": "luna-checklist",
+      "candidate": "terra-direct",
+      "tasks": 48,
+      "pairs": 96,
+      "baseline_passes": 74,
+      "candidate_passes": 96,
+      "net": 22,
+      "recorded_losses": 0,
+      "recorded_gains": 22,
+      "ranges": {
+        "recorded": [
+          0,
+          0
+        ],
+        "global": [
+          0,
+          0
+        ],
+        "task": [
+          0,
+          0
+        ]
+      },
+      "variable_tasks": 0,
+      "evidence": {
+        "baseline_sha256": "9d4a6a2cd6236decfd1c9a466cf7ea424b7f76255b616d65bab3a715e85faaaf",
+        "candidate_sha256": "9d4a6a2cd6236decfd1c9a466cf7ea424b7f76255b616d65bab3a715e85faaaf",
+        "protocol_sha256": "0efb0638d7e4adfb08b9ddd2afdbc416171f1cc8630911d5d34938e9ae94298d",
+        "grid_sha256": "6631cba913e63cc919a9c0a8a5f3f2136b12cf2b6d9ec37c66f33234de0012d0"
+      },
+      "global_permutation_counts": {
+        "0": 2
+      }
+    },
+    {
+      "domain": "OrderOps · 8 步",
+      "source": "orderops",
+      "baseline": "luna-checklist",
+      "candidate": "terra-checklist",
+      "tasks": 48,
+      "pairs": 96,
+      "baseline_passes": 74,
+      "candidate_passes": 77,
+      "net": 3,
+      "recorded_losses": 4,
+      "recorded_gains": 7,
+      "ranges": {
+        "recorded": [
+          4,
+          4
+        ],
+        "global": [
+          4,
+          4
+        ],
+        "task": [
+          4,
+          4
+        ]
+      },
+      "variable_tasks": 0,
+      "evidence": {
+        "baseline_sha256": "9d4a6a2cd6236decfd1c9a466cf7ea424b7f76255b616d65bab3a715e85faaaf",
+        "candidate_sha256": "9d4a6a2cd6236decfd1c9a466cf7ea424b7f76255b616d65bab3a715e85faaaf",
+        "protocol_sha256": "0efb0638d7e4adfb08b9ddd2afdbc416171f1cc8630911d5d34938e9ae94298d",
+        "grid_sha256": "6631cba913e63cc919a9c0a8a5f3f2136b12cf2b6d9ec37c66f33234de0012d0"
+      },
+      "global_permutation_counts": {
+        "4": 2
+      }
+    },
+    {
+      "domain": "OrderOps · 8 步",
+      "source": "orderops",
+      "baseline": "terra-direct",
+      "candidate": "terra-checklist",
+      "tasks": 48,
+      "pairs": 96,
+      "baseline_passes": 96,
+      "candidate_passes": 77,
+      "net": -19,
+      "recorded_losses": 19,
+      "recorded_gains": 0,
+      "ranges": {
+        "recorded": [
+          19,
+          19
+        ],
+        "global": [
+          19,
+          19
+        ],
+        "task": [
+          19,
+          19
+        ]
+      },
+      "variable_tasks": 0,
+      "evidence": {
+        "baseline_sha256": "9d4a6a2cd6236decfd1c9a466cf7ea424b7f76255b616d65bab3a715e85faaaf",
+        "candidate_sha256": "9d4a6a2cd6236decfd1c9a466cf7ea424b7f76255b616d65bab3a715e85faaaf",
+        "protocol_sha256": "0efb0638d7e4adfb08b9ddd2afdbc416171f1cc8630911d5d34938e9ae94298d",
+        "grid_sha256": "6631cba913e63cc919a9c0a8a5f3f2136b12cf2b6d9ec37c66f33234de0012d0"
+      },
+      "global_permutation_counts": {
+        "19": 2
+      }
+    },
+    {
+      "domain": "OrderOps · 12 步",
+      "source": "orderops",
+      "baseline": "luna-direct",
+      "candidate": "luna-checklist",
+      "tasks": 48,
+      "pairs": 96,
+      "baseline_passes": 93,
+      "candidate_passes": 92,
+      "net": -1,
+      "recorded_losses": 3,
+      "recorded_gains": 2,
+      "ranges": {
+        "recorded": [
+          3,
+          3
+        ],
+        "global": [
+          3,
+          4
+        ],
+        "task": [
+          3,
+          4
+        ]
+      },
+      "variable_tasks": 1,
+      "evidence": {
+        "baseline_sha256": "c646d1246fca8e4f3000d311e3eb08ac2fb6223ef526ad013c93c0c0565e9865",
+        "candidate_sha256": "c646d1246fca8e4f3000d311e3eb08ac2fb6223ef526ad013c93c0c0565e9865",
+        "protocol_sha256": "559f7f35da8931514d713b1bbd7c5ad4a4ed347d2b7d9c4c05c56e735902d2c2",
+        "grid_sha256": "9e8d3f069546fabf8521257c6f85c82c2ccd988f69b4f53133fc7526c898d249"
+      },
+      "global_permutation_counts": {
+        "3": 1,
+        "4": 1
+      }
+    },
+    {
+      "domain": "OrderOps · 12 步",
+      "source": "orderops",
+      "baseline": "luna-direct",
+      "candidate": "terra-direct",
+      "tasks": 48,
+      "pairs": 96,
+      "baseline_passes": 93,
+      "candidate_passes": 96,
+      "net": 3,
+      "recorded_losses": 0,
+      "recorded_gains": 3,
+      "ranges": {
+        "recorded": [
+          0,
+          0
+        ],
+        "global": [
+          0,
+          0
+        ],
+        "task": [
+          0,
+          0
+        ]
+      },
+      "variable_tasks": 0,
+      "evidence": {
+        "baseline_sha256": "c646d1246fca8e4f3000d311e3eb08ac2fb6223ef526ad013c93c0c0565e9865",
+        "candidate_sha256": "c646d1246fca8e4f3000d311e3eb08ac2fb6223ef526ad013c93c0c0565e9865",
+        "protocol_sha256": "559f7f35da8931514d713b1bbd7c5ad4a4ed347d2b7d9c4c05c56e735902d2c2",
+        "grid_sha256": "9e8d3f069546fabf8521257c6f85c82c2ccd988f69b4f53133fc7526c898d249"
+      },
+      "global_permutation_counts": {
+        "0": 2
+      }
+    },
+    {
+      "domain": "OrderOps · 12 步",
+      "source": "orderops",
+      "baseline": "luna-direct",
+      "candidate": "terra-checklist",
+      "tasks": 48,
+      "pairs": 96,
+      "baseline_passes": 93,
+      "candidate_passes": 94,
+      "net": 1,
+      "recorded_losses": 2,
+      "recorded_gains": 3,
+      "ranges": {
+        "recorded": [
+          2,
+          2
+        ],
+        "global": [
+          2,
+          2
+        ],
+        "task": [
+          2,
+          2
+        ]
+      },
+      "variable_tasks": 0,
+      "evidence": {
+        "baseline_sha256": "c646d1246fca8e4f3000d311e3eb08ac2fb6223ef526ad013c93c0c0565e9865",
+        "candidate_sha256": "c646d1246fca8e4f3000d311e3eb08ac2fb6223ef526ad013c93c0c0565e9865",
+        "protocol_sha256": "559f7f35da8931514d713b1bbd7c5ad4a4ed347d2b7d9c4c05c56e735902d2c2",
+        "grid_sha256": "9e8d3f069546fabf8521257c6f85c82c2ccd988f69b4f53133fc7526c898d249"
+      },
+      "global_permutation_counts": {
+        "2": 2
+      }
+    },
+    {
+      "domain": "OrderOps · 12 步",
+      "source": "orderops",
+      "baseline": "luna-checklist",
+      "candidate": "terra-direct",
+      "tasks": 48,
+      "pairs": 96,
+      "baseline_passes": 92,
+      "candidate_passes": 96,
+      "net": 4,
+      "recorded_losses": 0,
+      "recorded_gains": 4,
+      "ranges": {
+        "recorded": [
+          0,
+          0
+        ],
+        "global": [
+          0,
+          0
+        ],
+        "task": [
+          0,
+          0
+        ]
+      },
+      "variable_tasks": 0,
+      "evidence": {
+        "baseline_sha256": "c646d1246fca8e4f3000d311e3eb08ac2fb6223ef526ad013c93c0c0565e9865",
+        "candidate_sha256": "c646d1246fca8e4f3000d311e3eb08ac2fb6223ef526ad013c93c0c0565e9865",
+        "protocol_sha256": "559f7f35da8931514d713b1bbd7c5ad4a4ed347d2b7d9c4c05c56e735902d2c2",
+        "grid_sha256": "9e8d3f069546fabf8521257c6f85c82c2ccd988f69b4f53133fc7526c898d249"
+      },
+      "global_permutation_counts": {
+        "0": 2
+      }
+    },
+    {
+      "domain": "OrderOps · 12 步",
+      "source": "orderops",
+      "baseline": "luna-checklist",
+      "candidate": "terra-checklist",
+      "tasks": 48,
+      "pairs": 96,
+      "baseline_passes": 92,
+      "candidate_passes": 94,
+      "net": 2,
+      "recorded_losses": 2,
+      "recorded_gains": 4,
+      "ranges": {
+        "recorded": [
+          2,
+          2
+        ],
+        "global": [
+          2,
+          2
+        ],
+        "task": [
+          2,
+          2
+        ]
+      },
+      "variable_tasks": 0,
+      "evidence": {
+        "baseline_sha256": "c646d1246fca8e4f3000d311e3eb08ac2fb6223ef526ad013c93c0c0565e9865",
+        "candidate_sha256": "c646d1246fca8e4f3000d311e3eb08ac2fb6223ef526ad013c93c0c0565e9865",
+        "protocol_sha256": "559f7f35da8931514d713b1bbd7c5ad4a4ed347d2b7d9c4c05c56e735902d2c2",
+        "grid_sha256": "9e8d3f069546fabf8521257c6f85c82c2ccd988f69b4f53133fc7526c898d249"
+      },
+      "global_permutation_counts": {
+        "2": 2
+      }
+    },
+    {
+      "domain": "OrderOps · 12 步",
+      "source": "orderops",
+      "baseline": "terra-direct",
+      "candidate": "terra-checklist",
+      "tasks": 48,
+      "pairs": 96,
+      "baseline_passes": 96,
+      "candidate_passes": 94,
+      "net": -2,
+      "recorded_losses": 2,
+      "recorded_gains": 0,
+      "ranges": {
+        "recorded": [
+          2,
+          2
+        ],
+        "global": [
+          2,
+          2
+        ],
+        "task": [
+          2,
+          2
+        ]
+      },
+      "variable_tasks": 0,
+      "evidence": {
+        "baseline_sha256": "c646d1246fca8e4f3000d311e3eb08ac2fb6223ef526ad013c93c0c0565e9865",
+        "candidate_sha256": "c646d1246fca8e4f3000d311e3eb08ac2fb6223ef526ad013c93c0c0565e9865",
+        "protocol_sha256": "559f7f35da8931514d713b1bbd7c5ad4a4ed347d2b7d9c4c05c56e735902d2c2",
+        "grid_sha256": "9e8d3f069546fabf8521257c6f85c82c2ccd988f69b4f53133fc7526c898d249"
+      },
+      "global_permutation_counts": {
+        "2": 2
+      }
+    }
+  ],
+  "post_hoc_cap_example": {
+    "baseline": "gpt-4.1-2025-04-14",
+    "candidate": "claude-3-7-sonnet-20250219",
+    "domain": "retail",
+    "assessments": [
+      {
+        "match": "recorded",
+        "cap": 50,
+        "status": "within_limit",
+        "reason": "允许的配对最多退化 49 次，未超过上限 50。",
+        "single_swap": null,
+        "swap_trace": null,
+        "release_decision": false
+      },
+      {
+        "match": "global",
+        "cap": 50,
+        "status": "pairing_sensitive",
+        "reason": "存在退化 46 次和 56 次的配对，上限 50 会给出相反结论。",
+        "single_swap": {
+          "columns": [
+            2,
+            3
+          ],
+          "losses": 52
+        },
+        "swap_trace": {
+          "increased": [
+            "15",
+            "36",
+            "56",
+            "80",
+            "107",
+            "111"
+          ],
+          "decreased": [
+            "41",
+            "62",
+            "79"
+          ],
+          "example": {
+            "task_id": "80",
+            "baseline": [
+              false,
+              true
+            ],
+            "candidate": [
+              false,
+              true
+            ],
+            "baseline_indices": [
+              379,
+              442
+            ],
+            "candidate_indices": [
+              309,
+              423
+            ],
+            "before": 0,
+            "after": 1
+          }
+        },
+        "release_decision": false
+      },
+      {
+        "match": "task",
+        "cap": 50,
+        "status": "pairing_sensitive",
+        "reason": "存在退化 39 次和 61 次的配对，上限 50 会给出相反结论。",
+        "single_swap": {
+          "columns": [
+            2,
+            3
+          ],
+          "losses": 52
+        },
+        "swap_trace": {
+          "increased": [
+            "15",
+            "36",
+            "56",
+            "80",
+            "107",
+            "111"
+          ],
+          "decreased": [
+            "41",
+            "62",
+            "79"
+          ],
+          "example": {
+            "task_id": "80",
+            "baseline": [
+              false,
+              true
+            ],
+            "candidate": [
+              false,
+              true
+            ],
+            "baseline_indices": [
+              379,
+              442
+            ],
+            "candidate_indices": [
+              309,
+              423
+            ],
+            "before": 0,
+            "after": 1
+          }
+        },
+        "release_decision": false
+      }
+    ]
+  }
+}

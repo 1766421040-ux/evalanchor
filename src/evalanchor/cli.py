@@ -52,6 +52,7 @@ def _parser():
     s = sub.add_parser("serve", help="Serve only a generated HTML report on loopback")
     s.add_argument("report", type=Path)
     s.add_argument("--port", type=int, default=8777)
+    sub.add_parser("pairing", help="Audit regression counts under repeat-matching assumptions")
     sub.add_parser("reliability", help="Compare repeated tau2 or OrderOps tasks and exact stopping costs")
     sub.add_parser("arena", help="OrderOps agent benchmark, experiments, replay and workbench")
     return p
@@ -122,9 +123,11 @@ def _serve(path: Path, port: int):
 
 def main(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
-    if arguments and arguments[0] in ('arena', 'reliability'):
+    if arguments and arguments[0] in ('arena', 'reliability', 'pairing'):
         if arguments[0] == 'arena':
             from .agent_cli import main as command_main
+        elif arguments[0] == 'pairing':
+            from .pairing_cli import main as command_main
         else:
             from .repeat_cli import main as command_main
         try:

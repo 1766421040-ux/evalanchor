@@ -40,14 +40,18 @@ python scripts/verify_release.py
 
 预算使用逐请求向上取整的整数纳美元。其总和可能略大于把原始浮点估价直接求和的值；核验按每笔结算金额逐一检查，不能把正常舍入差异当作漏账，也不能用大容差掩盖真实差额。费用是公开费率下的用量估算，未核验服务商账单。
 
-完整的 `verify_release.py` 还调用两个核验脚本。
+完整的 `verify_release.py` 还会复核后续的升级判断和重复评测。
 
 - `scripts/verify_v3.py` 重新计算四组升级判断，逐项核对公开的 JSON、Markdown、政策和证据指纹。被评估的原始轨迹仍来自 v0.2。
-- `scripts/verify_v4.py` 默认使用随仓库发布的精简记录，离线复算[重复试验](reliability.md)。要同时核对 OrderOps 原始轨迹，先恢复记录，再执行下面的命令。若只想打开报告，用第二条命令生成一个新文件即可。
+- `scripts/verify_v4.py` 默认使用随仓库发布的精简记录，离线复算[重复试验](reliability.md)。
+- `scripts/verify_pairing.py --with-orderops` 直接枚举原记录的配对顺序，核对 21 组比较、上下界和[配对敏感性演示](repeat-pairing.md)。省略 `--with-orderops` 可在恢复前核对 9 组公开记录。若已备齐[清单](../artifacts/reliability-v0.4/sources.json)中的 9 份原始文件，可再加 `--raw-dir "$TAU2_RAW"` 核对每列模拟种子并重建派生表。
+
+恢复记录后，第一条和第三条命令会同时核对 OrderOps 原始轨迹。若只想查看公开记录的重复试验报告，用第二条命令指定一个新文件即可。
 
 ```bash
 python3 scripts/verify_v4.py --with-orderops
 python3 scripts/verify_v4.py --html runs/repeat.html
+python3 scripts/verify_pairing.py --with-orderops
 ```
 
 ## 维护压缩证据

@@ -1,4 +1,4 @@
-include setup.py release_policy.py CHANGELOG.md LICENSE THIRD_PARTY_NOTICES.md CONTRIBUTING.md Makefile requirements-tested.txt .env.example .gitignore
+include setup.py release_policy.py README.en.md CHANGELOG.md LICENSE THIRD_PARTY_NOTICES.md CONTRIBUTING.md Makefile requirements-tested.txt .env.example .gitignore
 recursive-include .github *.yml
 recursive-include docs *.md *.jpg *.png *.svg *.html *.json *.pdf
 recursive-include research *.md

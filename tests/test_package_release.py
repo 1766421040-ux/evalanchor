@@ -4,10 +4,26 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import zipfile
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 import pytest
+
+
+@pytest.mark.parametrize("guide,other", [("README.md", "README.en.md"), ("README.en.md", "README.md")])
+def test_project_guides_link_to_each_other_and_bundled_files(guide, other):
+    root = Path(__file__).resolve().parents[1]
+    md = (root / guide).read_text(encoding="utf-8")
+    links = re.findall(r"\]\(([^)\s]+)\)", md)
+    assert other in links and "docs/preview.png" in links
+    for link in links:
+        url = urlsplit(link)
+        if url.scheme or url.netloc or not url.path:
+            continue
+        path = (root / unquote(url.path)).resolve()
+        assert path.is_relative_to(root) and path.is_file(), f"{guide} links to missing file {link}"
 
 
 def module():
@@ -161,12 +177,15 @@ def _build_fixture(tmp_path):
     if any(importlib.util.find_spec(name) is None for name in ('build', 'setuptools', 'wheel')):
         pytest.skip('Install .[build] to run the actual offline distribution regressions')
     source = Path(__file__).parents[1]
-    for name in ('pyproject.toml', 'MANIFEST.in', 'README.md', 'LICENSE', 'setup.py', 'release_policy.py'):
+    for name in ('pyproject.toml', 'MANIFEST.in', 'README.md', 'README.en.md', 'LICENSE', 'setup.py', 'release_policy.py'):
         shutil.copy2(source / name, tmp_path / name)
+    (tmp_path / 'docs').mkdir()
+    shutil.copy2(source / 'docs/preview.png', tmp_path / 'docs/preview.png')
     package = tmp_path / 'src/evalanchor'
     (package / 'templates').mkdir(parents=True)
     shutil.copy2(source / 'src/evalanchor/__init__.py', package / '__init__.py')
     (package / 'templates/workbench.html').write_text('public template')
+    (package / 'templates/pairing.html').write_text('pairing template')
     return lambda *args: subprocess.run(
         [sys.executable, '-m', 'build', '--no-isolation', *args, str(tmp_path), '--outdir', str(tmp_path / 'dist')],
         capture_output=True, text=True,
@@ -200,11 +219,13 @@ def test_real_sdist_and_rebuilt_wheel_share_public_file_policy(tmp_path):
     version = tomllib.loads((tmp_path / 'pyproject.toml').read_text())['project']['version']
     with tarfile.open(tmp_path / f'dist/evalanchor-{version}.tar.gz') as archive:
         assert not any(name.endswith('/' + probe) for name in archive.getnames() for probe in probes)
-        assert any(name.endswith('/release_policy.py') for name in archive.getnames())
+        for file in ('release_policy.py', 'README.md', 'README.en.md', 'docs/preview.png'):
+            assert any(name.endswith('/' + file) for name in archive.getnames())
         assert not any(marker in archive.extractfile(item).read() for item in archive.getmembers() if item.isfile())
     # python -m build builds this wheel FROM the generated sdist by default.
     with zipfile.ZipFile(tmp_path / f'dist/evalanchor-{version}-py3-none-any.whl') as archive:
         assert 'evalanchor/templates/workbench.html' in archive.namelist()
+        assert archive.read('evalanchor/templates/pairing.html') == b'pairing template'
         assert not any(marker in archive.read(name) for name in archive.namelist())
         assert f'Version: {version}\n'.encode() in archive.read(f'evalanchor-{version}.dist-info/METADATA')
 

@@ -10,7 +10,7 @@ import re
 import tomllib
 
 ROOT_FILES = frozenset({
-    "README.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md",
+    "README.md", "README.en.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md",
     "Makefile", "pyproject.toml", "MANIFEST.in", "requirements-tested.txt",
     ".gitignore", ".env.example", "setup.py", "release_policy.py",
 })

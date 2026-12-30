@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Audit lost successes by registered trial, a shared column permutation, or separate permutations per task. Export exact bounds, assignment certificates, source indices and an offline viewer.
 - Replay the first safe point to finish a single-transaction OrderOps task, with separate controls for order readback and an extra local finish. Include a standalone timeline.
 - Check proposed refund amounts against occurrences in the original reply and compare booking assignment methods on paired rewrites and later public simulations.
 - Add a decision-tree scheduler for time-bounded maintenance questions, with independent replay of the published job-shop cases and a browser viewer.

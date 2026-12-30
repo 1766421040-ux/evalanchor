@@ -104,6 +104,9 @@ REQUIRED_EVIDENCE = frozenset({
         "optional_cp/evidence/timings.json", "optional_cp/evidence/manifest.json")},
     *{f"examples/jobshop/{stage}/{item}.json" for stage in ("data", "followup")
       for item in ("cases", "timings", "summary", "manifest")},
+    "src/evalanchor/pairing.py", "src/evalanchor/pairing_cli.py", "src/evalanchor/templates/pairing.html",
+    "docs/repeat-pairing.md", "docs/repeat-pairing.html", "docs/preview.png", "artifacts/repeat-pairing/summary.json",
+    "scripts/verify_pairing.py", "tests/test_pairing.py",
     "scripts/verify_v4.py", "src/evalanchor/reliability.py", "src/evalanchor/repeat_sources.py",
     "src/evalanchor/refund_evidence.py", "src/evalanchor/repeat_cli.py", "src/evalanchor/templates/reliability.html", "docs/reliability.md",
     *{f"artifacts/reliability-v0.4/{name}.json"
